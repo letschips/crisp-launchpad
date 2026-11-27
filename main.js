@@ -1277,6 +1277,96 @@ function isGeneratedControlCard(text) {
     .every((line) => /^- \*\*(项目 ID|体裁 Profile|当前阶段|下一步动作)\*\*：/.test(line));
 }
 
+function absolutizeControlRef(value, base) {
+  const match = String(value ?? "").trim().match(/^\[\[([^\]|]+)(\|[^\]]*)?\]\]$/);
+  if (!match) return value;
+  const target = match[1].trim();
+  if (target.startsWith("Topics/") || target.startsWith("Core/")) return value;
+  const alias = match[2] || "";
+  return `[[${base.replace(/\/+$/, "")}/${target}${alias}]]`;
+}
+
+function yamlTopScalar(content, key) {
+  const match = String(content ?? "").match(new RegExp(`^${key}:\\s*(.*)$`, "m"));
+  if (!match) return "";
+  const raw = match[1].trim();
+  if (!raw || raw === "null" || raw === "~") return "";
+  if (raw.startsWith('"') && raw.endsWith('"') && raw.length >= 2) {
+    try {
+      return JSON.parse(raw);
+    } catch (_) {
+      return raw.slice(1, -1);
+    }
+  }
+  if (raw.startsWith("'") && raw.endsWith("'") && raw.length >= 2) {
+    return raw.slice(1, -1).replace(/''/g, "'");
+  }
+  return raw.replace(/\s+#.*$/, "").trim();
+}
+
+function buildControlCardFromYaml(topic, contentId, yamlText) {
+  const base = `Topics/${topic}/content-projects/${contentId}`;
+  const normalizedYaml = String(yamlText ?? "").replace(/\r\n/g, "\n");
+  const sourceLines = normalizedYaml.replace(/\n+$/, "").split("\n");
+  const existing = new Set();
+  for (const line of sourceLines) {
+    const match = line.match(/^([A-Za-z_]\w*):/);
+    if (match) existing.add(match[1]);
+  }
+  const injected = [];
+  for (const line of sourceLines) {
+    injected.push(line);
+    if (/^schema_version:/.test(line)) {
+      for (const [key, val] of [
+        ["type", "output"],
+        ["artifact_type", "content-project"],
+        ["content_role", "project-control"],
+      ]) {
+        if (!existing.has(key)) injected.push(`${key}: ${val}`);
+      }
+    } else if (/^content_id:/.test(line)) {
+      if (!existing.has("topic")) injected.push(`topic: ${topic}`);
+      if (!existing.has("owner")) injected.push(`owner: topic:${topic}`);
+    }
+  }
+  const rendered = injected.map((line) => {
+    const match = line.match(/^([A-Za-z_]\w*):\s*"(\[\[[^\]]+\]\])"\s*$/);
+    if (match && match[1].endsWith("_ref")) {
+      return `${match[1]}: "${absolutizeControlRef(match[2], base)}"`;
+    }
+    return line;
+  });
+  const frontmatter = rendered.join("\n").replace(/\n+$/, "");
+  const cid = yamlTopScalar(normalizedYaml, "content_id") || contentId;
+  const profile = yamlTopScalar(normalizedYaml, "profile");
+  const stage = yamlTopScalar(normalizedYaml, "stage");
+  const status = yamlTopScalar(normalizedYaml, "status");
+  const pubStatus = yamlTopScalar(normalizedYaml, "publication_status");
+  const deliveryTarget = yamlTopScalar(normalizedYaml, "delivery_target");
+  const nextAction = yamlTopScalar(normalizedYaml, "next_action").trim() || "继续推进当前阶段";
+  const body = [
+    "",
+    "---",
+    "",
+    `# 项目控制卡：${cid}`,
+    "",
+    `- **项目 ID**：\`${cid}\``,
+    `- **体裁 Profile**：\`${profile || "未设置"}\``,
+    `- **当前阶段**：\`stage: ${stage}\`（\`status: ${status}\` · \`publication_status: ${pubStatus}\` · 交付目标 \`${deliveryTarget}\`）`,
+    `- **下一步动作**：${nextAction}`,
+    "",
+  ];
+  return `---\n${frontmatter}\n${body.join("\n")}`;
+}
+
+function controlCardMatchesYaml(yamlText, cardText, topic, contentId) {
+  const normalizeCard = (value) =>
+    String(value ?? "")
+      .replace(/\r\n/g, "\n")
+      .replace(/\n+---\n+/, "\n---\n\n");
+  return normalizeCard(buildControlCardFromYaml(topic, contentId, yamlText)) === normalizeCard(cardText);
+}
+
 const GENERIC_DOC_NAMES = new Set([
   "article",
   "index",
@@ -4455,6 +4545,62 @@ function recordAutoSyncFailure(plugin, component, error) {
   return { message, repeated };
 }
 
+function markPluginSelfWrittenPath(plugin, path, ttlMs = AUTO_ROUTE_COOLDOWN_MS + 1500) {
+  if (!plugin || !path) return;
+  const now = Date.now();
+  const map = (plugin.selfWrittenPaths ||= new Map());
+  for (const [key, exp] of map) {
+    if (exp <= now) map.delete(key);
+  }
+  map.set(path, now + ttlMs);
+}
+
+function isPluginSelfWrittenPath(plugin, path) {
+  const map = plugin?.selfWrittenPaths;
+  if (!path || !map?.size) return false;
+  const exp = map.get(path);
+  if (!exp) return false;
+  if (exp <= Date.now()) {
+    map.delete(path);
+    return false;
+  }
+  return true;
+}
+
+async function inspectAndRefreshPluginControlCard(plugin, contentId, topic) {
+  const base = `Topics/${topic}/content-projects/${contentId}`;
+  const yamlPath = `${base}/project.yaml`;
+  const cardPath = `${base}/project.md`;
+  try {
+    const adapter = plugin.app?.vault?.adapter;
+    if (!adapter) return { refreshed: false, yamlChanged: true };
+    const seenYaml = (plugin.lastSeenProjectYaml ||= new Map());
+    const yamlExists = await adapter.exists(yamlPath);
+    const yamlText = yamlExists ? await adapter.read(yamlPath) : null;
+    const hadSameYaml = typeof yamlText === "string" && seenYaml.get(yamlPath) === yamlText;
+    if (typeof yamlText === "string") {
+      seenYaml.set(yamlPath, yamlText);
+    }
+
+    if (!(await adapter.exists(cardPath))) {
+      return { refreshed: false, yamlChanged: !hadSameYaml };
+    }
+    const cardText = await adapter.read(cardPath);
+    if (!isGeneratedControlCard(cardText)) {
+      return { refreshed: false, yamlChanged: !hadSameYaml };
+    }
+    if (typeof yamlText === "string" && controlCardMatchesYaml(yamlText, cardText, topic, contentId)) {
+      return { refreshed: false, yamlChanged: false };
+    }
+    markPluginSelfWrittenPath(plugin, cardPath);
+    await plugin.runAnks(["content", "control-card", contentId, "--topic", topic, "--force"]);
+    return { refreshed: true, yamlChanged: true };
+  } catch (error) {
+    console.warn("[Crisp Launchpad] control card refresh failed:", error);
+    return { refreshed: false, yamlChanged: true };
+  }
+}
+
 class CrispLaunchpadPlugin extends Plugin {
   readCrispReleaseCache() {
     try {
@@ -4584,6 +4730,10 @@ class CrispLaunchpadPlugin extends Plugin {
     this.autoSyncRunning = false;
     this.autoSyncDirty = { actions: false, knowledge: false, snapshot: false };
     this.autoSyncIndexTopics = new Set();
+    this.autoSyncCardProjects = new Map();
+    this.autoSyncHasNonYamlChanges = false;
+    this.lastSeenProjectYaml = new Map();
+    this.selfWrittenPaths = new Map();
     this.autoSyncIgnoreUntil = 0;
     this.autoSyncLastError = "";
     this.autoSyncLastErrorAt = 0;
@@ -4694,28 +4844,28 @@ class CrispLaunchpadPlugin extends Plugin {
         ) {
           return;
         }
-        this.handleAutoRouteCandidate(file);
+        this.handleAutoRouteCandidate(file, "metadata");
       }),
     );
     this.registerEvent(
       this.app.vault.on("create", (file) => {
-        this.handleAutoRouteCandidate(file);
+        this.handleAutoRouteCandidate(file, "create");
       }),
     );
     this.registerEvent(
       this.app.vault.on("modify", (file) => {
-        this.handleAutoRouteCandidate(file);
+        this.handleAutoRouteCandidate(file, "modify");
       }),
     );
     this.registerEvent(
       this.app.vault.on("rename", (file, oldPath) => {
-        this.handleAutoRouteCandidate(file);
-        this.handleAutoRouteCandidate({ path: oldPath });
+        this.handleAutoRouteCandidate(file, "rename");
+        this.handleAutoRouteCandidate({ path: oldPath }, "delete");
       }),
     );
     this.registerEvent(
       this.app.vault.on("delete", (file) => {
-        this.handleAutoRouteCandidate(file);
+        this.handleAutoRouteCandidate(file, "delete");
       }),
     );
     /* 换日后重画：定时到零点；电脑睡过零点时定时器会晚到，窗口回到前台再查一次。 */
@@ -4781,23 +4931,40 @@ class CrispLaunchpadPlugin extends Plugin {
     this.refreshViews();
   }
 
-  handleAutoRouteCandidate(file) {
+  markSelfWrittenPath(path, ttlMs = AUTO_ROUTE_COOLDOWN_MS + 1500) {
+    markPluginSelfWrittenPath(this, path, ttlMs);
+  }
+
+  isSelfWrittenPath(path) {
+    return isPluginSelfWrittenPath(this, path);
+  }
+
+  handleAutoRouteCandidate(file, eventType = "") {
     if (this.unloaded) return;
-    if (textOr(file?.path) === ROUTING_RULES_PATH) {
+    const path = textOr(file?.path);
+    if (path === ROUTING_RULES_PATH) {
       void this.loadRouterIgnorePrefixes();
       return;
     }
-    const indexTopic = contentIndexTopicForPath(file?.path);
-    const cardProject = controlCardProjectForPath(file?.path);
+    if (isPluginSelfWrittenPath(this, path)) {
+      return;
+    }
+    const isDelete = eventType === "delete";
+    if (isDelete) {
+      this.lastSeenProjectYaml?.delete?.(path);
+    }
+    const indexTopic = contentIndexTopicForPath(path);
+    const cardProject = isDelete ? null : controlCardProjectForPath(path);
     // 删除整个项目目录时事件路径是文件夹（无扩展名），eventBridgeKind 不认，
     // 但派生的 content-projects/index.md 仍需重建。
-    const kind = eventBridgeKind(file?.path) || (indexTopic ? "snapshot" : "");
+    const kind = eventBridgeKind(path) || (indexTopic ? "snapshot" : "");
     if (!kind) return;
-    this.queueEventBridge(kind, indexTopic, cardProject);
+    const isYamlCandidateOnly = Boolean(cardProject) && !isDelete;
+    this.queueEventBridge(kind, indexTopic, cardProject, isYamlCandidateOnly);
   }
 
   /* "actions" 来自 Tempo 的 crisp-tempo:state：重建 CLI 用的行动快照，视图跟着刷新。 */
-  queueEventBridge(kind, indexTopic = "", cardProject = null) {
+  queueEventBridge(kind, indexTopic = "", cardProject = null, isYamlCandidateOnly = false) {
     if (this.unloaded) return;
     // Local views must follow deletions/renames even when CLI automation is off
     // (including mobile). Merge vault and metadata events into one render.
@@ -4807,6 +4974,9 @@ class CrispLaunchpadPlugin extends Plugin {
     }, 1200);
     if (!this.settings.autoRouteEnabled || !this.canRunAnks()) return;
     this.autoSyncDirty[kind] = true;
+    if (kind !== "actions" && !isYamlCandidateOnly) {
+      this.autoSyncHasNonYamlChanges = true;
+    }
     if (indexTopic) (this.autoSyncIndexTopics ||= new Set()).add(indexTopic);
     if (cardProject) {
       (this.autoSyncCardProjects ||= new Map()).set(cardProject.contentId, cardProject.topic);
@@ -4838,6 +5008,8 @@ class CrispLaunchpadPlugin extends Plugin {
     }
     const pending = { ...this.autoSyncDirty };
     this.autoSyncDirty = { actions: false, knowledge: false, snapshot: false };
+    const hasNonYamlChanges = Boolean(this.autoSyncHasNonYamlChanges);
+    this.autoSyncHasNonYamlChanges = false;
     const indexTopics = [...(this.autoSyncIndexTopics || [])];
     this.autoSyncIndexTopics = new Set();
     const cardProjects = [...(this.autoSyncCardProjects || new Map())];
@@ -4849,11 +5021,26 @@ class CrispLaunchpadPlugin extends Plugin {
       /* 项目在插件外被删除、改名或改了控制文件时，index.md 不会自己更新，
          health 随即报 BROKEN_LINK_PATH。content index 只在内容变化时写入，
          且 index.md 本身不入队，不会自我触发。 */
+      let anyCardRefreshed = false;
+      let anyYamlChanged = false;
       for (const [contentId, topic] of cardProjects) {
-        await this.refreshGeneratedControlCard(contentId, topic);
+        const outcome = await inspectAndRefreshPluginControlCard(this, contentId, topic);
+        if (outcome.refreshed) anyCardRefreshed = true;
+        if (outcome.yamlChanged) anyYamlChanged = true;
+      }
+      const onlyYamlCandidates =
+        cardProjects.length > 0 && !hasNonYamlChanges && !pending.actions && !pending.knowledge;
+      if (onlyYamlCandidates && !anyCardRefreshed && !anyYamlChanged) {
+        this.refreshViews();
+        return;
       }
       for (const topic of indexTopics) {
-        await this.syncContentIndex(topic);
+        if (typeof this.syncContentIndex === "function") {
+          await this.syncContentIndex(topic);
+        } else {
+          markPluginSelfWrittenPath(this, `Topics/${topic}/content-projects/index.md`);
+          await this.runAnks(["content", "index", "--topic", topic]);
+        }
       }
       if (pending.knowledge) {
         recordAutoSyncAttempt(this, "route");
@@ -4867,10 +5054,9 @@ class CrispLaunchpadPlugin extends Plugin {
       if (pending.knowledge || pending.snapshot) {
         recordAutoSyncAttempt(this, "snapshot");
         try {
-          /* 只重建 content/index：它们各约 0.14s，而 health 要扫全库（约 3.4s），
-             并且 health 一旦有 blocking，`snapshot build` 会整体失败、连 content/index
-             都不写。health 因此统一合并到停顿后再补，避免快照管道被一个 blocking 拖停。 */
-          await this.runAnks(["snapshot", "build", "--only", "content,index"]);
+          /* 常规事件桥快照只读索引统计（--read-only-index），不触发全库扫盘写 SQLite；
+             索引同步留给手动刷新、环境修复与定时维护。health 仍合并到停顿后再补。 */
+          await this.runAnks(["snapshot", "build", "--only", "content,index", "--read-only-index"]);
           this.scheduleHealthRebuild();
           recordAutoSyncSuccess(this, "snapshot");
         } catch (error) {
@@ -5053,19 +5239,14 @@ class CrispLaunchpadPlugin extends Plugin {
     }
   }
 
-  /* project.yaml 在插件外被改时，只刷新生成的控制卡；手写卡保持原样。 */
+  /* project.yaml 在插件外被改时，只刷新生成的控制卡；未实质变化的 YAML 不拉起子进程，手写卡保持原样。 */
+  async inspectAndRefreshControlCard(contentId, topic) {
+    return inspectAndRefreshPluginControlCard(this, contentId, topic);
+  }
+
   async refreshGeneratedControlCard(contentId, topic) {
-    const cardPath = `Topics/${topic}/content-projects/${contentId}/project.md`;
-    try {
-      const adapter = this.app.vault.adapter;
-      if (!(await adapter.exists(cardPath))) return false;
-      if (!isGeneratedControlCard(await adapter.read(cardPath))) return false;
-      await this.runAnks(["content", "control-card", contentId, "--topic", topic, "--force"]);
-      return true;
-    } catch (error) {
-      console.warn("[Crisp Launchpad] control card refresh failed:", error);
-      return false;
-    }
+    const outcome = await inspectAndRefreshPluginControlCard(this, contentId, topic);
+    return outcome.refreshed;
   }
 
   async loadRouterIgnorePrefixes() {
@@ -5085,6 +5266,8 @@ class CrispLaunchpadPlugin extends Plugin {
   async syncContentIndex(topic = "") {
     if (!this.canRunAnks()) return false;
     try {
+      const targetTopic = topic || "self-media";
+      markPluginSelfWrittenPath(this, `Topics/${targetTopic}/content-projects/index.md`);
       const args = ["content", "index"];
       if (topic) args.push("--topic", topic);
       await this.runAnks(args);
@@ -5877,6 +6060,8 @@ module.exports.eventBridgeKind = eventBridgeKind;
 module.exports.contentIndexTopicForPath = contentIndexTopicForPath;
 module.exports.controlCardProjectForPath = controlCardProjectForPath;
 module.exports.isGeneratedControlCard = isGeneratedControlCard;
+module.exports.buildControlCardFromYaml = buildControlCardFromYaml;
+module.exports.controlCardMatchesYaml = controlCardMatchesYaml;
 module.exports.parseRouterIgnorePrefixes = parseRouterIgnorePrefixes;
 module.exports.setRouterIgnorePrefixes = setRouterIgnorePrefixes;
 module.exports.ROUTER_IGNORE_PREFIXES = ROUTER_IGNORE_PREFIXES;

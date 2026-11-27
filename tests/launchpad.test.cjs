@@ -237,17 +237,17 @@ test("收窄: snapshot 类变更只重建 content/index，health 合并延后", 
   await plugin.runEventBridgeSync();
   assert.deepEqual(
     calls,
-    ["snapshot build --only content,index"],
-    "内容项目编辑不应再触发 route fix 或全量重建",
+    ["snapshot build --only content,index --read-only-index"],
+    "内容项目编辑不应再触发 route fix 或写盘式索引同步",
   );
   assert.ok(plugin.healthRebuildTimer, "health 应合并到停顿后再补一次");
   clearTimeout(plugin.healthRebuildTimer);
 
-  // knowledge 类变更：route fix + 同样只重建 content/index
+  // knowledge 类变更：route fix + 同样只重建只读索引快照
   calls.length = 0;
   plugin.autoSyncDirty = { actions: false, knowledge: true, snapshot: false };
   await plugin.runEventBridgeSync();
-  assert.deepEqual(calls, ["route fix --min-confidence 1", "snapshot build --only content,index"]);
+  assert.deepEqual(calls, ["route fix --min-confidence 1", "snapshot build --only content,index --read-only-index"]);
   assert.ok(plugin.healthRebuildTimer, "health 仍然延后补，不阻塞主路径");
   clearTimeout(plugin.healthRebuildTimer);
 });
@@ -274,7 +274,7 @@ test("F3: 自动事件桥的组件成功不能清除另一组件的错误", asyn
 
   await plugin.runEventBridgeSync();
 
-  assert.deepEqual(calls, ["snapshot build --only content,index", "actions snapshot"]);
+  assert.deepEqual(calls, ["snapshot build --only content,index --read-only-index", "actions snapshot"]);
   assert.match(plugin.autoSyncLastError, /index collector failed/);
   assert.match(plugin.autoSyncLastError, /快照|snapshot/);
   assert.equal(plugin.autoSyncStatus.snapshot.error, "index collector failed");
@@ -1042,13 +1042,13 @@ test("事件桥：删除项目目录会先重建对应 Topic 的 content index�
   clearTimeout(plugin.healthRebuildTimer);
   assert.deepEqual(calls, [
     "content index --topic self-media",
-    "snapshot build --only content,index",
+    "snapshot build --only content,index --read-only-index",
   ]);
   calls.length = 0;
   plugin.autoSyncDirty.snapshot = true;
   await plugin.runEventBridgeSync();
   clearTimeout(plugin.healthRebuildTimer);
-  assert.deepEqual(calls, ["snapshot build --only content,index"], "index 队列消费后清空");
+  assert.deepEqual(calls, ["snapshot build --only content,index --read-only-index"], "index 队列消费后清空");
 });
 
 test("推进内容项目：先重新物化控制卡，再重建系统快照", async () => {
@@ -1160,7 +1160,7 @@ test("事件桥：外部改 project.yaml 只刷新生成的控制卡，且先于
   assert.deepEqual(calls, [
     "content control-card GEN --topic self-media --force",
     "content index --topic self-media",
-    "snapshot build --only content,index",
+    "snapshot build --only content,index --read-only-index",
   ]);
 });
 
@@ -1222,4 +1222,127 @@ test("事件桥：routing-rules.toml 变化只重载忽略前缀，不排队 CLI
   assert.equal(reloads, 1);
   assert.deepEqual(plugin.autoSyncDirty, { actions: false, knowledge: false, snapshot: false });
   assert.equal(plugin.autoSyncTimer, undefined);
+});
+
+test("事件桥节流：41 卡突发中未变化的 project.yaml 不触发子进程，真实变更只更新对应卡且屏蔽回声", async () => {
+  const calls = [];
+  const store = {};
+  const makeYaml = (id, stage = "drafting") => [
+    "schema_version: 1",
+    `content_id: ${id}`,
+    "platform: wechat",
+    "track: obsidian",
+    "profile: standard-essay",
+    "status: draft",
+    `stage: ${stage}`,
+    "delivery_target: publish-ready",
+    'brief_ref: "[[brief]]"',
+    "next_action: 继续推进当前阶段",
+  ].join("\n") + "\n";
+  const makeCard = (id, stage = "drafting") => [
+    "---",
+    "schema_version: 1",
+    "type: output",
+    "artifact_type: content-project",
+    "content_role: project-control",
+    `content_id: ${id}`,
+    "topic: self-media",
+    "owner: topic:self-media",
+    "platform: wechat",
+    "track: obsidian",
+    "profile: standard-essay",
+    "status: draft",
+    `stage: ${stage}`,
+    "delivery_target: publish-ready",
+    `brief_ref: "[[Topics/self-media/content-projects/${id}/brief]]"`,
+    "next_action: 继续推进当前阶段",
+    "---",
+    "",
+    `# 项目控制卡：${id}`,
+    "",
+    `- **项目 ID**：\`${id}\``,
+    "- **体裁 Profile**：`standard-essay`",
+    `- **当前阶段**：\`stage: ${stage}\`（\`status: draft\` · \`publication_status: \` · 交付目标 \`publish-ready\`）`,
+    "- **下一步动作**：继续推进当前阶段",
+    "",
+  ].join("\n");
+
+  for (let i = 1; i <= 40; i += 1) {
+    const id = `WECHAT-20261100-P${String(i).padStart(2, "0")}`;
+    store[`Topics/self-media/content-projects/${id}/project.yaml`] = makeYaml(id, "drafting");
+    store[`Topics/self-media/content-projects/${id}/project.md`] = makeCard(id, "drafting");
+  }
+  const changedId = "WECHAT-20261100-P41";
+  store[`Topics/self-media/content-projects/${changedId}/project.yaml`] = makeYaml(changedId, "reviewing");
+  store[`Topics/self-media/content-projects/${changedId}/project.md`] = makeCard(changedId, "drafting");
+
+  const plugin = Object.assign(Object.create(launchpad.prototype), {
+    settings: { autoRouteEnabled: true },
+    canRunAnks: () => true,
+    unloaded: false,
+    autoSyncRunning: false,
+    autoSyncDirty: { actions: false, knowledge: false, snapshot: false },
+    autoSyncIgnoreUntil: 0,
+    healthRebuildTimer: null,
+    refreshViews: () => {},
+    app: {
+      vault: {
+        adapter: {
+          exists: async (path) => path in store,
+          read: async (path) => store[path],
+        },
+      },
+    },
+    runAnks: async (args) => {
+      calls.push(args.join(" "));
+      if (args[0] === "content" && args[1] === "control-card") {
+        const cid = args[2];
+        const cardPath = `Topics/self-media/content-projects/${cid}/project.md`;
+        store[cardPath] = makeCard(cid, "reviewing");
+        // 模拟 Obsidian 监听到自身写回 project.md 并发出 modify + metadataCache changed 回声
+        plugin.handleAutoRouteCandidate({ path: cardPath }, "modify");
+        plugin.handleAutoRouteCandidate({ path: cardPath }, "metadata");
+      }
+      if (args[0] === "content" && args[1] === "index") {
+        plugin.handleAutoRouteCandidate({ path: "Topics/self-media/content-projects/index.md" }, "modify");
+      }
+    },
+  });
+
+  // 1) 41 个 project.yaml 同时触发 modify + 1 个已删除项目触发 delete
+  for (let i = 1; i <= 41; i += 1) {
+    const id = `WECHAT-20261100-P${String(i).padStart(2, "0")}`;
+    plugin.handleAutoRouteCandidate({ path: `Topics/self-media/content-projects/${id}/project.yaml` }, "modify");
+  }
+  plugin.handleAutoRouteCandidate({ path: "Topics/self-media/content-projects/DELETED/project.yaml" }, "delete");
+  clearTimeout(plugin.autoSyncTimer);
+  clearTimeout(plugin.refreshTimer);
+
+  try {
+    await plugin.runEventBridgeSync();
+
+    // 40 个未变项目与 1 个删除事件均 0 次调用 control-card；仅 P41 跑 1 次；回声未触发第二轮定时器
+    assert.deepEqual(calls, [
+      `content control-card ${changedId} --topic self-media --force`,
+      "content index --topic self-media",
+      "snapshot build --only content,index --read-only-index",
+    ]);
+    assert.equal(plugin.autoSyncDirty.snapshot, false, "自身写 project.md 与 index.md 的回声不应重新标脏 snapshot");
+
+    // 2) 全部 41 个 project.yaml 再次突发无实质变化的 modify 事件（如 git / iCloud 重刷 stat）：应 0 次子进程调用
+    calls.length = 0;
+    plugin.autoSyncIgnoreUntil = 0;
+    for (let i = 1; i <= 41; i += 1) {
+      const id = `WECHAT-20261100-P${String(i).padStart(2, "0")}`;
+      plugin.handleAutoRouteCandidate({ path: `Topics/self-media/content-projects/${id}/project.yaml` }, "modify");
+    }
+    clearTimeout(plugin.autoSyncTimer);
+    clearTimeout(plugin.refreshTimer);
+    await plugin.runEventBridgeSync();
+    assert.deepEqual(calls, [], "全部 project.yaml 内容未变时不应拉起任何 CLI 子进程");
+  } finally {
+    clearTimeout(plugin.autoSyncTimer);
+    clearTimeout(plugin.healthRebuildTimer);
+    clearTimeout(plugin.refreshTimer);
+  }
 });
