@@ -2,6 +2,7 @@
    Crisp Launchpad - native ANKS launchpad for Obsidian
    ========================================================================== */
 
+const obsidian = require("obsidian");
 const {
   Plugin,
   ItemView,
@@ -16,7 +17,20 @@ const {
   addIcon: registerIcon = (() => {}),
   requestUrl = null,
   apiVersion = "",
-} = require("obsidian");
+} = obsidian;
+
+// 界面语言跟随 Obsidian：中文（含繁体）显示中文，其他语言显示英文；读不到（测试）时用中文。
+const UI_ZH = (() => {
+  try {
+    if (typeof obsidian.getLanguage === "function") return /^zh\b/i.test(obsidian.getLanguage() || "en");
+    return /^zh\b/i.test(window.localStorage.getItem("language") || "en");
+  } catch (_) {
+    return true;
+  }
+})();
+const t = (zh, en) => (UI_ZH ? zh : en);
+const enDays = (n) => `${n} ${n === 1 ? "day" : "days"}`;
+const enItems = (n) => `${n} ${n === 1 ? "item" : "items"}`;
 
 // Obsidian's Plugin.loadData() returns null for a missing data.json but undefined when the file exists
 // and cannot be read or parsed (sync conflict, interrupted write), and Plugin.saveData() swallows write
@@ -94,24 +108,24 @@ const AUTO_HEALTH_REBUILD_MS = 90 * 1000;
 const REVIEW_DONE_COOLDOWN_DAYS = 14;
 const PULSE_PLUGIN_ID = "crisp-pulse";
 /* ANKS health 的 STALE_INBOX：vault_sweeper 里未归位且超过 3 天的材料。和「待整理」（全部未归位）不是一个数。 */
-const STALE_INBOX_LABEL = "超过 3 天未整理";
+const STALE_INBOX_LABEL = t("超过 3 天未整理", "Unsorted for over 3 days");
 /* 发布前的阶段超过这么多天没动，项目行标警示色。 */
 const STUCK_WARNING_DAYS = 14;
 /* ANKS health 的问题代码在界面上的名字和去处；没列到的代码原样显示。 */
 const FINDING_CODE_LABEL = {
   STALE_INBOX: STALE_INBOX_LABEL,
-  ORPHAN_ASSET_OLD: "没有被引用的旧附件",
-  ORPHAN_ASSET_RECENT: "没有被引用的新附件",
-  UNROUTABLE_NOTE: "无法自动归位的笔记",
-  LEGACY_PROVENANCE_UNVERIFIED: "来源未核验的知识笔记",
-  PENDING_WRITEBACK: "待回写",
-  WIP_OVERFLOW: "在制内容过多",
-  FORWARD_LINK: "指向未建笔记的链接",
+  ORPHAN_ASSET_OLD: t("没有被引用的旧附件", "Unreferenced old attachments"),
+  ORPHAN_ASSET_RECENT: t("没有被引用的新附件", "Unreferenced new attachments"),
+  UNROUTABLE_NOTE: t("无法自动归位的笔记", "Notes that can't be routed"),
+  LEGACY_PROVENANCE_UNVERIFIED: t("来源未核验的知识笔记", "Knowledge notes with unverified sources"),
+  PENDING_WRITEBACK: t("待回写", "Pending writeback"),
+  WIP_OVERFLOW: t("在制内容过多", "Too much content in progress"),
+  FORWARD_LINK: t("指向未建笔记的链接", "Links to missing notes"),
 };
 const FINDING_CODE_TARGET = {
-  STALE_INBOX: { tab: "knowledge", label: "去整理" },
-  PENDING_WRITEBACK: { tab: "review", label: "去复盘" },
-  WIP_OVERFLOW: { tab: "create", label: "去创作" },
+  STALE_INBOX: { tab: "knowledge", label: t("去整理", "Sort") },
+  PENDING_WRITEBACK: { tab: "review", label: t("去复盘", "Review") },
+  WIP_OVERFLOW: { tab: "create", label: t("去创作", "Create") },
 };
 const FINDING_SEVERITY_ORDER = { blocking: 0, error: 0, operational: 1, informational: 2 };
 const FINDING_GROUP_PREVIEW = 20;
@@ -119,11 +133,11 @@ const PULSE_REFRESH_DEBOUNCE_MS = 1500;
 /* 速记「待处理」只看近 7 天：更早还没去处的速记当成记录，在 Pulse 里照样能看、能搜。 */
 const MEMO_BACKLOG_DAYS = 7;
 const PAGES = [
-  { id: "today", name: "今天" },
-  { id: "create", name: "创作" },
-  { id: "knowledge", name: "知识" },
-  { id: "review", name: "复盘" },
-  { id: "system", name: "系统" },
+  { id: "today", name: t("今天", "Today") },
+  { id: "create", name: t("创作", "Create") },
+  { id: "knowledge", name: t("知识", "Knowledge") },
+  { id: "review", name: t("复盘", "Review") },
+  { id: "system", name: t("系统", "System") },
 ];
 
 /* ==========================================================================
@@ -143,31 +157,31 @@ const PAGES = [
 const WORKSPACE_MODES = ["auto", "content-ops", "knowledge", "actions-only"];
 
 const PAGE_CATALOG = {
-  today: "今天",
-  create: "创作",
-  knowledge: "知识",
-  review: "复盘",
-  system: "系统",
+  today: t("今天", "Today"),
+  create: t("创作", "Create"),
+  knowledge: t("知识", "Knowledge"),
+  review: t("复盘", "Review"),
+  system: t("系统", "System"),
 };
 
 const LAUNCHPAD_PROFILES = {
   /* 有内容流水线：创作 + 复盘都有意义 */
   "content-ops": {
-    heroTitle: "ANKS · 内容工作台",
+    heroTitle: t("ANKS · 内容工作台", "ANKS · Content workspace"),
     tabs: ["today", "create", "knowledge", "review", "system"],
     features: { create: true, review: true, kernelPill: true, workGrid: true },
     kpis: ["projects", "inbox", "knowledge", "raw", "outputs", "active"],
   },
   /* 有知识层但没有内容流水线：去掉创作页，保留复盘（行动收口与知识回写仍适用） */
   knowledge: {
-    heroTitle: "ANKS · 知识工作台",
+    heroTitle: t("ANKS · 知识工作台", "ANKS · Knowledge workspace"),
     tabs: ["today", "knowledge", "review", "system"],
     features: { create: false, review: true, kernelPill: true, workGrid: true },
     kpis: ["inbox", "knowledge", "raw", "outputs", "active"],
   },
   /* 陌生库：只剩行动层与系统页，也不再显示 DSH 状态（对非 ANKS 用户没有意义） */
   "actions-only": {
-    heroTitle: "行动工作台",
+    heroTitle: t("行动工作台", "Action workspace"),
     tabs: ["today", "system"],
     features: { create: false, review: false, kernelPill: false, workGrid: false },
     /* 只剩「近 7 天更新」：其余 KPI 都指向 ANKS 的对象层，陌生库里恒为 0 且点开是「未找到」 */
@@ -273,12 +287,12 @@ function resolveWorkspaceProfile(capabilities, mode = "auto") {
 
 /* KPI 卡的定义：路径用占位符，避免把 self-media 写死。形态决定显示哪几项。 */
 const KPI_DEFINITIONS = {
-  projects: { label: "内容项目", hint: "创作流水线在管", path: "Topics/{contentTopic}/content-projects" },
-  inbox: { label: "待整理", hint: "raw/inbox 未归位", path: "Topics/{topic}/raw/inbox" },
-  knowledge: { label: "知识对象", hint: "source/knowledge 等", path: "Topics/{topic}/knowledge" },
-  raw: { label: "原始素材", hint: "raw 证据层", path: "Topics/{topic}/raw" },
-  outputs: { label: "产出", hint: "output 交付物", path: "Topics/{topic}/outputs" },
-  active: { label: "近 7 天更新", hint: "7 天内变更", path: "Topics" },
+  projects: { label: t("内容项目", "Content projects"), hint: t("创作流水线在管", "In the creation pipeline"), path: "Topics/{contentTopic}/content-projects" },
+  inbox: { label: t("待整理", "To sort"), hint: t("raw/inbox 未归位", "Unrouted in raw/inbox"), path: "Topics/{topic}/raw/inbox" },
+  knowledge: { label: t("知识对象", "Knowledge objects"), hint: t("source/knowledge 等", "source/knowledge, etc."), path: "Topics/{topic}/knowledge" },
+  raw: { label: t("原始素材", "Raw material"), hint: t("raw 证据层", "raw evidence layer"), path: "Topics/{topic}/raw" },
+  outputs: { label: t("产出", "Outputs"), hint: t("output 交付物", "output deliverables"), path: "Topics/{topic}/outputs" },
+  active: { label: t("近 7 天更新", "Updated in 7 days"), hint: t("7 天内变更", "Changed within 7 days"), path: "Topics" },
 };
 
 /* 主 Topic：优先内容 Topic，其次知识 Topic，再其次任意 Topic；保留旧默认值以兼容
@@ -344,15 +358,15 @@ function resolveKpiTarget(template, capabilities) {
 /* 行动面板：按 ANKS 自己的循环组织 —— 捕获 → 待整理 → 行动，另加收藏。 */
 const PANEL_TAB_KEY = "crisp-launchpad-panel-tab";
 const PANEL_TABS = [
-  { id: "today", name: "今天" },
-  { id: "capture", name: "捕获" },
-  { id: "triage", name: "待整理" },
-  { id: "bookmark", name: "收藏" },
+  { id: "today", name: t("今天", "Today") },
+  { id: "capture", name: t("捕获", "Capture") },
+  { id: "triage", name: t("待整理", "To sort") },
+  { id: "bookmark", name: t("收藏", "Bookmarks") },
 ];
 const CAPTURE_TYPES = [
-  { id: "scratch", name: "速记" },
-  { id: "idea", name: "灵感" },
-  { id: "link", name: "链接" },
+  { id: "scratch", name: t("速记", "Memo") },
+  { id: "idea", name: t("灵感", "Idea") },
+  { id: "link", name: t("链接", "Link") },
 ];
 const KNOWLEDGE_TYPES = ["source", "knowledge", "concept", "entity", "method", "framework"];
 const AUXILIARY_CONTENT_ROLES = new Set([
@@ -360,15 +374,15 @@ const AUXILIARY_CONTENT_ROLES = new Set([
 ]);
 /* 热力图按天展开时，把对象类型压成人能读的标签。 */
 const PAGE_TYPE_LABEL = {
-  raw: "原始素材",
-  source: "信源",
-  knowledge: "知识",
-  concept: "知识",
-  entity: "知识",
-  method: "知识",
-  framework: "知识",
-  output: "产出",
-  other: "未标类型",
+  raw: t("原始素材", "Raw"),
+  source: t("信源", "Source"),
+  knowledge: t("知识", "Knowledge"),
+  concept: t("知识", "Knowledge"),
+  entity: t("知识", "Knowledge"),
+  method: t("知识", "Knowledge"),
+  framework: t("知识", "Knowledge"),
+  output: t("产出", "Output"),
+  other: t("未标类型", "Untyped"),
 };
 const STAGE_ORDER = [
   "intake",
@@ -388,21 +402,21 @@ const STAGE_ORDER = [
   "archived",
 ];
 const STAGE_LABEL = {
-  intake: "选题输入",
-  brief: "简报",
-  research: "事实调研",
-  outline: "大纲",
-  drafting: "起草中",
-  "fact-check": "事实核验",
-  "style-check": "风格质检",
-  visual: "配图/视觉",
-  "mobile-preview": "移动预览",
-  "draft-box": "草稿箱",
-  "publish-ready": "准备发布",
-  reviewing: "待复盘",
-  distilled: "已提炼",
-  done: "已完成",
-  archived: "已归档",
+  intake: t("选题输入", "Topic intake"),
+  brief: t("简报", "Brief"),
+  research: t("事实调研", "Fact research"),
+  outline: t("大纲", "Outline"),
+  drafting: t("起草中", "Drafting"),
+  "fact-check": t("事实核验", "Fact check"),
+  "style-check": t("风格质检", "Style check"),
+  visual: t("配图/视觉", "Visuals"),
+  "mobile-preview": t("移动预览", "Mobile preview"),
+  "draft-box": t("草稿箱", "Draft box"),
+  "publish-ready": t("准备发布", "Ready to publish"),
+  reviewing: t("待复盘", "To review"),
+  distilled: t("已提炼", "Distilled"),
+  done: t("已完成", "Done"),
+  archived: t("已归档", "Archived"),
 };
 const DEFAULT_SETTINGS = {
   openOnStartup: true,
@@ -548,7 +562,7 @@ function strictTopicFromPath(path) {
 }
 
 function inboxFolder(inboxType, topic = "") {
-  if (!String(topic || "").trim()) throw new Error("捕获需要指定一个已存在的 Topic");
+  if (!String(topic || "").trim()) throw new Error(t("捕获需要指定一个已存在的 Topic", "Capture needs an existing topic"));
   if (inboxType === "idea") return `Topics/${topic}/raw/inbox/ideas`;
   if (inboxType === "link") return `Topics/${topic}/raw/inbox/links`;
   return `Topics/${topic}/raw/inbox/scratch`;
@@ -568,7 +582,7 @@ function generateCaptureId(now = new Date()) {
 function buildInboxNote(text, inboxType = "scratch", now = new Date(), topic = "") {
   const cleanType = ["idea", "link", "scratch"].includes(inboxType) ? inboxType : "scratch";
   const cleanTopic = sanitizeTitle(topic, "").replace(/\s+/g, "-");
-  if (!cleanTopic) throw new Error("捕获需要指定一个已存在的 Topic");
+  if (!cleanTopic) throw new Error(t("捕获需要指定一个已存在的 Topic", "Capture needs an existing topic"));
   const title = firstMeaningfulLine(text);
   const date = dateKey(now);
   const timeStr = formatFullDateTime(now);
@@ -606,7 +620,7 @@ function buildInboxNote(text, inboxType = "scratch", now = new Date(), topic = "
 /* 分工契约（docs/ROLE-CONTRACT.md）：装了且激活 Crisp Tempo 时，行动以 Tempo 为准。
    Launchpad 只读 Tempo 的 getActionOverview()，换成看板用的行动形状；完成、改期都回 Tempo 做。 */
 const TEMPO_PLUGIN_ID = "crisp-tempo";
-const TEMPO_REQUIRED_HINT = "行动由 Crisp Tempo 管理，请先启用并激活 Tempo";
+const TEMPO_REQUIRED_HINT = t("行动由 Crisp Tempo 管理，请先启用并激活 Tempo", "Actions are managed by Crisp Tempo, so enable and activate Tempo first");
 
 function tempoSummaryToAction(item) {
   const done = item?.bucket === "done";
@@ -614,7 +628,7 @@ function tempoSummaryToAction(item) {
     id: `tempo:${textOr(item?.id)}`,
     tempoId: textOr(item?.id),
     source: "tempo",
-    title: textOr(item?.title, "未命名行动"),
+    title: textOr(item?.title, t("未命名行动", "Untitled action")),
     done,
     due: isDateKey(item?.dueDate) ? item.dueDate : "",
     scheduled: isDateKey(item?.focusDate) ? item.focusDate : "",
@@ -646,35 +660,35 @@ function launchpadActionSourceId(text, day = dateKey(new Date())) {
    外观、氛围类插件（Ripple、Pets、Reading Rail 等）不属于工作流程，不放进来。 */
 const CRISP_TOOL_GROUPS = [
   {
-    label: "捕获",
+    label: t("捕获", "Capture"),
     tools: [
-      { plugin: "crisp-pulse", command: "crisp-pulse:quick-memo", name: "速记", icon: "pencil-line" },
-      { plugin: "crisp-asr", command: "crisp-asr:open", name: "转写", icon: "mic" },
-      { plugin: "crisp-visual", command: "crisp-visual:crisp-visual-paste-clipboard", name: "剪贴板图片", icon: "image-plus" },
+      { plugin: "crisp-pulse", command: "crisp-pulse:quick-memo", name: t("速记", "Memo"), icon: "pencil-line" },
+      { plugin: "crisp-asr", command: "crisp-asr:open", name: t("转写", "Transcribe"), icon: "mic" },
+      { plugin: "crisp-visual", command: "crisp-visual:crisp-visual-paste-clipboard", name: t("剪贴板图片", "Clipboard image"), icon: "image-plus" },
     ],
   },
   {
-    label: "规划",
+    label: t("规划", "Plan"),
     tools: [
       { plugin: "crisp-tempo", command: "crisp-tempo:open-tempo-view", name: "Tempo", icon: "list-checks" },
-      { plugin: "crisp-focus", command: "crisp-focus:open-pomodoro", name: "番茄钟", icon: "timer" },
+      { plugin: "crisp-focus", command: "crisp-focus:open-pomodoro", name: t("番茄钟", "Focus timer"), icon: "timer" },
       { plugin: "crisp-pulse", command: "crisp-pulse:open-crisp-pulse-view", name: "Pulse", icon: "activity" },
     ],
   },
   {
-    label: "检索",
+    label: t("检索", "Find"),
     tools: [
-      { plugin: "crisp-search", command: "crisp-search:open", name: "搜索", icon: "search" },
-      { plugin: "crisp-lens", command: "crisp-lens:open", name: "对象面板", icon: "scan-eye" },
-      { plugin: "crisp-annotations", command: "crisp-annotations:open-annotation-outline", name: "标注中心", icon: "highlighter" },
+      { plugin: "crisp-search", command: "crisp-search:open", name: t("搜索", "Search"), icon: "search" },
+      { plugin: "crisp-lens", command: "crisp-lens:open", name: t("对象面板", "Object panel"), icon: "scan-eye" },
+      { plugin: "crisp-annotations", command: "crisp-annotations:open-annotation-outline", name: t("标注中心", "Annotations"), icon: "highlighter" },
     ],
   },
   {
-    label: "创作",
+    label: t("创作", "Create"),
     tools: [
-      { plugin: "crisp-mind", command: "crisp-mind:create-crisp-mind", name: "新建导图", icon: "network" },
+      { plugin: "crisp-mind", command: "crisp-mind:create-crisp-mind", name: t("新建导图", "New mind map"), icon: "network" },
       { plugin: "crisp-dsh", command: "crisp-dsh:open-crisp-dsh", name: "DSH", icon: "bot" },
-      { plugin: "crisp-wechat-publisher", command: "crisp-wechat-publisher:open-wechat-sidebar-view", name: "公众号预览", icon: "send" },
+      { plugin: "crisp-wechat-publisher", command: "crisp-wechat-publisher:open-wechat-sidebar-view", name: t("公众号预览", "WeChat preview"), icon: "send" },
     ],
   },
 ];
@@ -688,11 +702,11 @@ function availableCrispTools(enabledPlugins, hasCommand) {
 }
 
 const BOOKMARK_KIND_LABEL = {
-  file: "文件",
-  folder: "文件夹",
-  search: "搜索",
-  graph: "图谱",
-  url: "链接",
+  file: t("文件", "File"),
+  folder: t("文件夹", "Folder"),
+  search: t("搜索", "Search"),
+  graph: t("图谱", "Graph"),
+  url: t("链接", "Link"),
 };
 
 function normalizeBookmarkEntries(list, limit = 6) {
@@ -707,7 +721,7 @@ function normalizeBookmarkEntries(list, limit = 6) {
     const target = path || url;
     if (!target) continue;
     normalized.push({
-      title: textOr(item.title, "") || path.split("/").pop() || url || "未命名",
+      title: textOr(item.title, "") || path.split("/").pop() || url || t("未命名", "Untitled"),
       kind,
       kindLabel: BOOKMARK_KIND_LABEL[kind] || kind,
       target,
@@ -902,7 +916,7 @@ function markProcessedContent(content, now = new Date(), topic = "self-media", i
   const stamp = formatFullDateTime(now);
   const source = String(content ?? "");
   const cleanTopic = sanitizeTitle(topic, "").replace(/\s+/g, "-");
-  if (!cleanTopic) throw new Error("原文不属于已配置 Topic，不能标记为已处理");
+  if (!cleanTopic) throw new Error(t("原文不属于已配置 Topic，不能标记为已处理", "The note doesn't belong to a configured topic, so it can't be marked processed"));
   const match = source.match(/^---\r?\n/);
   if (match) {
     const headStart = match[0].length;
@@ -1095,10 +1109,10 @@ function daysBetweenKeys(from, to) {
 }
 
 function dueCountdownLabel(days) {
-  if (days < 0) return `逾期 ${-days} 天`;
-  if (days === 0) return "今天截止";
-  if (days === 1) return "明天截止";
-  return `还剩 ${days} 天`;
+  if (days < 0) return t(`逾期 ${-days} 天`, `${enDays(-days)} overdue`);
+  if (days === 0) return t("今天截止", "Due today");
+  if (days === 1) return t("明天截止", "Due tomorrow");
+  return t(`还剩 ${days} 天`, `${enDays(days)} left`);
 }
 
 /* 未完成且有截止日的行动离截止还有几天（逾期为负）；其余返回 null。 */
@@ -1134,7 +1148,9 @@ function publishCountdown(project, today = dateKey(new Date())) {
   const planned = textOr(project?.planned_publish_at);
   if (!isDateKey(planned) || project?.status === "published" || project?.publication_status === "live") return null;
   const days = daysBetweenKeys(today, planned);
-  const text = days < 0 ? `已过计划发布日 ${-days} 天` : days === 0 ? "今天发布" : days === 1 ? "明天发布" : `距发布 ${days} 天`;
+  const text = days < 0
+    ? t(`已过计划发布日 ${-days} 天`, `${enDays(-days)} past planned date`)
+    : days === 0 ? t("今天发布", "Publishes today") : days === 1 ? t("明天发布", "Publishes tomorrow") : t(`距发布 ${days} 天`, `${enDays(days)} to publish`);
   return { text, tone: dueTone(days) };
 }
 
@@ -1147,8 +1163,8 @@ function actionItemMeta(item, today = dateKey(new Date())) {
   const days = dueDaysLeft(item, today);
   if (days !== null) return dueCountdownLabel(days);
   if (item?.due) return item.due.slice(5);
-  if (item?.bucket === "waiting") return "等待";
-  return "随时";
+  if (item?.bucket === "waiting") return t("等待", "Waiting");
+  return t("随时", "Anytime");
 }
 
 /* 工作台行动行右侧的时间：未完成的显示倒计时并按远近上色，确切日期放在悬停提示里。 */
@@ -1158,7 +1174,7 @@ function renderActionMeta(parent, item) {
     cls: days === null ? "" : `launchpad-action-due ${dueTone(days)}`.trim(),
     text: actionItemMeta(item),
   });
-  if (days !== null) el.setAttribute("title", `截止 ${item.due}`);
+  if (days !== null) el.setAttribute("title", t(`截止 ${item.due}`, `Due ${item.due}`));
   return el;
 }
 
@@ -1173,9 +1189,9 @@ function snapshotAge(generatedAt) {
 }
 
 function snapshotAgeLabel(ageHours) {
-  if (ageHours === null) return "时间未知";
-  if (ageHours < 1) return "刚刚检查";
-  return `${Math.round(ageHours)} 小时前检查`;
+  if (ageHours === null) return t("时间未知", "Time unknown");
+  if (ageHours < 1) return t("刚刚检查", "Checked just now");
+  return t(`${Math.round(ageHours)} 小时前检查`, `Checked ${Math.round(ageHours)}h ago`);
 }
 
 /* 路由器明确忽略的前缀（与 Sidecar/tools/knowledge-router/routing-rules.toml 的
@@ -1393,7 +1409,7 @@ function normalizeActionKey(value) {
 function findingBasename(finding) {
   const path = textOr(finding?.path || finding?.evidence?.path);
   const parts = path.split("/").filter(Boolean);
-  const rawName = (parts.pop() || "未命名对象").replace(/\.md$/i, "");
+  const rawName = (parts.pop() || t("未命名对象", "Untitled object")).replace(/\.md$/i, "");
   if (GENERIC_DOC_NAMES.has(rawName.toLowerCase()) && parts.length > 0) {
     const parent = parts.pop();
     const cleanParent = parent.replace(/^[A-Z0-9-]+-\d{8}-/i, "");
@@ -1404,10 +1420,10 @@ function findingBasename(finding) {
 
 function reviewFindingCategory(finding) {
   const path = textOr(finding?.path || finding?.evidence?.path).replace(/\\/g, "/");
-  if (path.includes("/content-projects/") || path.includes("/outputs/content/")) return "内容待回写";
-  if (path.includes("/outputs/health/")) return "报告待复核";
-  if (path.includes("/outputs/visualizations/")) return "图表待复核";
-  return "知识待回写";
+  if (path.includes("/content-projects/") || path.includes("/outputs/content/")) return t("内容待回写", "Content to write back");
+  if (path.includes("/outputs/health/")) return t("报告待复核", "Report to review");
+  if (path.includes("/outputs/visualizations/")) return t("图表待复核", "Chart to review");
+  return t("知识待回写", "Knowledge to write back");
 }
 
 /* 列表里的展示名：有独立标题就用标题；project.md / article.md 这类通用文件名
@@ -1427,7 +1443,7 @@ function pageTypeLabel(type) {
   return key ? PAGE_TYPE_LABEL[key.toLowerCase()] || key : PAGE_TYPE_LABEL.other;
 }
 
-const PLATFORM_LABEL = { xiaohongshu: "小红书", wechat: "公众号" };
+const PLATFORM_LABEL = { xiaohongshu: t("小红书", "Xiaohongshu"), wechat: t("公众号", "WeChat") };
 
 function platformLabel(platform) {
   const key = textOr(platform).trim();
@@ -1531,14 +1547,14 @@ function compactCommandError(stdout, stderr, fallback = "") {
       );
       const firstCode = firstBlocking?.code || Object.keys(payload.finding_codes || {})[0] || "";
       if (blocking > 0) {
-        return `失败：${blocking} blocking${firstCode ? ` · ${firstCode}` : ""}`;
+        return `${t("失败", "Failed")}${t("：", ": ")}${blocking} blocking${firstCode ? ` · ${firstCode}` : ""}`;
       }
       if (payload.status) {
-        return `失败：${payload.status}${firstCode ? ` · ${firstCode}` : ""}`;
+        return `${t("失败", "Failed")}${t("：", ": ")}${payload.status}${firstCode ? ` · ${firstCode}` : ""}`;
       }
       if (Array.isArray(payload.errors)) {
-        const firstError = payload.errors[0] || "未知校验错误";
-        return `校验未通过 · ${payload.errors.length} 项 · ${firstError}`;
+        const firstError = payload.errors[0] || t("未知校验错误", "Unknown validation error");
+        return t(`校验未通过 · ${payload.errors.length} 项 · ${firstError}`, `Validation failed · ${payload.errors.length} item(s) · ${firstError}`);
       }
     } catch (error) {
       // Fall back to a readable text line below.
@@ -1547,13 +1563,13 @@ function compactCommandError(stdout, stderr, fallback = "") {
   const line = text
     .split(/\r?\n/)
     .map((item) => item.trim())
-    .find((item) => item && !item.startsWith("{")) || "命令执行失败";
+    .find((item) => item && !item.startsWith("{")) || t("命令执行失败", "Command failed");
   return line.length > 180 ? `${line.slice(0, 177)}...` : line;
 }
 
 /* 界面上的中文状态。文件和快照里仍是英文值，只在显示时换。 */
-const CONTENT_STATUS_LABEL = { draft: "草稿", parked: "搁置", published: "已发布", deprecated: "已废弃" };
-const SEVERITY_LABEL = { blocking: "阻塞", operational: "待办", informational: "提示" };
+const CONTENT_STATUS_LABEL = { draft: t("草稿", "Draft"), parked: t("搁置", "Parked"), published: t("已发布", "Published"), deprecated: t("已废弃", "Deprecated") };
+const SEVERITY_LABEL = { blocking: t("阻塞", "Blocking"), operational: t("待办", "To do"), informational: t("提示", "Info") };
 
 function contentStatusLabel(status) {
   const value = textOr(status);
@@ -1595,7 +1611,7 @@ function insetCardBodies(root) {
 function topicBreakdown(pages) {
   const counts = new Map();
   for (const page of pages || []) {
-    const topic = inferTopicFromPath(page.path) || "其他";
+    const topic = inferTopicFromPath(page.path) || t("其他", "Other");
     counts.set(topic, (counts.get(topic) || 0) + 1);
   }
   const entries = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
@@ -1725,21 +1741,22 @@ function crispStamp(ms) {
 
 /** 复制给作者看的诊断信息：只有版本、平台、是否激活、文件是否齐全和体检状态；不含授权码、笔记内容或文件名。 */
 function buildCrispDiagnostics({ obsidianVersion = "", platform = "", items = [], health = null, checkedAt = 0, now = Date.now() }) {
-  const lines = [`Crisp 诊断 · ${crispStamp(now)}`, `Obsidian ${textOr(obsidianVersion, "未知")} · ${textOr(platform, "未知")}`];
-  lines.push(`版本检查：${checkedAt ? crispStamp(checkedAt) : "未检查"}`);
+  const unknown = t("未知", "unknown");
+  const lines = [`${t("Crisp 诊断", "Crisp diagnostics")} · ${crispStamp(now)}`, `Obsidian ${textOr(obsidianVersion, unknown)} · ${textOr(platform, unknown)}`];
+  lines.push(`${t("版本检查：", "Version check: ")}${checkedAt ? crispStamp(checkedAt) : t("未检查", "not checked")}`);
   if (health) {
     const counts = health.data?.counts || {};
     const age = snapshotAge(health.generated_at);
-    lines.push(`ANKS 体检：${textOr(health.data?.status, "未知")} · 阻塞 ${Number(counts.blocking || 0)} · 待办 ${Number(counts.operational || 0)} · ${age === null ? "时间未知" : `${Math.round(age)} 小时前`}`);
+    lines.push(t(`ANKS 体检：${textOr(health.data?.status, unknown)} · 阻塞 ${Number(counts.blocking || 0)} · 待办 ${Number(counts.operational || 0)} · ${age === null ? "时间未知" : `${Math.round(age)} 小时前`}`, `ANKS health: ${textOr(health.data?.status, unknown)} · blocking ${Number(counts.blocking || 0)} · to do ${Number(counts.operational || 0)} · ${age === null ? "time unknown" : `${Math.round(age)}h ago`}`));
   } else {
-    lines.push("ANKS 体检：无快照");
+    lines.push(t("ANKS 体检：无快照", "ANKS health: no snapshot"));
   }
   for (const item of items) {
     const parts = [`${item.id} ${item.version || "?"}`];
-    if (item.latest) parts[0] += item.hasUpdate ? `（最新 ${item.latest}）` : "（最新）";
-    if (!item.enabled) parts.push("未启用");
-    if (item.licensed !== null && item.licensed !== undefined) parts.push(item.licensed ? "已激活" : "未激活");
-    parts.push(item.missing.length ? `缺 ${item.missing.join("、")}` : "文件齐全");
+    if (item.latest) parts[0] += item.hasUpdate ? t(`（最新 ${item.latest}）`, ` (latest ${item.latest})`) : t("（最新）", " (up to date)");
+    if (!item.enabled) parts.push(t("未启用", "disabled"));
+    if (item.licensed !== null && item.licensed !== undefined) parts.push(item.licensed ? t("已激活", "Activated") : t("未激活", "Not activated"));
+    parts.push(item.missing.length ? t(`缺 ${item.missing.join("、")}`, `missing ${item.missing.join(", ")}`) : t("文件齐全", "all files present"));
     lines.push(parts.join(" · "));
   }
   return lines.join("\n");
@@ -1849,17 +1866,17 @@ class LaunchpadRenderer {
        形态没有 ANKS 语境时（陌生库）整条不渲染。 */
     if (this.profile.features.kernelPill) {
       const caps = this.capabilities || {};
-      let label = "内核就绪";
+      let label = t("内核就绪", "Kernel ready");
       let dotCls = "launchpad-dot";
-      let hint = "本机 ANKS 内核可用：快照刷新、内容项目与确定性转化均已开启。";
+      let hint = t("本机 ANKS 内核可用：快照刷新、内容项目与确定性转化均已开启。", "Local ANKS kernel available: snapshot refresh, content projects and deterministic conversions are on.");
       if (Platform.isMobile) {
-        label = "移动端只读";
+        label = t("移动端只读", "Mobile read-only");
         dotCls = "launchpad-dot is-inactive";
-        hint = "移动端不跑本地内核命令；速记、行动编辑与 Markdown 读写仍可用。";
+        hint = t("移动端不跑本地内核命令；速记、行动编辑与 Markdown 读写仍可用。", "Mobile does not run local kernel commands; memos, action editing and Markdown read/write still work.");
       } else if (!caps.hasCli) {
-        label = "内核缺失";
+        label = t("内核缺失", "Kernel missing");
         dotCls = "launchpad-dot is-inactive";
-        hint = "未找到 Sidecar/bin/anks：刷新快照、新建项目、转为选题等操作已关闭，界面只读现有快照与 Markdown。";
+        hint = t("未找到 Sidecar/bin/anks：刷新快照、新建项目、转为选题等操作已关闭，界面只读现有快照与 Markdown。", "Sidecar/bin/anks not found: refreshing snapshots, creating projects and converting to topics are off. The UI only reads existing snapshots and Markdown.");
       }
       const pill = actions.createDiv({ cls: "launchpad-kernel-pill" });
       pill.setAttribute("aria-label", hint);
@@ -1867,7 +1884,7 @@ class LaunchpadRenderer {
       pill.createSpan({ cls: dotCls });
       pill.createSpan({ text: label });
     }
-    const refresh = addButton(actions, "刷新", "launchpad-topbar-btn");
+    const refresh = addButton(actions, t("刷新", "Refresh"), "launchpad-topbar-btn");
     refresh.addEventListener("click", async () => {
       refresh.disabled = true;
       try {
@@ -1878,7 +1895,7 @@ class LaunchpadRenderer {
     });
     /* 启用了 Crisp Search 时放一个放大镜，和 Pulse 顶栏同一个入口。 */
     if (this.app.plugins?.enabledPlugins?.has?.("crisp-search") && this.plugin.hasCommand("crisp-search:open")) {
-      const search = actions.createEl("button", { cls: "launchpad-topbar-btn launchpad-topbar-icon-btn", attr: { type: "button", "aria-label": "搜索（Crisp Search）", "data-tooltip-position": "bottom" } });
+      const search = actions.createEl("button", { cls: "launchpad-topbar-btn launchpad-topbar-icon-btn", attr: { type: "button", "aria-label": t("搜索（Crisp Search）", "Search (Crisp Search)"), "data-tooltip-position": "bottom" } });
       setIcon(search, "search");
       search.addEventListener("click", () => this.plugin.runCrispCommand("crisp-search:open", "Crisp Search"));
     }
@@ -1900,13 +1917,13 @@ class LaunchpadRenderer {
     };
     const enabled = this.app.plugins?.enabledPlugins;
     if (enabled?.has?.(PULSE_PLUGIN_ID)) {
-      link("速记", () => this.plugin.runCrispCommand("crisp-pulse:open-memo-view", "Crisp Pulse 速记"));
+      link(t("速记", "Memo"), () => this.plugin.runCrispCommand("crisp-pulse:open-memo-view", t("Crisp Pulse 速记", "Crisp Pulse memo")));
     }
     if (this.plugin.usesTempo()) link("Tempo", () => this.plugin.openActionBoard());
     if (enabled?.has?.(PULSE_PLUGIN_ID)) {
       link("Pulse", () => this.plugin.runCrispCommand("crisp-pulse:open-crisp-pulse-view", "Crisp Pulse"));
     }
-    link("设置", () => {
+    link(t("设置", "Settings"), () => {
       this.app.setting?.open?.();
       this.app.setting?.openTabById?.(this.plugin.manifest?.id || "crisp-launchpad");
     });
@@ -1928,7 +1945,7 @@ class LaunchpadRenderer {
       ["blocking", SEVERITY_LABEL.blocking],
       ["operational", SEVERITY_LABEL.operational],
       ["informational", SEVERITY_LABEL.informational],
-      ["documents", "索引文档"],
+      ["documents", t("索引文档", "Indexed docs")],
     ]) {
       const metric = metrics.createDiv({ cls: "launchpad-status-metric" });
       metricValues[definition[0]] = metric.createDiv({
@@ -1939,11 +1956,11 @@ class LaunchpadRenderer {
     }
 
     const actions = strip.createDiv({ cls: "launchpad-actions launchpad-system-status-actions" });
-    const refresh = addButton(actions, "刷新快照", "launchpad-btn is-accent");
+    const refresh = addButton(actions, t("刷新快照", "Refresh snapshot"), "launchpad-btn is-accent");
     refresh.disabled =
       !this.plugin.settings.allowSnapshotRefresh || !this.plugin.canRunAnks();
     if (!this.plugin.canRunAnks()) {
-      refresh.title = "移动端只读取现有快照，请在桌面端刷新";
+      refresh.title = t("移动端只读取现有快照，请在桌面端刷新", "Mobile only reads existing snapshots. Refresh on desktop.");
     }
     refresh.addEventListener("click", async () => {
       refresh.disabled = true;
@@ -1951,24 +1968,24 @@ class LaunchpadRenderer {
         await this.view.plugin.refreshSystemSnapshots();
         await this.view.render();
       } catch (error) {
-        new Notice(`Crisp Launchpad：${error.message || error}`, 8000);
+        new Notice(`Crisp Launchpad${t("：", ": ")}${error.message || error}`, 8000);
         refresh.disabled = false;
       }
     });
-    const repair = addButton(actions, "环境修复");
+    const repair = addButton(actions, t("环境修复", "Repair environment"));
     repair.disabled = !this.plugin.canRunAnks();
-    if (repair.disabled) repair.title = "移动端不支持本地 CLI 修复";
+    if (repair.disabled) repair.title = t("移动端不支持本地 CLI 修复", "Local CLI repair isn't supported on mobile");
     repair.addEventListener("click", () => {
       new LaunchpadOnboardingModal(this.app, this.plugin, { repairOnly: true }).open();
     });
 
     if (!health) {
       dot.addClass("is-warning");
-      title.setText("系统快照缺失");
+      title.setText(t("系统快照缺失", "System snapshot missing"));
       meta.setText(
         this.plugin.canRunAnks()
-          ? "运行 `sh Sidecar/bin/anks snapshot build` 后重新打开启动台。"
-          : "移动端只读取现有快照；请在桌面端生成后同步 Vault。",
+          ? t("运行 `sh Sidecar/bin/anks snapshot build` 后重新打开启动台。", "Run `sh Sidecar/bin/anks snapshot build`, then reopen the launchpad.")
+          : t("移动端只读取现有快照；请在桌面端生成后同步 Vault。", "Mobile only reads existing snapshots; generate one on desktop and sync the vault."),
       );
       return;
     }
@@ -1989,20 +2006,20 @@ class LaunchpadRenderer {
     const refreshError = textOr(this.plugin.autoSyncLastError);
     if (refreshError) {
       dot.addClass("is-warning");
-      title.setText("状态刷新失败 · 显示上次结果");
+      title.setText(t("状态刷新失败 · 显示上次结果", "Status refresh failed · showing last result"));
       meta.setText(snapshotAgeLabel(age) + " · " + refreshError);
       return;
     }
     dot.addClass(`is-${state}`);
     title.setText(
       blocking > 0
-        ? `系统阻塞 · ${blocking}`
+        ? t(`系统阻塞 · ${blocking}`, `System blocked · ${blocking}`)
         : state === "healthy"
-          ? "系统健康"
-          : "系统可用 · 有运营待办",
+          ? t("系统健康", "System healthy")
+          : t("系统可用 · 有运营待办", "System usable · operational to-dos"),
     );
     meta.setText(
-      `${snapshotAgeLabel(age)} · 索引 ${documents} 篇 / ${chunks} 段${age !== null && age > 24 ? " · 已陈旧" : ""}`,
+      t(`${snapshotAgeLabel(age)} · 索引 ${documents} 篇 / ${chunks} 段${age !== null && age > 24 ? " · 已陈旧" : ""}`, `${snapshotAgeLabel(age)} · ${documents} docs / ${chunks} chunks indexed${age !== null && age > 24 ? " · stale" : ""}`),
     );
   }
 
@@ -2055,9 +2072,9 @@ class LaunchpadRenderer {
     const header = card.createDiv({ cls: "launchpad-card-header" });
     const title = header.createDiv({ cls: "launchpad-card-title" });
     addIcon(title, CRISP_NOW_ICON_ID);
-    title.createSpan({ text: "行动台" });
+    title.createSpan({ text: t("行动台", "Actions") });
     const usesTempo = this.plugin.usesTempo();
-    if (!usesTempo) title.createSpan({ cls: "launchpad-badge", text: "未连接 Tempo" });
+    if (!usesTempo) title.createSpan({ cls: "launchpad-badge", text: t("未连接 Tempo", "Tempo not connected") });
     const headerActions = header.createDiv({ cls: "launchpad-actions" });
     const snapshot = this.snapshots.actions;
     const liveTasks = Array.isArray(this.snapshots.tasks)
@@ -2092,11 +2109,11 @@ class LaunchpadRenderer {
     const wipOver = wipActive > wipLimit;
     const wipBadge = title.createSpan({
       cls: `launchpad-badge${wipOver ? " is-warning" : ""}`,
-      text: `负荷 ${wipActive}/${wipLimit}`,
+      text: t(`负荷 ${wipActive}/${wipLimit}`, `Load ${wipActive}/${wipLimit}`),
     });
     wipBadge.title = wipOver
-      ? `今天 + 逾期共 ${wipActive} 项，超过上限 ${wipLimit}：先完成或改到以后`
-      : `今天 + 逾期共 ${wipActive} 项，上限 ${wipLimit}`;
+      ? t(`今天 + 逾期共 ${wipActive} 项，超过上限 ${wipLimit}：先完成或改到以后`, `Today + overdue: ${wipActive} items, over the limit of ${wipLimit}. Finish some or move them later`)
+      : t(`今天 + 逾期共 ${wipActive} 项，上限 ${wipLimit}`, `Today + overdue: ${wipActive} items, limit ${wipLimit}`);
 
     /* 读的是 Tempo 实时数据时不挂来源徽章；只有退回旧快照时才提示快照时间并给刷新按钮。 */
     if (!useLive) {
@@ -2104,13 +2121,13 @@ class LaunchpadRenderer {
       const stale = age !== null && age > 24;
       headerActions.createDiv({
         cls: `launchpad-badge${stale ? " is-warning" : ""}`,
-        text: `快照 · ${snapshotAgeLabel(age)}${stale ? " (已陈旧)" : ""}`,
+        text: `${t("快照", "Snapshot")} · ${snapshotAgeLabel(age)}${stale ? t(" (已陈旧)", " (stale)") : ""}`,
       });
-      const refresh = addButton(headerActions, "刷新行动");
+      const refresh = addButton(headerActions, t("刷新行动", "Refresh actions"));
       refresh.disabled =
         !this.plugin.settings.allowSnapshotRefresh || !this.plugin.canRunAnks();
       if (!this.plugin.canRunAnks()) {
-        refresh.title = "快照请在桌面端刷新";
+        refresh.title = t("快照请在桌面端刷新", "Refresh the snapshot on desktop");
       }
       refresh.addEventListener("click", async () => {
         refresh.disabled = true;
@@ -2118,28 +2135,28 @@ class LaunchpadRenderer {
           await this.view.plugin.refreshActionSnapshots();
           await this.view.render();
         } catch (error) {
-          new Notice(`Crisp Launchpad：${error.message || error}`, 8000);
+          new Notice(`Crisp Launchpad${t("：", ": ")}${error.message || error}`, 8000);
           refresh.disabled = false;
         }
       });
     }
-    const newAction = addButton(headerActions, "新建行动");
-    const openNow = addButton(headerActions, "打开 Tempo", "launchpad-btn is-accent");
+    const newAction = addButton(headerActions, t("新建行动", "New action"));
+    const openNow = addButton(headerActions, t("打开 Tempo", "Open Tempo"), "launchpad-btn is-accent");
     openNow.addEventListener("click", () => this.plugin.openActionBoard());
     newAction.addEventListener("click", () => this.plugin.openNewAction());
 
     /* 分段控件：「全部」是默认双栏，其余各看一个分桶。逾期为 0 时不占位。 */
     const seg = card.createDiv({ cls: "launchpad-seg launchpad-action-seg" });
     seg.setAttribute("role", "tablist");
-    seg.setAttribute("aria-label", "行动分组");
+    seg.setAttribute("aria-label", t("行动分组", "Action groups"));
     const countDefs = [
-      ["overdue", "逾期"],
-      ["today", "今日待办"],
-      ["waiting", "等待"],
-      ["upcoming", "即将"],
-      ["anytime", "随时"],
+      ["overdue", t("逾期", "Overdue")],
+      ["today", t("今日待办", "Due today")],
+      ["waiting", t("等待", "Waiting")],
+      ["upcoming", t("即将", "Upcoming")],
+      ["anytime", t("随时", "Anytime")],
       /* Tempo 收件箱：还没排进计划的任务。 */
-      ["inbox", "收件箱"],
+      ["inbox", t("收件箱", "Inbox")],
     ].filter(([key]) => key !== "overdue" || Number(countsSource.overdue || 0) > 0);
 
     const groups = new Map((snapshot?.groups || []).map((group) => [group.id, group.items || []]));
@@ -2168,7 +2185,7 @@ class LaunchpadRenderer {
       button.addEventListener("click", () => selectFilter(key));
       segButtons.set(key, button);
     };
-    addSegButton(null, "全部", null);
+    addSegButton(null, t("全部", "All"), null);
     for (const [key, label] of countDefs) {
       addSegButton(key, label, key === "today" ? wipActive : Number(countsSource[key] || 0));
     }
@@ -2185,7 +2202,7 @@ class LaunchpadRenderer {
       statusEl.setText("");
 
       if (!usesTempo) {
-        this.renderEmpty(bodyWrap, `${TEMPO_REQUIRED_HINT}，行动会显示在这里`);
+        this.renderEmpty(bodyWrap, t(`${TEMPO_REQUIRED_HINT}，行动会显示在这里`, `${TEMPO_REQUIRED_HINT}; actions will appear here`));
         return;
       }
 
@@ -2197,19 +2214,19 @@ class LaunchpadRenderer {
         const focusTasks = [...overdueTasks, ...todayTasks];
         const nextTasks = focusTasks.length ? [] : [...getBucketTasks("anytime"), ...getBucketTasks("inbox")];
         const nowColumn = focusTasks.length
-          ? { title: overdueTasks.length ? `逾期 (${overdueTasks.length}) · 今天 (${todayTasks.length})` : `今天 (${todayTasks.length})`, items: focusTasks, limit: 8 }
-          : { title: `接下来 (${nextTasks.length})`, items: nextTasks, limit: 5 };
+          ? { title: overdueTasks.length ? `${t("逾期", "Overdue")} (${overdueTasks.length}) · ${t("今天", "Today")} (${todayTasks.length})` : `${t("今天", "Today")} (${todayTasks.length})`, items: focusTasks, limit: 8 }
+          : { title: `${t("接下来", "Next")} (${nextTasks.length})`, items: nextTasks, limit: 5 };
         const laterTasks = [...waitingTasks, ...upcomingTasks];
-        const laterTitle = [["等待", waitingTasks.length], ["即将", upcomingTasks.length]]
+        const laterTitle = [[t("等待", "Waiting"), waitingTasks.length], [t("即将", "Upcoming"), upcomingTasks.length]]
           .filter(([, count]) => count).map(([label, count]) => `${label} (${count})`).join(" · ");
         const laterColumn = { title: laterTitle, items: laterTasks, limit: 8 };
         /* 空的一栏不再占半屏：两栏都有才并排，只有一栏有就占满，都空只留一句。 */
         const columns = [nowColumn, laterColumn].filter((column) => column.items.length);
         if (!columns.length) {
-          this.renderEmpty(bodyWrap, "今天和近期都没有行动");
+          this.renderEmpty(bodyWrap, t("今天和近期都没有行动", "No actions today or soon"));
         } else {
           if (columns.length === 1 && !focusTasks.length) {
-            bodyWrap.createDiv({ cls: "launchpad-action-note", text: "今天没有排期的行动" });
+            bodyWrap.createDiv({ cls: "launchpad-action-note", text: t("今天没有排期的行动", "Nothing scheduled today") });
           }
           const grid = bodyWrap.createDiv({ cls: `launchpad-action-grid${columns.length === 1 ? " is-single" : ""}` });
           for (const column of columns) {
@@ -2221,13 +2238,13 @@ class LaunchpadRenderer {
 
       } else {
         const empty = {
-          overdue: "没有逾期的行动",
-          today: "没有今天或逾期的行动",
-          waiting: "没有在等别人的事",
-          upcoming: "近期没有排期",
-          anytime: "随时池是空的",
-          inbox: "Tempo 收件箱是空的",
-        }[currentFilter] || "当前没有行动";
+          overdue: t("没有逾期的行动", "No overdue actions"),
+          today: t("没有今天或逾期的行动", "No actions today or overdue"),
+          waiting: t("没有在等别人的事", "Nothing waiting on others"),
+          upcoming: t("近期没有排期", "Nothing scheduled soon"),
+          anytime: t("随时池是空的", "The anytime pool is empty"),
+          inbox: t("Tempo 收件箱是空的", "Tempo inbox is empty"),
+        }[currentFilter] || t("当前没有行动", "No actions right now");
         const isToday = currentFilter === "today";
         const filteredTasks = isToday ? [...getBucketTasks("overdue"), ...getBucketTasks("today")] : getBucketTasks(currentFilter);
         const listContainer = bodyWrap.createDiv({ cls: "launchpad-action-list is-single-column" });
@@ -2238,7 +2255,7 @@ class LaunchpadRenderer {
         }
       }
       if (!useLive) {
-        statusEl.setText(`${snapshot?.source?.label || "ANKS 行动快照"} · ${totalCount} 条未完成${completedTotal ? ` · ${completedTotal} 条已完成` : ""}`);
+        statusEl.setText(t(`${snapshot?.source?.label || "ANKS 行动快照"} · ${totalCount} 条未完成${completedTotal ? ` · ${completedTotal} 条已完成` : ""}`, `${snapshot?.source?.label || "ANKS action snapshot"} · ${totalCount} open${completedTotal ? ` · ${completedTotal} done` : ""}`));
       }
     };
 
@@ -2252,7 +2269,7 @@ class LaunchpadRenderer {
 
   renderActionItems(container, items, limit = 8) {
     if (!items.length) {
-      this.renderEmpty(container, "当前没有行动");
+      this.renderEmpty(container, t("当前没有行动", "No actions right now"));
       return;
     }
     for (const item of items.slice(0, limit)) {
@@ -2265,7 +2282,7 @@ class LaunchpadRenderer {
       makeClickable(
         row,
         () => this.plugin.openAction(item, (path, title) => this.view.openTarget(path, title)),
-        `打开行动：${item.title}`,
+        t(`打开行动：${item.title}`, `Open action: ${item.title}`),
       );
     }
   }
@@ -2313,19 +2330,19 @@ class LaunchpadRenderer {
     const header = card.createDiv({ cls: "launchpad-card-header" });
     const title = header.createDiv({ cls: "launchpad-card-title" });
     addIcon(title, "activity");
-    title.createSpan({ text: "近期节奏" });
+    title.createSpan({ text: t("近期节奏", "Recent rhythm") });
     const actions = header.createDiv({ cls: "launchpad-actions" });
     const body = card.createDiv({ cls: "launchpad-pulse-body" });
     const recent = this.snapshots.signals?.recent;
     const pulseOn = Boolean(this.app.plugins?.enabledPlugins?.has(PULSE_PLUGIN_ID));
     if (!recent) {
-      this.renderEmpty(body, pulseOn ? "更新 Crisp Pulse 到 1.42.0 以上后，这里显示每天的贡献节奏" : "启用 Crisp Pulse 后，这里显示每天的贡献节奏");
+      this.renderEmpty(body, pulseOn ? t("更新 Crisp Pulse 到 1.42.0 以上后，这里显示每天的贡献节奏", "Update Crisp Pulse to 1.42.0 or later to see the daily contribution rhythm here") : t("启用 Crisp Pulse 后，这里显示每天的贡献节奏", "Enable Crisp Pulse to see the daily contribution rhythm here"));
       return;
     }
     const seg = actions.createDiv({ cls: "launchpad-seg" });
     seg.setAttribute("role", "tablist");
-    seg.setAttribute("aria-label", "时间范围");
-    const open = addButton(actions, "在 Pulse 看复盘");
+    seg.setAttribute("aria-label", t("时间范围", "Time range"));
+    const open = addButton(actions, t("在 Pulse 看复盘", "Review in Pulse"));
     open.addEventListener("click", () => this.plugin.runCrispCommand("crisp-pulse:open-crisp-pulse-view", "Crisp Pulse"));
     const buttons = new Map();
     const draw = (range) => {
@@ -2339,10 +2356,10 @@ class LaunchpadRenderer {
       const tasks = recorded.reduce((sum, day) => sum + (Number(day.tasksCompleted) || 0), 0);
       const stats = body.createDiv({ cls: "launchpad-pulse-stats" });
       for (const [value, label] of [
-        [`${active} / ${recorded.length}`, "有产出 / 有记录"],
-        [`${Number(recent.streak) || 0} 天`, "连续"],
-        [focus >= 60 ? `${(focus / 60).toFixed(1)} 小时` : `${focus} 分钟`, "专注"],
-        [String(tasks), "完成任务"],
+        [`${active} / ${recorded.length}`, t("有产出 / 有记录", "With output / recorded")],
+        [t(`${Number(recent.streak) || 0} 天`, enDays(Number(recent.streak) || 0)), t("连续", "Streak")],
+        [focus >= 60 ? t(`${(focus / 60).toFixed(1)} 小时`, `${(focus / 60).toFixed(1)} hours`) : t(`${focus} 分钟`, `${focus} min`), t("专注", "Focus")],
+        [String(tasks), t("完成任务", "Tasks done")],
       ]) {
         const cell = stats.createDiv({ cls: "launchpad-pulse-stat" });
         const [number, unit] = splitValueUnit(value);
@@ -2353,20 +2370,20 @@ class LaunchpadRenderer {
       const max = Math.max(1, ...recorded.map((day) => Number(day.score) || 0));
       const chart = body.createDiv({ cls: "launchpad-pulse-bars" });
       chart.setAttribute("role", "img");
-      chart.setAttribute("aria-label", `近 ${range} 天每天的贡献分`);
+      chart.setAttribute("aria-label", t(`近 ${range} 天每天的贡献分`, `Daily contribution score, last ${range} days`));
       for (const day of days) {
         const bar = chart.createDiv({ cls: `launchpad-pulse-bar${day.recorded ? "" : " is-missing"}${day.active ? " is-active" : ""}` });
         const score = Number(day.score) || 0;
         bar.style.height = day.recorded ? `${Math.max(4, Math.round((score / max) * 100))}%` : "100%";
-        bar.setAttribute("aria-label", day.recorded ? `${day.date} · ${formatScore(score)} 分` : `${day.date} · 未记录`);
+        bar.setAttribute("aria-label", day.recorded ? t(`${day.date} · ${formatScore(score)} 分`, `${day.date} · ${formatScore(score)} pts`) : t(`${day.date} · 未记录`, `${day.date} · not recorded`));
         bar.setAttribute("data-tooltip-position", "top");
       }
       /* 和 Pulse 的曲线一样，左右两端标出起止日期，柱子才读得出是哪段时间。 */
       const dayText = (key) => {
         if (!isDateKey(key)) return "";
-        if (key === dateKey(new Date())) return "今天";
+        if (key === dateKey(new Date())) return t("今天", "Today");
         const [, month, day] = key.split("-").map(Number);
-        return `${month}月${day}日`;
+        return t(`${month}月${day}日`, `${month}/${day}`);
       };
       if (days.length > 1) {
         const axis = body.createDiv({ cls: "launchpad-pulse-axis" });
@@ -2375,7 +2392,7 @@ class LaunchpadRenderer {
       }
     };
     for (const range of RHYTHM_DAY_OPTIONS) {
-      const button = seg.createEl("button", { cls: "launchpad-seg-btn", text: `${range} 天`, attr: { type: "button", role: "tab" } });
+      const button = seg.createEl("button", { cls: "launchpad-seg-btn", text: t(`${range} 天`, enDays(range)), attr: { type: "button", role: "tab" } });
       button.addEventListener("click", () => draw(range));
       buttons.set(range, button);
     }
@@ -2394,15 +2411,15 @@ class LaunchpadRenderer {
     const inboxHeader = inboxCard.createDiv({ cls: "launchpad-card-header" });
     const inboxTitle = inboxHeader.createDiv({ cls: "launchpad-card-title" });
     addIcon(inboxTitle, "inbox");
-    inboxTitle.createSpan({ text: "待整理" });
-    inboxTitle.createSpan({ cls: "launchpad-badge", text: `${inboxPages.length} 条` });
+    inboxTitle.createSpan({ text: t("待整理", "To sort") });
+    inboxTitle.createSpan({ cls: "launchpad-badge", text: t(`${inboxPages.length} 条`, enItems(inboxPages.length)) });
     if (topicCapabilities.inboxPath) {
-      const inboxBtn = addButton(inboxHeader, "收件箱 ↗");
-      inboxBtn.addEventListener("click", () => this.view.openTarget(topicCapabilities.inboxPath, "收件箱"));
+      const inboxBtn = addButton(inboxHeader, t("收件箱 ↗", "Inbox ↗"));
+      inboxBtn.addEventListener("click", () => this.view.openTarget(topicCapabilities.inboxPath, t("收件箱", "Inbox")));
     }
     const inboxList = inboxCard.createDiv({ cls: "launchpad-breakdown-card" });
     if (!inboxPages.length) {
-      this.renderEmpty(inboxList, "没有待整理的材料");
+      this.renderEmpty(inboxList, t("没有待整理的材料", "Nothing to sort"));
     } else {
       const renderInboxRow = (page) => {
         const row = inboxList.createDiv({ cls: "launchpad-breakdown-row" });
@@ -2411,17 +2428,17 @@ class LaunchpadRenderer {
         const right = row.createDiv({ cls: "launchpad-row-right" });
         if (multiTopic) right.createSpan({ text: inferTopicFromPath(page.path) });
         const age = daysBetween(new Date(), page.mtime);
-        right.createSpan({ text: age === null ? "时间未知" : age === 0 ? "今天" : `${age} 天前` });
-        const convert = addButton(right, "转化", "launchpad-row-action");
+        right.createSpan({ text: age === null ? t("时间未知", "Time unknown") : age === 0 ? t("今天", "Today") : t(`${age} 天前`, `${enDays(age)} ago`) });
+        const convert = addButton(right, t("转化", "Convert"), "launchpad-row-action");
         convert.addEventListener("click", (event) => {
           event.stopPropagation();
           new InboxConversionModal(this.app, this.plugin, this.view, page).open();
         });
-        makeClickable(row, () => this.view.openTarget(page.path, page.name), `打开待整理：${page.name}`);
+        makeClickable(row, () => this.view.openTarget(page.path, page.name), t(`打开待整理：${page.name}`, `Open to-sort item: ${page.name}`));
       };
       inboxPages.slice(0, 6).forEach(renderInboxRow);
       if (inboxPages.length > 6) {
-        const more = addButton(inboxList, `查看全部 ${inboxPages.length} 条`, "launchpad-row-action launchpad-list-more");
+        const more = addButton(inboxList, t(`查看全部 ${inboxPages.length} 条`, `View all ${inboxPages.length}`), "launchpad-row-action launchpad-list-more");
         more.addEventListener("click", () => {
           more.remove();
           inboxPages.slice(6).forEach(renderInboxRow);
@@ -2435,17 +2452,17 @@ class LaunchpadRenderer {
       const outputHeader = outputCard.createDiv({ cls: "launchpad-card-header" });
       const outputTitle = outputHeader.createDiv({ cls: "launchpad-card-title" });
       addIcon(outputTitle, "sun");
-      outputTitle.createSpan({ text: "最近产出" });
-      outputTitle.createSpan({ cls: "launchpad-badge", text: "已发布" });
+      outputTitle.createSpan({ text: t("最近产出", "Recent outputs") });
+      outputTitle.createSpan({ cls: "launchpad-badge", text: t("已发布", "Published") });
       if (outputTarget) {
-        const outputLabel = topicCapabilities.outputsPath ? "产出目录" : "内容项目";
+        const outputLabel = topicCapabilities.outputsPath ? t("产出目录", "Outputs folder") : t("内容项目", "Content projects");
         const outputBtn = addButton(outputHeader, `${outputLabel} ↗`);
         outputBtn.addEventListener("click", () => this.view.openTarget(outputTarget, outputLabel));
       }
       const outputList = outputCard.createDiv({ cls: "launchpad-breakdown-card" });
       const recent = publishedOutputPages(this.pages, topicPrefix).slice(0, 5);
       if (!recent.length) {
-        this.renderEmpty(outputList, "还没有已发布产出");
+        this.renderEmpty(outputList, t("还没有已发布产出", "No published outputs yet"));
       } else {
         for (const page of recent) {
           const row = outputList.createDiv({ cls: "launchpad-breakdown-row" });
@@ -2454,7 +2471,7 @@ class LaunchpadRenderer {
           const right = row.createDiv({ cls: "launchpad-row-right" });
           if (page.platform) right.createSpan({ text: platformLabel(page.platform) });
           right.createSpan({ cls: "launchpad-badge", text: formatShortDate(publicationTimestamp(page)) });
-          makeClickable(row, () => this.view.openTarget(page.path, page.title), `打开产出：${page.title}`);
+          makeClickable(row, () => this.view.openTarget(page.path, page.title), t(`打开产出：${page.title}`, `Open output: ${page.title}`));
         }
       }
     }
@@ -2481,50 +2498,50 @@ class LaunchpadRenderer {
       const due = open.filter((task) => task.bucket === "overdue" || task.bucket === "today").length;
       const overdue = open.filter((task) => task.bucket === "overdue").length;
       items.push({
-        icon: CRISP_NOW_ICON_ID, label: "行动", value: String(due), warn: overdue > 0,
-        hint: overdue ? `今天 ${due - overdue} 项，逾期 ${overdue} 项` : "今天要做的行动",
+        icon: CRISP_NOW_ICON_ID, label: t("行动", "Actions"), value: String(due), warn: overdue > 0,
+        hint: overdue ? t(`今天 ${due - overdue} 项，逾期 ${overdue} 项`, `${due - overdue} today, ${overdue} overdue`) : t("今天要做的行动", "Actions due today"),
         open: showTodayActions,
       });
       if (Number.isFinite(signals.completed)) {
-        items.push({ icon: "circle-check", label: "已完成", value: String(signals.completed), hint: "今天在 Tempo 完成", open: () => this.plugin.openActionBoard() });
+        items.push({ icon: "circle-check", label: t("已完成", "Done"), value: String(signals.completed), hint: t("今天在 Tempo 完成", "Completed in Tempo today"), open: () => this.plugin.openActionBoard() });
       }
     }
     const pulse = signals.pulse;
     if (pulse) {
       const openPulse = () => this.plugin.runCrispCommand("crisp-pulse:open-crisp-pulse-view", "Crisp Pulse");
-      items.push({ icon: "activity", label: "贡献分", value: formatScore(pulse.score), hint: "Crisp Pulse 今天的贡献分", open: openPulse });
-      items.push({ icon: "flame", label: "连续", value: `${Number(pulse.streak) || 0} 天`, hint: "连续有产出的天数", open: openPulse });
+      items.push({ icon: "activity", label: t("贡献分", "Score"), value: formatScore(pulse.score), hint: t("Crisp Pulse 今天的贡献分", "Today's contribution score in Crisp Pulse"), open: openPulse });
+      items.push({ icon: "flame", label: t("连续", "Streak"), value: t(`${Number(pulse.streak) || 0} 天`, enDays(Number(pulse.streak) || 0)), hint: t("连续有产出的天数", "Consecutive days with output"), open: openPulse });
     }
     const backlog = signals.memoBacklog;
     if (backlog) {
       items.push({
-        icon: "sticky-note", label: "速记待处理", value: String(Number(backlog.pending)), hint: `近 ${backlog.days} 天还没转成任务或笔记的速记`,
+        icon: "sticky-note", label: t("速记待处理", "Memos to process"), value: String(Number(backlog.pending)), hint: t(`近 ${backlog.days} 天还没转成任务或笔记的速记`, `Memos from the last ${backlog.days} days not yet turned into tasks or notes`),
         open: () => this.plugin.openMemoBacklog(backlog),
       });
     } else if (pulse?.memos && Number.isFinite(Number(pulse.memos.pending))) {
       items.push({
-        icon: "sticky-note", label: "速记待处理", value: String(Number(pulse.memos.pending)), hint: "今天记下、还没转成任务或笔记的速记",
+        icon: "sticky-note", label: t("速记待处理", "Memos to process"), value: String(Number(pulse.memos.pending)), hint: t("今天记下、还没转成任务或笔记的速记", "Memos from today not yet turned into tasks or notes"),
         open: () => isDateKey(pulse.date) ? this.plugin.openMemoBacklog({ from: pulse.date, to: pulse.date })
-          : this.plugin.runCrispCommand("crisp-pulse:open-memo-view", "Crisp Pulse 速记"),
+          : this.plugin.runCrispCommand("crisp-pulse:open-memo-view", t("Crisp Pulse 速记", "Crisp Pulse memo")),
       });
     }
     if (this.profile.features.workGrid) {
       const inbox = this.summary.inbox.length;
       items.push({
-        icon: "inbox", label: "待整理", value: String(inbox), hint: "全库 raw/inbox 里还没归位的材料",
+        icon: "inbox", label: t("待整理", "To sort"), value: String(inbox), hint: t("全库 raw/inbox 里还没归位的材料", "Unrouted material in raw/inbox across the vault"),
         open: () => this.showTab("knowledge"),
       });
     }
     if (!items.length) return;
     const strip = parent.createDiv({ cls: "launchpad-today-strip" });
     const head = strip.createDiv({ cls: "launchpad-today-head" });
-    head.createDiv({ cls: "launchpad-today-head-label", text: "今天" });
+    head.createDiv({ cls: "launchpad-today-head-label", text: t("今天", "Today") });
     head.createDiv({
       cls: "launchpad-today-head-date",
-      text: new Intl.DateTimeFormat("zh-CN", { month: "long", day: "numeric", weekday: "short" }).format(new Date()),
+      text: new Intl.DateTimeFormat(UI_ZH ? "zh-CN" : "en-US", { month: "long", day: "numeric", weekday: "short" }).format(new Date()),
     });
     for (const item of items) {
-      const zero = item.value === "0" || item.value === "0 天";
+      const zero = item.value === "0" || item.value === t("0 天", "0 days");
       const cell = strip.createDiv({ cls: `launchpad-today-item${item.warn ? " is-warning" : ""}${zero ? " is-zero" : ""}` });
       /* 和 Pulse 一样，数字大、单位小：「16 天」拆成数字和单位。 */
       const [number, unit] = splitValueUnit(item.value);
@@ -2534,7 +2551,7 @@ class LaunchpadRenderer {
       addIcon(caption, item.icon).setAttribute("aria-hidden", "true");
       caption.createSpan({ cls: "launchpad-today-label", text: item.label });
       cell.setAttribute("data-tooltip-position", "top");
-      makeClickable(cell, item.open, `${item.label} ${item.value}：${item.hint}`);
+      makeClickable(cell, item.open, `${item.label} ${item.value}${t("：", ": ")}${item.hint}`);
     }
   }
 
@@ -2566,7 +2583,7 @@ class LaunchpadRenderer {
     const header = card.createDiv({ cls: "launchpad-card-header" });
     const title = header.createDiv({ cls: "launchpad-card-title" });
     addIcon(title, "folder-open");
-    title.createSpan({ text: "继续创作" });
+    title.createSpan({ text: t("继续创作", "Keep creating") });
     const list = card.createDiv({ cls: "launchpad-breakdown-card" });
     const today = dateKey(new Date());
     for (const { article, stage, planned } of projects.slice(0, 3)) {
@@ -2579,7 +2596,7 @@ class LaunchpadRenderer {
       const publish = publishCountdown({ planned_publish_at: planned }, today);
       if (publish) right.createSpan({ cls: `launchpad-action-due ${publish.tone}`.trim(), text: publish.text });
       addIcon(right, "chevron-right", "launchpad-judge-go");
-      makeClickable(row, () => this.view.openTarget(article.path, label), `打开内容项目：${label}`);
+      makeClickable(row, () => this.view.openTarget(article.path, label), t(`打开内容项目：${label}`, `Open content project: ${label}`));
     }
   }
 
@@ -2590,7 +2607,7 @@ class LaunchpadRenderer {
     const header = card.createDiv({ cls: "launchpad-card-header" });
     const title = header.createDiv({ cls: "launchpad-card-title" });
     addIcon(title, "layout-grid");
-    title.createSpan({ text: "Crisp 工具" });
+    title.createSpan({ text: t("Crisp 工具", "Crisp tools") });
     const list = card.createDiv({ cls: "launchpad-tool-groups" });
     for (const group of groups) {
       const row = list.createDiv({ cls: "launchpad-tool-group" });
@@ -2602,7 +2619,7 @@ class LaunchpadRenderer {
         button.createSpan({ cls: "launchpad-tool-name", text: tool.name });
         button.addEventListener("click", () => {
           if (!this.app.commands.executeCommandById(tool.command)) {
-            new Notice(`Crisp Launchpad：「${tool.name}」暂时打不开`);
+            new Notice(t(`Crisp Launchpad：「${tool.name}」暂时打不开`, `Crisp Launchpad: "${tool.name}" can't be opened right now`));
           }
         });
       }
@@ -2620,20 +2637,20 @@ class LaunchpadRenderer {
     const backlog = this.snapshots.signals?.memoBacklog;
     const groups = [
       ...[...writebackCounts.entries()].map(([label, count]) => [count, label, toReview]),
-      [queues.reviewingProjects.length, "内容待复盘", toReview],
+      [queues.reviewingProjects.length, t("内容待复盘", "Content to review"), toReview],
       [queues.staleInbox.length, STALE_INBOX_LABEL, toReview],
-      ...(backlog ? [[Number(backlog.pending), `近 ${backlog.days} 天的速记还没去处`, () => this.plugin.openMemoBacklog(backlog)]] : []),
+      ...(backlog ? [[Number(backlog.pending), t(`近 ${backlog.days} 天的速记还没去处`, `Memos from the last ${backlog.days} days with no destination`), () => this.plugin.openMemoBacklog(backlog)]] : []),
     ];
     const pending = groups.filter(([count]) => count > 0);
     const card = parent.createDiv({ cls: "launchpad-card" });
     const header = card.createDiv({ cls: "launchpad-card-header" });
     const title = header.createDiv({ cls: "launchpad-card-title" });
     addIcon(title, "check-circle");
-    title.createSpan({ text: "待你判断" });
-    const button = addButton(header, "打开复盘 ↗");
+    title.createSpan({ text: t("待你判断", "Needs your call") });
+    const button = addButton(header, t("打开复盘 ↗", "Open review ↗"));
     button.addEventListener("click", () => this.showTab("review"));
     if (!pending.length) {
-      this.renderEmpty(card, "暂无待复盘事项");
+      this.renderEmpty(card, t("暂无待复盘事项", "Nothing to review"));
       return;
     }
     const list = card.createDiv({ cls: "launchpad-judge-list" });
@@ -2642,7 +2659,7 @@ class LaunchpadRenderer {
       row.createSpan({ cls: "launchpad-judge-count", text: String(count) });
       row.createSpan({ cls: "launchpad-judge-label", text: label });
       addIcon(row, "chevron-right", "launchpad-judge-go");
-      makeClickable(row, open, `${label} ${count} 项`);
+      makeClickable(row, open, t(`${label} ${count} 项`, `${label}: ${count}`));
     }
   }
 
@@ -2655,7 +2672,7 @@ class LaunchpadRenderer {
     const title = copy.createDiv({ cls: "launchpad-status-title" });
     const meta = copy.createDiv({ cls: "launchpad-status-meta" });
     const actions = strip.createDiv({ cls: "launchpad-actions launchpad-system-status-actions" });
-    const details = addButton(actions, "系统详情 ↗");
+    const details = addButton(actions, t("系统详情 ↗", "System details ↗"));
     details.addEventListener("click", () => this.showTab("system"));
 
     const health = this.snapshots.health;
@@ -2665,24 +2682,24 @@ class LaunchpadRenderer {
     const age = snapshotAge(health?.generated_at);
     if (!health) {
       dot.addClass("is-warning");
-      title.setText(this.capabilities?.hasCli ? "系统状态待检查" : "本机内核未配置");
-      meta.setText("完整状态和配置入口在系统页。");
+      title.setText(this.capabilities?.hasCli ? t("系统状态待检查", "System status unchecked") : t("本机内核未配置", "Local kernel not configured"));
+      meta.setText(t("完整状态和配置入口在系统页。", "Full status and setup are on the System page."));
       return;
     }
     if (refreshError) {
       dot.addClass("is-warning");
-      title.setText("状态刷新失败 · 显示上次结果");
+      title.setText(t("状态刷新失败 · 显示上次结果", "Status refresh failed · showing last result"));
     } else if (blocking > 0) {
       dot.addClass("is-error");
-      title.setText(`有 ${blocking} 项阻塞`);
+      title.setText(t(`有 ${blocking} 项阻塞`, `${blocking} blocking`));
     } else if (health.data?.status === "healthy") {
       dot.addClass("is-healthy");
-      title.setText("系统检查正常 · 0 项阻塞");
+      title.setText(t("系统检查正常 · 0 项阻塞", "System check OK · 0 blocking"));
     } else {
       dot.addClass("is-warning");
-      title.setText("系统可运行 · 有运营待办");
+      title.setText(t("系统可运行 · 有运营待办", "System runnable · operational to-dos"));
     }
-    meta.setText(`${snapshotAgeLabel(age)} · 完整队列收在系统页。`);
+    meta.setText(`${snapshotAgeLabel(age)} · ${t("完整队列收在系统页。", "Full queue is on the System page.")}`);
   }
 
   renderSystemDrawer(parent) {
@@ -2698,8 +2715,8 @@ class LaunchpadRenderer {
     details.createEl("summary", {
       cls: "launchpad-system-drawer-summary",
       text: health
-        ? `系统状态 · ${blocking} 项阻塞 / ${operational} 项待办 / ${informational} 项提示`
-        : "系统状态 · 快照缺失",
+        ? t(`系统状态 · ${blocking} 项阻塞 / ${operational} 项待办 / ${informational} 项提示`, `System status · ${blocking} blocking / ${operational} to do / ${informational} info`)
+        : t("系统状态 · 快照缺失", "System status · snapshot missing"),
     });
     const body = details.createDiv({ cls: "launchpad-system-drawer-body" });
     this.renderSystemStatus(body);
@@ -2730,8 +2747,8 @@ class LaunchpadRenderer {
     const flowHeader = flowCard.createDiv({ cls: "launchpad-card-header" });
     const flowTitle = flowHeader.createDiv({ cls: "launchpad-card-title" });
     addIcon(flowTitle, "workflow");
-    flowTitle.createSpan({ text: "内容流向" });
-    flowHeader.createDiv({ cls: "launchpad-badge", text: `共 ${articles.length} 个内容项目` });
+    flowTitle.createSpan({ text: t("内容流向", "Content flow") });
+    flowHeader.createDiv({ cls: "launchpad-badge", text: t(`共 ${articles.length} 个内容项目`, `${articles.length} content ${articles.length === 1 ? "project" : "projects"}`) });
     const total = buckets.reduce((sum, [, rows]) => sum + rows.length, 0);
     const bar = flowCard.createDiv({ cls: "launchpad-dist-bar" });
     const legend = flowCard.createDiv({ cls: "launchpad-flow-legend" });
@@ -2748,7 +2765,7 @@ class LaunchpadRenderer {
       swatch.style.background = color;
       item.createSpan({ text: stageLabel(stage) });
       item.createSpan({ cls: "launchpad-flow-count", text: String(rows.length) });
-      makeClickable(item, () => stageGroups.get(stage)?.scrollIntoView?.({ block: "start", behavior: "smooth" }), `${stageLabel(stage)} ${rows.length} 篇`);
+      makeClickable(item, () => stageGroups.get(stage)?.scrollIntoView?.({ block: "start", behavior: "smooth" }), t(`${stageLabel(stage)} ${rows.length} 篇`, `${stageLabel(stage)}: ${rows.length}`));
     });
     const updatedByDir = new Map(
       (Array.isArray(this.snapshots.content?.data) ? this.snapshots.content.data : [])
@@ -2760,32 +2777,32 @@ class LaunchpadRenderer {
     const pipelineHeader = pipeline.createDiv({ cls: "launchpad-card-header launchpad-pipeline-header" });
     const pipelineTitle = pipelineHeader.createDiv({ cls: "launchpad-card-title" });
     addIcon(pipelineTitle, "kanban");
-    pipelineTitle.createSpan({ text: "创作流水线" });
+    pipelineTitle.createSpan({ text: t("创作流水线", "Creation pipeline") });
     const pipelineActions = pipelineHeader.createDiv({ cls: "launchpad-actions" });
-    const newProjectButton = addButton(pipelineActions, "新建项目", "launchpad-btn is-primary");
+    const newProjectButton = addButton(pipelineActions, t("新建项目", "New project"), "launchpad-btn is-primary");
     newProjectButton.disabled = !canCreateProject;
     if (!canCreateProject) {
-      newProjectButton.title = "当前 Topic 尚未配置内容项目模板和 Profile";
+      newProjectButton.title = t("当前 Topic 尚未配置内容项目模板和 Profile", "This topic has no content project template or profile yet");
     }
     const baseButton = topicCapabilities.basePath
-      ? addButton(pipelineActions, "内容总览 Base")
+      ? addButton(pipelineActions, t("内容总览 Base", "Content overview Base"))
       : null;
     const dashboardButton = topicCapabilities.dashboardPath
-      ? addButton(pipelineActions, "作战大盘 ↗")
+      ? addButton(pipelineActions, t("作战大盘 ↗", "Dashboard ↗"))
       : null;
     newProjectButton.addEventListener("click", () => {
       if (canCreateProject) {
         new ContentProjectCreateModal(this.app, this.plugin, this.view, { topic, platform }).open();
       }
     });
-    baseButton?.addEventListener("click", () => this.view.openTarget(topicCapabilities.basePath, "内容总览 Base"));
+    baseButton?.addEventListener("click", () => this.view.openTarget(topicCapabilities.basePath, t("内容总览 Base", "Content overview Base")));
     dashboardButton?.addEventListener("click", () =>
-      this.view.openTarget(topicCapabilities.dashboardPath, "作战大盘"),
+      this.view.openTarget(topicCapabilities.dashboardPath, t("作战大盘", "Dashboard")),
     );
     if (!canCreateProject) {
       pipeline.createDiv({
         cls: "launchpad-empty-tip",
-        text: "新建项目需要该 Topic 下的内容模板和 Profile；现有项目仍可查看和推进。",
+        text: t("新建项目需要该 Topic 下的内容模板和 Profile；现有项目仍可查看和推进。", "Creating projects needs a content template and profile under this topic. Existing projects can still be viewed and advanced."),
       });
     }
     const list = pipeline.createDiv({ cls: "launchpad-breakdown-card" });
@@ -2798,7 +2815,7 @@ class LaunchpadRenderer {
       const impliedStatus = stageIndex < 0 ? "" : prePublish ? "draft" : "published";
       const groupLeft = groupRow.createDiv({ cls: "launchpad-row-left" });
       groupLeft.createDiv({ cls: "launchpad-stage-name", text: STAGE_LABEL[stage] || stage });
-      groupLeft.createDiv({ cls: "launchpad-stage-count", text: `${rows.length} 篇` });
+      groupLeft.createDiv({ cls: "launchpad-stage-count", text: t(`${rows.length} 篇`, String(rows.length)) });
       const stageList = list.createDiv({ cls: "launchpad-stage-items" });
       const renderArticle = (article) => {
         const row = stageList.createDiv({ cls: "launchpad-breakdown-row" });
@@ -2811,20 +2828,20 @@ class LaunchpadRenderer {
         const idle = daysBetween(today, Number.isFinite(updated) ? updated : article.mtime);
         if (idle !== null) {
           const stale = prePublish && idle >= STUCK_WARNING_DAYS;
-          const ageEl = right.createSpan({ cls: `launchpad-stuck-days${stale ? " is-warning" : ""}`, text: idle === 0 ? "今天动过" : `${idle} 天未动` });
-          if (stale) ageEl.setAttribute("aria-label", `在「${stageLabel(stage)}」停了 ${idle} 天`);
+          const ageEl = right.createSpan({ cls: `launchpad-stuck-days${stale ? " is-warning" : ""}`, text: idle === 0 ? t("今天动过", "Touched today") : t(`${idle} 天未动`, `${enDays(idle)} idle`) });
+          if (stale) ageEl.setAttribute("aria-label", t(`在「${stageLabel(stage)}」停了 ${idle} 天`, `Stuck in "${stageLabel(stage)}" for ${enDays(idle)}`));
         }
         /* 计划发布日记在控制卡 project.md 的 frontmatter 里（project.yaml 的镜像）。 */
         const control = this.app.metadataCache?.getCache?.(`${article.folder}/project.md`)?.frontmatter;
         const publish = publishCountdown({ planned_publish_at: control?.planned_publish_at, status: article.status, publication_status: article.publication_status });
         if (publish) {
           right.createSpan({ cls: `launchpad-action-due ${publish.tone}`.trim(), text: publish.text })
-            .setAttribute("title", `计划发布 ${control.planned_publish_at}`);
+            .setAttribute("title", t(`计划发布 ${control.planned_publish_at}`, `Planned publish ${control.planned_publish_at}`));
         }
         if (article.status && article.status.toLowerCase() !== impliedStatus) {
           right.createSpan({ cls: "launchpad-status-chip", text: contentStatusLabel(article.status) });
         }
-        const advance = addButton(right, "推进", "launchpad-row-action");
+        const advance = addButton(right, t("推进", "Advance"), "launchpad-row-action");
         advance.addEventListener("click", (event) => {
           event.stopPropagation();
           new ContentProjectStageModal(
@@ -2835,11 +2852,11 @@ class LaunchpadRenderer {
             articleLabel(article),
           ).open();
         });
-        makeClickable(row, () => this.view.openTarget(article.path, article.title), `打开内容项目：${article.title}`);
+        makeClickable(row, () => this.view.openTarget(article.path, article.title), t(`打开内容项目：${article.title}`, `Open content project: ${article.title}`));
       };
       rows.slice(0, 4).forEach(renderArticle);
       if (rows.length > 4) {
-        const expand = addButton(groupRow, `查看该阶段全部 ${rows.length} 篇`, "launchpad-row-action");
+        const expand = addButton(groupRow, t(`查看该阶段全部 ${rows.length} 篇`, `View all ${rows.length} in this stage`), "launchpad-row-action");
         expand.addEventListener("click", () => {
           rows.slice(4).forEach(renderArticle);
           expand.remove();
@@ -2900,11 +2917,11 @@ class LaunchpadRenderer {
     const header = card.createDiv({ cls: "launchpad-card-header" });
     const title = header.createDiv({ cls: "launchpad-card-title" });
     addIcon(title, "activity");
-    title.createSpan({ text: "近 7 天更新" });
+    title.createSpan({ text: t("近 7 天更新", "Updated in 7 days") });
     /* 和上方 KPI「近 7 天更新」同一口径：有 Topics/ 时只算 Topics/ 下的笔记。 */
     const hasTopics = Array.isArray(this.capabilities?.topics) && this.capabilities.topics.length > 0;
     const active = hasTopics ? this.summary.active.filter((page) => page.path.startsWith("Topics/")) : this.summary.active;
-    title.createSpan({ cls: "launchpad-badge", text: `${active.length} 篇` });
+    title.createSpan({ cls: "launchpad-badge", text: t(`${active.length} 篇`, String(active.length)) });
     const counts = new Map();
     for (const page of active) {
       const type = pageTypeLabel(page.type);
@@ -2912,7 +2929,7 @@ class LaunchpadRenderer {
     }
     const chips = card.createDiv({ cls: "launchpad-action-group-buttons" });
     if (!counts.size) {
-      chips.createDiv({ cls: "launchpad-breakdown-row is-empty", text: "近 7 天没有更新" });
+      chips.createDiv({ cls: "launchpad-breakdown-row is-empty", text: t("近 7 天没有更新", "No updates in the last 7 days") });
     } else {
       for (const [type, count] of [...counts.entries()].sort((left, right) => right[1] - left[1])) {
         chips.createSpan({ cls: "launchpad-badge", text: `${type} ${count}` });
@@ -2926,7 +2943,7 @@ class LaunchpadRenderer {
       const right = row.createDiv({ cls: "launchpad-row-right" });
       right.createSpan({ text: pageTypeLabel(page.type) });
       right.createSpan({ cls: "launchpad-badge", text: formatDateTime(page.mtime) });
-      makeClickable(row, () => this.view.openTarget(page.path, page.name), `打开：${page.name}`);
+      makeClickable(row, () => this.view.openTarget(page.path, page.name), t(`打开：${page.name}`, `Open: ${page.name}`));
     }
   }
 
@@ -2944,20 +2961,20 @@ class LaunchpadRenderer {
     const header = overview.createDiv({ cls: "launchpad-card-header launchpad-review-header" });
     const title = header.createDiv({ cls: "launchpad-card-title" });
     addIcon(title, "refresh-cw");
-    title.createSpan({ text: "统一复盘" });
+    title.createSpan({ text: t("统一复盘", "Unified review") });
     title.createSpan({
       cls: `launchpad-badge${
         this.plugin.settings.autoRouteEnabled && this.plugin.canRunAnks() ? " is-accent" : ""
       }`,
       text: !this.plugin.canRunAnks()
-        ? "自动整理仅限电脑"
+        ? t("自动整理仅限电脑", "Auto-organize is desktop only")
         : this.plugin.settings.autoRouteEnabled
-          ? "自动整理已开"
-          : "手动整理",
+          ? t("自动整理已开", "Auto-organize on")
+          : t("手动整理", "Manual organize"),
     });
     const actions = header.createDiv({ cls: "launchpad-actions" });
-    const generate = addButton(actions, "预览下一批行动", "launchpad-btn is-primary");
-    const openNow = addButton(actions, "打开 Tempo");
+    const generate = addButton(actions, t("预览下一批行动", "Preview next actions"), "launchpad-btn is-primary");
+    const openNow = addButton(actions, t("打开 Tempo", "Open Tempo"));
     openNow.addEventListener("click", () => this.plugin.openActionBoard());
     generate.addEventListener("click", () => new ReviewActionsModal(this.app, this.plugin, this.view, {
       pages: this.pages, health: this.snapshots.health, contentProjects,
@@ -2965,12 +2982,12 @@ class LaunchpadRenderer {
 
     const metrics = overview.createDiv({ cls: "launchpad-review-metrics" });
     for (const [value, label, detail] of [
-      [openTasks.length, "未完成", "Tempo 当前行动"],
-      [tasks.filter((task) => task.bucket === "overdue").length, "逾期", "需要重排或关闭"],
-      [tasks.filter((task) => task.bucket === "waiting").length, "等待", "需要跟进阻塞"],
-      [completedTasks.length, "已完成", "今天在 Tempo 完成"],
-      [writebacks.length, "待回写与复核", "判断哪些产出需要沉淀"],
-      [staleInbox.length, STALE_INBOX_LABEL, "ANKS 健康检查列出的积压"],
+      [openTasks.length, t("未完成", "Open"), t("Tempo 当前行动", "Current Tempo actions")],
+      [tasks.filter((task) => task.bucket === "overdue").length, t("逾期", "Overdue"), t("需要重排或关闭", "Reschedule or close")],
+      [tasks.filter((task) => task.bucket === "waiting").length, t("等待", "Waiting"), t("需要跟进阻塞", "Follow up on blockers")],
+      [completedTasks.length, t("已完成", "Done"), t("今天在 Tempo 完成", "Completed in Tempo today")],
+      [writebacks.length, t("待回写与复核", "Writeback and review"), t("判断哪些产出需要沉淀", "Decide which outputs to distill")],
+      [staleInbox.length, STALE_INBOX_LABEL, t("ANKS 健康检查列出的积压", "Backlog listed by the ANKS health check")],
     ]) {
       const metric = metrics.createDiv({ cls: `launchpad-review-metric${value ? "" : " is-zero"}` });
       metric.createDiv({ cls: "launchpad-review-metric-value", text: String(value) });
@@ -2984,10 +3001,10 @@ class LaunchpadRenderer {
     const actionHeader = actionCard.createDiv({ cls: "launchpad-card-header" });
     const actionTitle = actionHeader.createDiv({ cls: "launchpad-card-title" });
     addIcon(actionTitle, CRISP_NOW_ICON_ID);
-    actionTitle.createSpan({ text: "行动收口" });
+    actionTitle.createSpan({ text: t("行动收口", "Wrap up actions") });
     actionHeader.createDiv({
       cls: "launchpad-badge",
-      text: `${openTasks.length} 条未完成`,
+      text: t(`${openTasks.length} 条未完成`, `${openTasks.length} open`),
     });
     const actionList = actionCard.createDiv({ cls: "launchpad-breakdown-card" });
     const actionItems = [
@@ -2996,7 +3013,7 @@ class LaunchpadRenderer {
       ...openTasks.filter((task) => task.bucket === "today"),
     ].slice(0, 7);
     if (!actionItems.length) {
-      this.renderEmpty(actionList, "当前没有逾期、等待或今日行动");
+      this.renderEmpty(actionList, t("当前没有逾期、等待或今日行动", "No overdue, waiting or due-today actions"));
     } else {
       for (const task of actionItems) {
         const row = actionList.createDiv({ cls: "launchpad-breakdown-row" });
@@ -3008,7 +3025,7 @@ class LaunchpadRenderer {
         makeClickable(
           row,
           () => this.plugin.openAction(task),
-          `在 Tempo 打开：${task.title}`,
+          t(`在 Tempo 打开：${task.title}`, `Open in Tempo: ${task.title}`),
         );
       }
     }
@@ -3017,14 +3034,14 @@ class LaunchpadRenderer {
     const knowledgeHeader = knowledgeCard.createDiv({ cls: "launchpad-card-header" });
     const knowledgeTitle = knowledgeHeader.createDiv({ cls: "launchpad-card-title" });
     addIcon(knowledgeTitle, "book-open");
-    knowledgeTitle.createSpan({ text: "待回写与复核" });
+    knowledgeTitle.createSpan({ text: t("待回写与复核", "Writeback and review") });
     knowledgeHeader.createDiv({
       cls: `launchpad-badge${writebacks.length ? " is-accent" : ""}`,
-      text: `${writebacks.length} 条待处理`,
+      text: t(`${writebacks.length} 条待处理`, `${writebacks.length} pending`),
     });
     const knowledgeList = knowledgeCard.createDiv({ cls: "launchpad-breakdown-card" });
     if (!writebacks.length) {
-      this.renderEmpty(knowledgeList, "当前没有待回写或待复核项");
+      this.renderEmpty(knowledgeList, t("当前没有待回写或待复核项", "Nothing to write back or review"));
     } else {
       /* 分类都一样时每行再写一遍是噪音，只在混着几类时标出来。 */
       const mixed = new Set(writebacks.map(reviewFindingCategory)).size > 1;
@@ -3035,7 +3052,7 @@ class LaunchpadRenderer {
         const left = row.createDiv({ cls: "launchpad-row-left" });
         left.createDiv({ cls: "launchpad-row-title", text: label });
         if (mixed) row.createDiv({ cls: "launchpad-row-right", text: reviewFindingCategory(finding) });
-        makeClickable(row, () => this.view.openTarget(path, label), `打开：${label}`);
+        makeClickable(row, () => this.view.openTarget(path, label), t(`打开：${label}`, `Open: ${label}`));
       }
     }
 
@@ -3047,11 +3064,11 @@ class LaunchpadRenderer {
     inboxTitle.createSpan({ text: STALE_INBOX_LABEL });
     inboxHeader.createDiv({
       cls: `launchpad-badge${staleInbox.length ? " is-accent" : ""}`,
-      text: `${staleInbox.length} 条`,
+      text: t(`${staleInbox.length} 条`, enItems(staleInbox.length)),
     });
     const inboxList = inboxCard.createDiv({ cls: "launchpad-breakdown-card" });
     if (!staleInbox.length) {
-      this.renderEmpty(inboxList, "当前没有需要重新检查的收件箱条目");
+      this.renderEmpty(inboxList, t("当前没有需要重新检查的收件箱条目", "No inbox items need another look"));
     } else {
       const now = new Date();
       for (const finding of staleInbox.slice(0, 7)) {
@@ -3061,8 +3078,8 @@ class LaunchpadRenderer {
         const left = row.createDiv({ cls: "launchpad-row-left" });
         left.createDiv({ cls: "launchpad-row-title", text: label });
         const age = daysBetween(now, this.findingPage(finding)?.mtime);
-        if (age !== null) row.createDiv({ cls: "launchpad-row-right", text: `${age} 天前` });
-        makeClickable(row, () => this.view.openTarget(path, label), `打开：${label}`);
+        if (age !== null) row.createDiv({ cls: "launchpad-row-right", text: t(`${age} 天前`, `${enDays(age)} ago`) });
+        makeClickable(row, () => this.view.openTarget(path, label), t(`打开：${label}`, `Open: ${label}`));
       }
     }
 
@@ -3071,14 +3088,14 @@ class LaunchpadRenderer {
       const projectHeader = projectCard.createDiv({ cls: "launchpad-card-header" });
       const projectTitle = projectHeader.createDiv({ cls: "launchpad-card-title" });
       addIcon(projectTitle, "clipboard-check");
-      projectTitle.createSpan({ text: "内容项目复盘" });
+      projectTitle.createSpan({ text: t("内容项目复盘", "Content project review") });
       projectHeader.createDiv({
         cls: `launchpad-badge${reviewingProjects.length ? " is-accent" : ""}`,
-        text: `${reviewingProjects.length} 个待复盘`,
+        text: t(`${reviewingProjects.length} 个待复盘`, `${reviewingProjects.length} to review`),
       });
       const projectList = projectCard.createDiv({ cls: "launchpad-breakdown-card" });
       if (!reviewingProjects.length) {
-        this.renderEmpty(projectList, "当前没有待复盘的项目");
+        this.renderEmpty(projectList, t("当前没有待复盘的项目", "No projects to review"));
       } else {
         for (const project of reviewingProjects.slice(0, 7)) {
           const dir = textOr(project.dir);
@@ -3088,7 +3105,7 @@ class LaunchpadRenderer {
           const left = row.createDiv({ cls: "launchpad-row-left" });
           left.createDiv({ cls: "launchpad-row-title", text: label });
           const right = row.createDiv({ cls: "launchpad-row-right" });
-          const advance = addButton(right, "复盘", "launchpad-row-action");
+          const advance = addButton(right, t("复盘", "Review"), "launchpad-row-action");
           advance.addEventListener("click", (event) => {
             event.stopPropagation();
             new ContentProjectStageModal(this.app, this.plugin, this.view, dir, label).open();
@@ -3096,7 +3113,7 @@ class LaunchpadRenderer {
           makeClickable(
             row,
             () => this.view.openTarget(article?.path || `${dir}/project.yaml`, label),
-            `打开内容项目：${label}`,
+            t(`打开内容项目：${label}`, `Open content project: ${label}`),
           );
         }
       }
@@ -3116,70 +3133,70 @@ class LaunchpadRenderer {
     const header = nav.createDiv({ cls: "launchpad-card-header" });
     const title = header.createDiv({ cls: "launchpad-card-title" });
     addIcon(title, "package");
-    title.createSpan({ text: "系统空间" });
+    title.createSpan({ text: t("系统空间", "System space") });
     const grid = nav.createDiv({ cls: "launchpad-nav-grid" });
     const items = [];
     const capabilities = this.capabilities || {};
-    if (capabilities.hasIndex) items.push(["开始使用", "系统入口与日常动作", "book", "Start Here.md"]);
+    if (capabilities.hasIndex) items.push([t("开始使用", "Start here"), t("系统入口与日常动作", "System entry and daily actions"), "book", "Start Here.md"]);
     for (const topic of capabilities.topics || []) {
       const entry = capabilities.perTopic?.[topic] || {};
-      if (entry.dashboardPath) items.push([`${topic} 大盘`, "Topic 工作总览", "layout-dashboard", entry.dashboardPath]);
-      if (entry.basePath) items.push([`${topic} 总览`, "多维筛选视图", "table", entry.basePath]);
+      if (entry.dashboardPath) items.push([t(`${topic} 大盘`, `${topic} dashboard`), t("Topic 工作总览", "Topic overview"), "layout-dashboard", entry.dashboardPath]);
+      if (entry.basePath) items.push([t(`${topic} 总览`, `${topic} overview`), t("多维筛选视图", "Multi-dimensional filter view"), "table", entry.basePath]);
       if (entry.contentProjectsPath) {
         items.push([
-          `${topic} 内容项目`,
-          "项目清单与生产记录",
+          t(`${topic} 内容项目`, `${topic} content projects`),
+          t("项目清单与生产记录", "Project list and production log"),
           "folder-kanban",
           entry.contentIndexPath || entry.contentProjectsPath,
         ]);
       }
-      if (entry.readmePath) items.push([`${topic} 说明`, "Topic 目标与边界", "book-open", entry.readmePath]);
+      if (entry.readmePath) items.push([t(`${topic} 说明`, `${topic} readme`), t("Topic 目标与边界", "Topic goals and boundaries"), "book-open", entry.readmePath]);
     }
-    if (capabilities.hasAgentContract) items.push(["Agent 契约", "AGENTS.md 工作规则", "settings", "AGENTS.md"]);
-    if (capabilities.hasCore) items.push(["Core 知识区", "概念 · 方法 · 政策 · 模式", "layers", "Core"]);
-    if (capabilities.hasSidecar) items.push(["Sidecar 工具区", "CLI · 工具 · 技能 · 索引", "package", "Sidecar"]);
-    if (!items.length) this.renderEmpty(grid, "尚未发现可用的系统入口");
+    if (capabilities.hasAgentContract) items.push([t("Agent 契约", "Agent contract"), t("AGENTS.md 工作规则", "AGENTS.md working rules"), "settings", "AGENTS.md"]);
+    if (capabilities.hasCore) items.push([t("Core 知识区", "Core knowledge"), t("概念 · 方法 · 政策 · 模式", "Concepts · methods · policies · patterns"), "layers", "Core"]);
+    if (capabilities.hasSidecar) items.push([t("Sidecar 工具区", "Sidecar tools"), t("CLI · 工具 · 技能 · 索引", "CLI · tools · skills · index"), "package", "Sidecar"]);
+    if (!items.length) this.renderEmpty(grid, t("尚未发现可用的系统入口", "No system entry points found"));
     for (const [name, description, iconName, target] of items) {
       const item = grid.createDiv({ cls: "launchpad-nav-card" });
       const nameRow = item.createDiv({ cls: "launchpad-nav-name" });
       addIcon(nameRow, iconName);
       nameRow.createSpan({ text: name });
       item.createDiv({ cls: "launchpad-nav-desc", text: description });
-      makeClickable(item, () => this.view.openTarget(target, name), `${name}（${description}）`);
+      makeClickable(item, () => this.view.openTarget(target, name), `${name} (${description})`);
     }
 
     const quick = this.panels.system.createDiv({ cls: "launchpad-card" });
     const quickHeader = quick.createDiv({ cls: "launchpad-card-header" });
     const quickTitle = quickHeader.createDiv({ cls: "launchpad-card-title" });
     addIcon(quickTitle, "zap");
-    quickTitle.createSpan({ text: "快捷入口" });
-    quickTitle.createSpan({ cls: "launchpad-badge is-accent", text: "本库已启用" });
+    quickTitle.createSpan({ text: t("快捷入口", "Shortcuts") });
+    quickTitle.createSpan({ cls: "launchpad-badge is-accent", text: t("本库已启用", "Enabled in this vault") });
     const actions = quick.createDiv({ cls: "launchpad-actions" });
     let quickCount = 0;
     if (this.app.plugins?.enabledPlugins?.has("crisp-pulse")) {
-      const pulse = addButton(actions, "知识脉冲看板");
+      const pulse = addButton(actions, t("知识脉冲看板", "Knowledge pulse board"));
       quickCount += 1;
       pulse.addEventListener("click", () => {
         if (!this.app.commands.executeCommandById("crisp-pulse:open-crisp-pulse-view")) {
-          new Notice("Crisp Launchpad：知识脉冲命令不可用");
+          new Notice(t("Crisp Launchpad：知识脉冲命令不可用", "Crisp Launchpad: knowledge pulse command unavailable"));
         }
       });
     }
-    const panel = addButton(actions, "行动面板");
+    const panel = addButton(actions, t("行动面板", "Action panel"));
     quickCount += 1;
     panel.addEventListener("click", () => this.plugin.activatePanelView());
     const shortcuts = [];
-    if (capabilities.hasIndex) shortcuts.push(["开始使用", "Start Here.md"]);
-    if (capabilities.hasAgentContract) shortcuts.push(["Agent 契约", "AGENTS.md"]);
+    if (capabilities.hasIndex) shortcuts.push([t("开始使用", "Start here"), "Start Here.md"]);
+    if (capabilities.hasAgentContract) shortcuts.push([t("Agent 契约", "Agent contract"), "AGENTS.md"]);
     const contentTopic = primaryContentTopic(capabilities);
     const contentEntry = capabilities.perTopic?.[contentTopic] || {};
-    if (contentEntry.dashboardPath) shortcuts.push([`${contentTopic} 大盘`, contentEntry.dashboardPath]);
+    if (contentEntry.dashboardPath) shortcuts.push([t(`${contentTopic} 大盘`, `${contentTopic} dashboard`), contentEntry.dashboardPath]);
     for (const [label, target] of shortcuts) {
       const button = addButton(actions, label);
       quickCount += 1;
       button.addEventListener("click", () => this.view.openTarget(target, label));
     }
-    if (!quickCount) this.renderEmpty(actions, "没有识别到快捷入口");
+    if (!quickCount) this.renderEmpty(actions, t("没有识别到快捷入口", "No shortcuts found"));
   }
 
   /* Crisp 插件：每款一行（名字、本地版本），只有异常才加标记：可更新（点开 Release 页）、缺文件、未激活。 */
@@ -3190,20 +3207,20 @@ class LaunchpadRenderer {
     const header = card.createDiv({ cls: "launchpad-card-header" });
     const title = header.createDiv({ cls: "launchpad-card-title" });
     addIcon(title, "blocks");
-    title.createSpan({ text: "Crisp 插件" });
+    title.createSpan({ text: t("Crisp 插件", "Crisp plugins") });
     const updates = data.items.filter((item) => item.hasUpdate).length;
     const broken = data.items.filter((item) => item.missing.length).length;
-    if (updates) title.createSpan({ cls: "launchpad-badge is-accent", text: `${updates} 个可更新` });
-    if (broken) title.createSpan({ cls: "launchpad-badge is-warning", text: `${broken} 个文件不全` });
+    if (updates) title.createSpan({ cls: "launchpad-badge is-accent", text: t(`${updates} 个可更新`, `${updates} to update`) });
+    if (broken) title.createSpan({ cls: "launchpad-badge is-warning", text: t(`${broken} 个文件不全`, `${broken} incomplete`) });
     const actions = header.createDiv({ cls: "launchpad-actions" });
-    actions.createSpan({ cls: "launchpad-crisp-checked", text: data.checkedAt ? `${crispStamp(data.checkedAt).slice(5)} 检查` : "未检查" });
-    const copy = addButton(actions, "复制诊断信息");
+    actions.createSpan({ cls: "launchpad-crisp-checked", text: data.checkedAt ? t(`${crispStamp(data.checkedAt).slice(5)} 检查`, `Checked ${crispStamp(data.checkedAt).slice(5)}`) : t("未检查", "Not checked") });
+    const copy = addButton(actions, t("复制诊断信息", "Copy diagnostics"));
     copy.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(this.plugin.crispDiagnostics(data, this.snapshots.health));
-        new Notice("诊断信息已复制");
+        new Notice(t("诊断信息已复制", "Diagnostics copied"));
       } catch (error) {
-        new Notice("复制失败，请检查剪贴板权限后重试");
+        new Notice(t("复制失败，请检查剪贴板权限后重试", "Copy failed. Check clipboard permission and try again."));
       }
     });
     const list = card.createDiv({ cls: "launchpad-crisp-list" });
@@ -3214,10 +3231,10 @@ class LaunchpadRenderer {
       const tags = row.createDiv({ cls: "launchpad-crisp-tags" });
       if (item.hasUpdate && item.url) {
         const link = tags.createEl("a", { cls: "launchpad-badge is-accent", text: `${item.latest} ↗`, href: item.url });
-        link.setAttribute("aria-label", `${item.name} ${item.latest} 的 Release 页面`);
+        link.setAttribute("aria-label", t(`${item.name} ${item.latest} 的 Release 页面`, `${item.name} ${item.latest} release page`));
       }
-      if (item.missing.length) tags.createSpan({ cls: "launchpad-badge is-warning", text: `缺 ${item.missing.join("、")}` });
-      if (item.licensed === false) tags.createSpan({ cls: "launchpad-badge is-warning", text: "未激活" });
+      if (item.missing.length) tags.createSpan({ cls: "launchpad-badge is-warning", text: t(`缺 ${item.missing.join("、")}`, `Missing ${item.missing.join(", ")}`) });
+      if (item.licensed === false) tags.createSpan({ cls: "launchpad-badge is-warning", text: t("未激活", "Not activated") });
     }
   }
 
@@ -3228,11 +3245,11 @@ class LaunchpadRenderer {
     const header = card.createDiv({ cls: "launchpad-card-header" });
     const title = header.createDiv({ cls: "launchpad-card-title" });
     addIcon(title, "list-checks");
-    title.createSpan({ text: "问题清单" });
-    title.createSpan({ cls: "launchpad-badge", text: `${findings.length} 项` });
+    title.createSpan({ text: t("问题清单", "Issues") });
+    title.createSpan({ cls: "launchpad-badge", text: t(`${findings.length} 项`, String(findings.length)) });
     const list = card.createDiv({ cls: "launchpad-finding-groups" });
     if (!findings.length) {
-      this.renderEmpty(list, "没有待处理问题");
+      this.renderEmpty(list, t("没有待处理问题", "No open issues"));
       return;
     }
     const rank = (severity) => FINDING_SEVERITY_ORDER[severity] ?? 3;
@@ -3267,7 +3284,7 @@ class LaunchpadRenderer {
         open = !open;
         box.toggleClass("is-open", open);
         head.setAttribute("aria-expanded", String(open));
-      }, `${FINDING_CODE_LABEL[group.code] || group.code} ${group.items.length} 项${hint ? `：${hint}` : ""}`);
+      }, t(`${FINDING_CODE_LABEL[group.code] || group.code} ${group.items.length} 项${hint ? `：${hint}` : ""}`, `${FINDING_CODE_LABEL[group.code] || group.code}: ${group.items.length}${hint ? ` (${hint})` : ""}`));
       head.setAttribute("aria-expanded", String(blocking));
       const body = box.createDiv({ cls: "launchpad-finding-group-body" });
       const renderItem = (finding) => {
@@ -3278,14 +3295,14 @@ class LaunchpadRenderer {
           const slash = path.lastIndexOf("/");
           left.createDiv({ cls: "launchpad-row-title", text: path.slice(slash + 1) });
           if (slash > 0) left.createDiv({ cls: "launchpad-finding-path", text: path.slice(0, slash) });
-          makeClickable(row, () => this.view.openTarget(path), `打开：${path}`);
+          makeClickable(row, () => this.view.openTarget(path), t(`打开：${path}`, `Open: ${path}`));
         } else {
           left.createDiv({ cls: "launchpad-row-title", text: textOr(finding.message || finding.summary, group.code) });
         }
       };
       group.items.slice(0, FINDING_GROUP_PREVIEW).forEach(renderItem);
       if (group.items.length > FINDING_GROUP_PREVIEW) {
-        const more = addButton(body, `查看全部 ${group.items.length} 项`, "launchpad-row-action launchpad-list-more");
+        const more = addButton(body, t(`查看全部 ${group.items.length} 项`, `View all ${group.items.length}`), "launchpad-row-action launchpad-list-more");
         more.addEventListener("click", () => {
           more.remove();
           group.items.slice(FINDING_GROUP_PREVIEW).forEach(renderItem);
@@ -3424,7 +3441,7 @@ class CrispLaunchpadView extends ItemView {
         return true;
       }
     }
-    new Notice(`Crisp Launchpad：未找到「${label || normalized}」`);
+    new Notice(t(`Crisp Launchpad：未找到「${label || normalized}」`, `Crisp Launchpad: "${label || normalized}" not found`));
     return false;
   }
 }
@@ -3473,10 +3490,10 @@ class CrispPanelRenderer {
     const header = this.root.createDiv({ cls: "crisp-panel-header" });
     const title = header.createDiv({ cls: "crisp-panel-title" });
     addIcon(title, CRISP_NOW_ICON_ID);
-    title.createSpan({ text: "ANKS 行动面板" });
+    title.createSpan({ text: t("ANKS 行动面板", "ANKS action panel") });
     header.createDiv({
       cls: "crisp-panel-subtitle",
-      text: "捕获 → 待整理 → 行动 · Tempo 为唯一行动源",
+      text: t("捕获 → 待整理 → 行动 · Tempo 为唯一行动源", "Capture → To sort → Actions · Tempo is the only action source"),
     });
     const stats = header.createDiv({ cls: "crisp-panel-stats" });
     // 没连上 Tempo 时行动数不可知，显示「—」而不是 0。
@@ -3484,10 +3501,10 @@ class CrispPanelRenderer {
     for (const [value, label] of [
       [
         tempo ? openTasks.filter((task) => task.bucket === "overdue" || task.bucket === "today").length : "—",
-        "今天",
+        t("今天", "Today"),
       ],
-      [tempo ? openTasks.filter((task) => task.bucket === "waiting").length : "—", "等待"],
-      [this.triageTotal, "全库待整理"],
+      [tempo ? openTasks.filter((task) => task.bucket === "waiting").length : "—", t("等待", "Waiting")],
+      [this.triageTotal, t("全库待整理", "To sort (all)")],
     ]) {
       const stat = stats.createDiv({ cls: "crisp-panel-stat" });
       stat.createDiv({ cls: "crisp-panel-stat-value", text: String(value) });
@@ -3498,7 +3515,7 @@ class CrispPanelRenderer {
   renderToday(parent) {
     if (!this.plugin.usesTempo()) {
       const section = parent.createDiv({ cls: "crisp-panel-section" });
-      section.createDiv({ cls: "crisp-panel-section-title" }).createSpan({ text: "今天要做" });
+      section.createDiv({ cls: "crisp-panel-section-title" }).createSpan({ text: t("今天要做", "Due today") });
       section.createDiv({ cls: "crisp-panel-list" }).createDiv({ cls: "crisp-panel-empty", text: TEMPO_REQUIRED_HINT });
       return;
     }
@@ -3512,10 +3529,10 @@ class CrispPanelRenderer {
     const rows = focus.length ? focus : fallback;
     const section = parent.createDiv({ cls: "crisp-panel-section" });
     const title = section.createDiv({ cls: "crisp-panel-section-title" });
-    title.createSpan({ text: focus.length ? "今天要做" : "接下来" });
-    title.createSpan({ text: `${rows.length} 条` });
+    title.createSpan({ text: focus.length ? t("今天要做", "Due today") : t("接下来", "Next") });
+    title.createSpan({ text: t(`${rows.length} 条`, enItems(rows.length)) });
     const list = section.createDiv({ cls: "crisp-panel-list" });
-    if (!rows.length) list.createDiv({ cls: "crisp-panel-empty", text: "今天没有排期行动" });
+    if (!rows.length) list.createDiv({ cls: "crisp-panel-empty", text: t("今天没有排期行动", "Nothing scheduled today") });
     for (const task of rows) this.renderTask(list, task);
     this.renderDeadlines(parent, new Set(rows.map((task) => task.id)));
   }
@@ -3525,8 +3542,8 @@ class CrispPanelRenderer {
     if (!rows.length) return;
     const section = parent.createDiv({ cls: "crisp-panel-section crisp-panel-deadlines" });
     const title = section.createDiv({ cls: "crisp-panel-section-title" });
-    title.createSpan({ text: "临近截止" });
-    title.createSpan({ text: `未来 ${DEADLINE_WINDOW_DAYS} 天 · ${rows.length} 条` });
+    title.createSpan({ text: t("临近截止", "Due soon") });
+    title.createSpan({ text: t(`未来 ${DEADLINE_WINDOW_DAYS} 天 · ${rows.length} 条`, `Next ${DEADLINE_WINDOW_DAYS} days · ${enItems(rows.length)}`) });
     const list = section.createDiv({ cls: "crisp-panel-list" });
     for (const { task } of rows) this.renderTask(list, task);
   }
@@ -3538,8 +3555,8 @@ class CrispPanelRenderer {
     const body = row.createDiv({ cls: "crisp-panel-task-body" });
     body.createDiv({ cls: "crisp-panel-task-title", text: task.title });
     const meta = body.createDiv({ cls: "crisp-panel-task-meta" });
-    if (task.bucket === "overdue" && countdownDays === null) meta.createSpan({ text: "逾期" });
-    if (task.waiting) meta.createSpan({ text: "等待中" });
+    if (task.bucket === "overdue" && countdownDays === null) meta.createSpan({ text: t("逾期", "Overdue") });
+    if (task.waiting) meta.createSpan({ text: t("等待中", "Waiting") });
     if (task.project) meta.createSpan({ text: `#${task.project}` });
     if (task.due) {
       meta.createSpan({ text: task.time ? `📅 ${task.due} ⏰ ${task.time}` : `📅 ${task.due}` });
@@ -3550,7 +3567,7 @@ class CrispPanelRenderer {
         text: dueCountdownLabel(countdownDays),
       });
     }
-    makeClickable(row, () => this.plugin.openAction(task), `在 Tempo 打开：${task.title}`);
+    makeClickable(row, () => this.plugin.openAction(task), t(`在 Tempo 打开：${task.title}`, `Open in Tempo: ${task.title}`));
   }
 
   renderCapture(parent) {
@@ -3559,7 +3576,7 @@ class CrispPanelRenderer {
     section.dataset.captureTopic = this.topic;
     section.dataset.captureType = this.view.captureType;
     const title = section.createDiv({ cls: "crisp-panel-section-title" });
-    title.createSpan({ text: "捕获" });
+    title.createSpan({ text: t("捕获", "Capture") });
     title.createSpan({ text: this.topic });
 
     const types = section.createDiv({ cls: "crisp-panel-types" });
@@ -3576,7 +3593,7 @@ class CrispPanelRenderer {
 
     const input = section.createEl("textarea", {
       cls: "crisp-panel-capture-input",
-      attr: { placeholder: "现在的想法是…（Enter 保存，Shift+Enter 换行）", rows: "3" },
+      attr: { placeholder: t("现在的想法是…（Enter 保存，Shift+Enter 换行）", "What's on your mind… (Enter to save, Shift+Enter for a new line)"), rows: "3" },
     });
     input.value = textOr(this.view.captureDraft, "");
     input.addEventListener("input", () => {
@@ -3587,19 +3604,19 @@ class CrispPanelRenderer {
     section.createDiv({
       cls: "crisp-panel-capture-hint",
       text: hasTopic
-        ? `存入 ${inboxFolder(this.view.captureType, this.topic)}/（ANKS Raw，等待分类）`
-        : "尚未配置 Topic：先在 Topics/ 下建一个（如 Topics/<topic>），再使用捕获",
+        ? t(`存入 ${inboxFolder(this.view.captureType, this.topic)}/（ANKS Raw，等待分类）`, `Saved to ${inboxFolder(this.view.captureType, this.topic)}/ (ANKS Raw, awaiting classification)`)
+        : t("尚未配置 Topic：先在 Topics/ 下建一个（如 Topics/<topic>），再使用捕获", "No topic configured: create one under Topics/ (e.g. Topics/<topic>) before capturing"),
     });
 
-    const save = addButton(section, "记下", "launchpad-btn is-primary");
+    const save = addButton(section, t("记下", "Save"), "launchpad-btn is-primary");
     save.disabled = !hasTopic;
-    if (!hasTopic) save.title = "尚未配置 Topic";
+    if (!hasTopic) save.title = t("尚未配置 Topic", "No topic configured");
     let saving = false;
     const submit = async () => {
       if (saving) return;
       const text = String(input.value || "").trim();
       if (!text) {
-        new Notice("Crisp 行动面板：内容不能为空");
+        new Notice(t("Crisp 行动面板：内容不能为空", "Crisp Action Panel: content can't be empty"));
         return;
       }
       saving = true;
@@ -3612,14 +3629,14 @@ class CrispPanelRenderer {
           topic: this.topic,
         });
         this.view.captureDraft = "";
-        new Notice(`Crisp 行动面板：已捕获 → ${path}`);
+        new Notice(t(`Crisp 行动面板：已捕获 → ${path}`, `Crisp Action Panel: captured → ${path}`));
         input.value = "";
         input.readOnly = false;
         save.disabled = !hasTopic;
         saving = false;
         await this.view.render();
       } catch (error) {
-        new Notice(`Crisp 行动面板：${error.message || error}`);
+        new Notice(`${t("Crisp 行动面板：", "Crisp Action Panel: ")}${error.message || error}`);
         input.readOnly = false;
         save.disabled = false;
         saving = false;
@@ -3635,11 +3652,11 @@ class CrispPanelRenderer {
 
     const recent = parent.createDiv({ cls: "crisp-panel-section" });
     const listTitle = recent.createDiv({ cls: "crisp-panel-section-title" });
-    listTitle.createSpan({ text: "今天的捕获" });
-    listTitle.createSpan({ text: `${this.captures.length} 条` });
+    listTitle.createSpan({ text: t("今天的捕获", "Today's captures") });
+    listTitle.createSpan({ text: t(`${this.captures.length} 条`, enItems(this.captures.length)) });
     const list = recent.createDiv({ cls: "crisp-panel-list" });
     if (!this.captures.length) {
-      list.createDiv({ cls: "crisp-panel-empty", text: "今天还没有捕获" });
+      list.createDiv({ cls: "crisp-panel-empty", text: t("今天还没有捕获", "No captures today") });
       return;
     }
     for (const page of this.captures) this.renderPageRow(list, page, "capture");
@@ -3648,20 +3665,20 @@ class CrispPanelRenderer {
   renderTriage(parent) {
     const section = parent.createDiv({ cls: "crisp-panel-section" });
     const title = section.createDiv({ cls: "crisp-panel-section-title" });
-    title.createSpan({ text: "待整理" });
-    title.createSpan({ text: `${this.triage.length} / ${this.triageTotal} 条` });
+    title.createSpan({ text: t("待整理", "To sort") });
+    title.createSpan({ text: t(`${this.triage.length} / ${this.triageTotal} 条`, `${this.triage.length} / ${this.triageTotal}`) });
     section.createDiv({
       cls: "crisp-panel-capture-hint",
-      text: "raw/inbox 未归位 · 点条目可转为行动 / 标为已处理（转选题需桌面端）",
+      text: t("raw/inbox 未归位 · 点条目可转为行动 / 标为已处理（转选题需桌面端）", "Unrouted in raw/inbox · click an item to turn it into an action or mark it processed (topics need desktop)"),
     });
     const list = section.createDiv({ cls: "crisp-panel-list" });
     if (!this.triage.length) {
-      list.createDiv({ cls: "crisp-panel-empty", text: "待整理已清空" });
+      list.createDiv({ cls: "crisp-panel-empty", text: t("待整理已清空", "Nothing left to sort") });
       return;
     }
     for (const page of this.triage) this.renderPageRow(list, page, "triage");
     if (this.triage.length < this.triageTotal) {
-      const more = addButton(section, `查看全部 ${this.triageTotal} 条`);
+      const more = addButton(section, t(`查看全部 ${this.triageTotal} 条`, `View all ${this.triageTotal}`));
       more.addEventListener("click", () => {
         this.view.showAllTriage = true;
         this.view.render();
@@ -3672,7 +3689,7 @@ class CrispPanelRenderer {
   renderPageRow(parent, page, kind) {
     const row = parent.createDiv({ cls: "crisp-panel-task" });
     const body = row.createDiv({ cls: "crisp-panel-task-body" });
-    const label = textOr(page.title, textOr(page.name, "未命名"));
+    const label = textOr(page.title, textOr(page.name, t("未命名", "Untitled")));
     body.createDiv({ cls: "crisp-panel-task-title", text: label });
     const meta = body.createDiv({ cls: "crisp-panel-task-meta" });
     const inboxType = textOr(page.frontmatter?.inbox_type, "");
@@ -3688,20 +3705,20 @@ class CrispPanelRenderer {
         }
         this.view.openTarget(page.path, label);
       },
-      kind === "triage" ? `整理：${label}` : `打开：${label}`,
+      kind === "triage" ? t(`整理：${label}`, `Sort: ${label}`) : t(`打开：${label}`, `Open: ${label}`),
     );
   }
 
   renderActions() {
     const section = this.root.createDiv({ cls: "crisp-panel-section" });
     const title = section.createDiv({ cls: "crisp-panel-section-title" });
-    title.createSpan({ text: "快速入口" });
+    title.createSpan({ text: t("快速入口", "Quick actions") });
     const actions = section.createDiv({ cls: "crisp-panel-actions" });
-    const newAction = addButton(actions, "新建行动");
-    const openNow = addButton(actions, "打开 Tempo");
-    const openLaunchpad = addButton(actions, "打开启动台");
+    const newAction = addButton(actions, t("新建行动", "New action"));
+    const openNow = addButton(actions, t("打开 Tempo", "Open Tempo"));
+    const openLaunchpad = addButton(actions, t("打开启动台", "Open launchpad"));
     if (this.activeTab !== "capture") {
-      const capture = addButton(actions, "捕获", "launchpad-btn is-primary");
+      const capture = addButton(actions, t("捕获", "Capture"), "launchpad-btn is-primary");
       capture.addEventListener("click", () => this.view.setPanelTab("capture"));
     }
     newAction.addEventListener("click", () => this.plugin.openNewAction());
@@ -3712,18 +3729,18 @@ class CrispPanelRenderer {
   renderBookmarks(parent) {
     const section = parent.createDiv({ cls: "crisp-panel-section" });
     const title = section.createDiv({ cls: "crisp-panel-section-title" });
-    title.createSpan({ text: "收藏" });
-    title.createSpan({ text: `${this.bookmarks.length} 项` });
+    title.createSpan({ text: t("收藏", "Bookmarks") });
+    title.createSpan({ text: String(this.bookmarks.length) });
     const list = section.createDiv({ cls: "crisp-panel-list" });
     if (!this.bookmarks.length) {
-      list.createDiv({ cls: "crisp-panel-empty", text: "未找到书签（需启用核心插件「书签」）" });
+      list.createDiv({ cls: "crisp-panel-empty", text: t("未找到书签（需启用核心插件「书签」）", "No bookmarks found (enable the core Bookmarks plugin)") });
       return;
     }
     for (const bookmark of this.bookmarks) {
       const row = list.createDiv({ cls: "crisp-panel-bookmark" });
       row.createDiv({ cls: "crisp-panel-bookmark-title", text: bookmark.title });
       row.createDiv({ cls: "crisp-panel-bookmark-kind", text: bookmark.kindLabel });
-      makeClickable(row, () => this.openBookmark(bookmark), `打开收藏：${bookmark.title}`);
+      makeClickable(row, () => this.openBookmark(bookmark), t(`打开收藏：${bookmark.title}`, `Open bookmark: ${bookmark.title}`));
     }
   }
 
@@ -3733,7 +3750,7 @@ class CrispPanelRenderer {
       return;
     }
     if (bookmark.kind === "graph") {
-      new Notice(`Crisp 行动面板：「${bookmark.title}」是图谱书签，请在书签面板打开`);
+      new Notice(t(`Crisp 行动面板：「${bookmark.title}」是图谱书签，请在书签面板打开`, `Crisp Action Panel: "${bookmark.title}" is a graph bookmark. Open it from the Bookmarks panel`));
       return;
     }
     await this.view.openTarget(bookmark.target, bookmark.title);
@@ -3776,7 +3793,7 @@ class CrispPanelView extends ItemView {
   }
 
   getDisplayText() {
-    return "Crisp 行动面板";
+    return t("Crisp 行动面板", "Crisp Action Panel");
   }
 
   getIcon() {
@@ -3852,7 +3869,7 @@ class CrispPanelView extends ItemView {
         return true;
       }
     }
-    new Notice(`Crisp 行动面板：未找到「${label || normalized}」`);
+    new Notice(t(`Crisp 行动面板：未找到「${label || normalized}」`, `Crisp Action Panel: "${label || normalized}" not found`));
     return false;
   }
 }
@@ -3868,13 +3885,13 @@ class ReviewActionsModal extends Modal {
 
   async onOpen() {
     this.contentEl.addClass("launchpad-review-preview-modal");
-    this.contentEl.createEl("h2", { text: "下一批行动" });
-    const status = this.contentEl.createDiv({ cls: "launchpad-modal-hint", text: "正在核对最近 14 天的完成记录…" });
+    this.contentEl.createEl("h2", { text: t("下一批行动", "Next actions") });
+    const status = this.contentEl.createDiv({ cls: "launchpad-modal-hint", text: t("正在核对最近 14 天的完成记录…", "Checking completions from the last 14 days…") });
     try {
       const tasks = await this.plugin.readReviewTasks(new Date(), this.context);
       if (this.closed) return;
       const suggestions = suggestReviewActions({ ...this.context, tasks });
-      status.setText(suggestions.length ? "确认后写入 Tempo。" : "当前没有新的复盘行动。");
+      status.setText(suggestions.length ? t("确认后写入 Tempo。", "Confirm to write to Tempo.") : t("当前没有新的复盘行动。", "No new review actions."));
       const selections = [];
       for (const suggestion of suggestions) {
         const row = this.contentEl.createDiv({ cls: "launchpad-review-choice" });
@@ -3884,15 +3901,15 @@ class ReviewActionsModal extends Modal {
         label.createSpan({ text: suggestion.text });
         selections.push({ suggestion, checkbox });
         if (suggestion.link) {
-          const source = addButton(row, "打开来源", "launchpad-row-action");
+          const source = addButton(row, t("打开来源", "Open source"), "launchpad-row-action");
           source.addEventListener("click", () => this.view.openTarget(suggestion.link));
         }
       }
       if (!suggestions.length) return;
-      const create = addButton(this.contentEl, "生成选中行动", "launchpad-btn is-primary");
+      const create = addButton(this.contentEl, t("生成选中行动", "Create selected actions"), "launchpad-btn is-primary");
       create.addEventListener("click", async () => {
         const selected = selections.filter(({ checkbox }) => checkbox.checked && !checkbox.disabled);
-        if (!selected.length) { status.setText("请至少选择一条行动。"); return; }
+        if (!selected.length) { status.setText(t("请至少选择一条行动。", "Select at least one action.")); return; }
         create.disabled = true;
         let created = 0;
         try {
@@ -3908,18 +3925,18 @@ class ReviewActionsModal extends Modal {
             checkbox.checked = false;
             checkbox.disabled = true;
           }
-          new Notice(`Crisp Launchpad：已生成 ${created} 条行动，写入 Tempo`);
+          new Notice(t(`Crisp Launchpad：已生成 ${created} 条行动，写入 Tempo`, `Crisp Launchpad: created ${created} ${created === 1 ? "action" : "actions"} in Tempo`));
           this.close();
           this.plugin.refreshViews();
           try { await this.plugin.refreshActionSnapshots({ silent: true }); }
-          catch (error) { new Notice(`行动已保存，快照刷新失败：${error.message || error}`); }
+          catch (error) { new Notice(t(`行动已保存，快照刷新失败：${error.message || error}`, `Actions saved, but snapshot refresh failed: ${error.message || error}`)); }
         } catch (error) {
-          if (!this.closed) status.setText(`已生成 ${created} 条；${error.message || error}。可重试未完成项。`);
+          if (!this.closed) status.setText(t(`已生成 ${created} 条；${error.message || error}。可重试未完成项。`, `Created ${created}; ${error.message || error}. You can retry the rest.`));
           create.disabled = false;
         }
       });
     } catch (error) {
-      if (!this.closed) status.setText(`无法核对完成记录：${error.message || error}`);
+      if (!this.closed) status.setText(t(`无法核对完成记录：${error.message || error}`, `Couldn't check completions: ${error.message || error}`));
     }
   }
 
@@ -3947,18 +3964,18 @@ class QuickCaptureModal extends Modal {
   onOpen() {
     this.contentEl.empty();
     this.contentEl.addClass("crisp-launchpad-quick-modal");
-    this.contentEl.createEl("h2", { text: "速记" });
+    this.contentEl.createEl("h2", { text: t("速记", "Memo") });
     this.contentEl.createDiv({
       cls: "launchpad-modal-hint",
-      text: "速记落到所选 Topic 的 raw/inbox；行动请在 Crisp Tempo 里新建。",
+      text: t("速记落到所选 Topic 的 raw/inbox；行动请在 Crisp Tempo 里新建。", "Memos go to the raw/inbox of the selected topic. Create actions in Crisp Tempo."),
     });
 
     const contentSetting = new Setting(this.contentEl)
-      .setName("内容")
-      .setDesc("第一行会作为标题。")
+      .setName(t("内容", "Content"))
+      .setDesc(t("第一行会作为标题。", "The first line becomes the title."))
       .addTextArea((text) => {
         text.inputEl.rows = 6;
-        text.setPlaceholder("写下想法或链接说明…").onChange((value) => {
+        text.setPlaceholder(t("写下想法或链接说明…", "Write an idea or a link note…")).onChange((value) => {
           this.text = value;
         });
       });
@@ -3966,7 +3983,7 @@ class QuickCaptureModal extends Modal {
 
     new Setting(this.contentEl)
       .setName("Topic")
-      .setDesc("决定速记进入哪个 Topic 的 raw/inbox。")
+      .setDesc(t("决定速记进入哪个 Topic 的 raw/inbox。", "Choose which topic's raw/inbox the memo goes to."))
       .addDropdown((dropdown) => {
         for (const topic of this.plugin.listTopics()) dropdown.addOption(topic, topic);
         dropdown.setValue(this.topic).onChange((value) => {
@@ -3975,12 +3992,12 @@ class QuickCaptureModal extends Modal {
       });
 
     new Setting(this.contentEl)
-      .setName("速记类型")
+      .setName(t("速记类型", "Memo type"))
       .addDropdown((dropdown) =>
         dropdown
-          .addOption("scratch", "速记")
-          .addOption("idea", "灵感")
-          .addOption("link", "链接")
+          .addOption("scratch", t("速记", "Memo"))
+          .addOption("idea", t("灵感", "Idea"))
+          .addOption("link", t("链接", "Link"))
           .setValue(this.inboxType)
           .onChange((value) => {
             this.inboxType = value;
@@ -3988,7 +4005,7 @@ class QuickCaptureModal extends Modal {
       );
 
     const actions = this.contentEl.createDiv({ cls: "launchpad-modal-actions" });
-    const capture = addButton(actions, "存为速记", "launchpad-btn is-primary");
+    const capture = addButton(actions, t("存为速记", "Save memo"), "launchpad-btn is-primary");
     capture.addEventListener("click", async () => {
       try {
         capture.disabled = true;
@@ -3997,11 +4014,11 @@ class QuickCaptureModal extends Modal {
           inboxType: this.inboxType,
           topic: this.topic,
         });
-        new Notice(`Crisp Launchpad：已保存 ${path}`);
+        new Notice(t(`Crisp Launchpad：已保存 ${path}`, `Crisp Launchpad: saved ${path}`));
         this.close();
         await this.view?.render?.();
       } catch (error) {
-        new Notice(`Crisp Launchpad：${error.message || error}`);
+        new Notice(`Crisp Launchpad${t("：", ": ")}${error.message || error}`);
         capture.disabled = false;
       }
     });
@@ -4023,24 +4040,24 @@ class InboxConversionModal extends Modal {
   async onOpen() {
     this.contentEl.empty();
     this.contentEl.addClass("crisp-launchpad-convert-modal");
-    this.contentEl.createEl("h2", { text: `转化：${this.page.title || this.page.name}` });
+    this.contentEl.createEl("h2", { text: t(`转化：${this.page.title || this.page.name}`, `Convert: ${this.page.title || this.page.name}`) });
     this.contentEl.createDiv({ cls: "launchpad-modal-hint", text: this.page.path });
     const preview = this.contentEl.createEl("pre", { cls: "launchpad-modal-preview" });
     try {
       const raw = await this.app.vault.adapter.read(this.page.path);
       preview.setText(raw.slice(0, 1600));
     } catch (error) {
-      preview.setText("无法读取原文预览。");
+      preview.setText(t("无法读取原文预览。", "Can't read the source preview."));
     }
 
     const actions = this.contentEl.createDiv({ cls: "launchpad-modal-actions" });
-    const open = addButton(actions, "打开原文");
-    const action = addButton(actions, "转为行动", "launchpad-btn is-primary");
-    const topic = addButton(actions, "转为选题", "launchpad-btn is-accent");
-    const processed = addButton(actions, "标为已处理");
+    const open = addButton(actions, t("打开原文", "Open source note"));
+    const action = addButton(actions, t("转为行动", "Turn into action"), "launchpad-btn is-primary");
+    const topic = addButton(actions, t("转为选题", "Turn into topic"), "launchpad-btn is-accent");
+    const processed = addButton(actions, t("标为已处理", "Mark processed"));
     topic.disabled = !this.plugin.canRunAnks();
     if (topic.disabled) {
-      topic.title = "移动端不支持本地 CLI，请在桌面端转换为选题";
+      topic.title = t("移动端不支持本地 CLI，请在桌面端转换为选题", "Local CLI isn't supported on mobile. Convert to a topic on desktop.");
     }
 
     open.addEventListener("click", () => {
@@ -4056,11 +4073,11 @@ class InboxConversionModal extends Modal {
           link: this.page.path,
         });
         await this.plugin.markProcessed(this.page.file);
-        new Notice("Crisp Launchpad：已转为行动");
+        new Notice(t("Crisp Launchpad：已转为行动", "Crisp Launchpad: turned into an action"));
         this.close();
         await this.plugin.refreshActionSnapshots({ silent: true });
       } catch (error) {
-        new Notice(`Crisp Launchpad：${error.message || error}`);
+        new Notice(`Crisp Launchpad${t("：", ": ")}${error.message || error}`);
         action.disabled = false;
       }
     });
@@ -4069,11 +4086,11 @@ class InboxConversionModal extends Modal {
         topic.disabled = true;
         await this.plugin.convertInboxToTopic(this.page.file);
         await this.plugin.markProcessed(this.page.file);
-        new Notice("Crisp Launchpad：已生成选题卡片");
+        new Notice(t("Crisp Launchpad：已生成选题卡片", "Crisp Launchpad: topic card created"));
         this.close();
         await this.view.render();
       } catch (error) {
-        new Notice(`Crisp Launchpad：${error.message || error}`);
+        new Notice(`Crisp Launchpad${t("：", ": ")}${error.message || error}`);
         topic.disabled = false;
       }
     });
@@ -4081,11 +4098,11 @@ class InboxConversionModal extends Modal {
       try {
         processed.disabled = true;
         await this.plugin.markProcessed(this.page.file);
-        new Notice("Crisp Launchpad：已移出待整理视图");
+        new Notice(t("Crisp Launchpad：已移出待整理视图", "Crisp Launchpad: removed from the to-sort view"));
         this.close();
         await this.view.render();
       } catch (error) {
-        new Notice(`Crisp Launchpad：${error.message || error}`);
+        new Notice(`Crisp Launchpad${t("：", ": ")}${error.message || error}`);
         processed.disabled = false;
       }
     });
@@ -4113,13 +4130,13 @@ class LaunchpadOnboardingModal extends Modal {
     this.contentEl.empty();
     this.contentEl.addClass("crisp-launchpad-onboarding-modal");
     this.contentEl.createEl("h2", {
-      text: this.repairOnly ? "ANKS 环境修复" : "ANKS 首次启动向导",
+      text: this.repairOnly ? t("ANKS 环境修复", "ANKS environment repair") : t("ANKS 首次启动向导", "ANKS first-run setup"),
     });
     this.contentEl.createDiv({
       cls: "launchpad-modal-hint",
       text: this.repairOnly
-        ? "只修复系统前置和快照，不自动清理运营告警。"
-        : "检查原生启动台所需的本地路径、CLI 和快照，不连接外部服务。",
+        ? t("只修复系统前置和快照，不自动清理运营告警。", "Only fixes system prerequisites and snapshots; operational warnings are not cleaned up automatically.")
+        : t("检查原生启动台所需的本地路径、CLI 和快照，不连接外部服务。", "Checks the local paths, CLI and snapshots the native launchpad needs. No external services are contacted."),
     });
 
     this.checks = await this.plugin.checkEnvironment();
@@ -4133,13 +4150,13 @@ class LaunchpadOnboardingModal extends Modal {
     }
 
     const actions = this.contentEl.createDiv({ cls: "launchpad-modal-actions" });
-    const recheck = addButton(actions, "重新检查");
-    const repair = addButton(actions, "一键修复", "launchpad-btn is-primary");
-    const finish = addButton(actions, this.repairOnly ? "关闭" : "完成", "launchpad-btn is-accent");
+    const recheck = addButton(actions, t("重新检查", "Recheck"));
+    const repair = addButton(actions, t("一键修复", "Repair"), "launchpad-btn is-primary");
+    const finish = addButton(actions, this.repairOnly ? t("关闭", "Close") : t("完成", "Done"), "launchpad-btn is-accent");
     const canRepair = this.plugin.canRunAnks();
     recheck.disabled = this.busy;
     repair.disabled = this.busy || !canRepair;
-    if (!canRepair) repair.title = "移动端只读检查；请在桌面端运行修复";
+    if (!canRepair) repair.title = t("移动端只读检查；请在桌面端运行修复", "Read-only check on mobile; run repairs on desktop");
     finish.disabled = this.busy;
     recheck.addEventListener("click", () => this.render());
     repair.addEventListener("click", async () => {
@@ -4147,12 +4164,12 @@ class LaunchpadOnboardingModal extends Modal {
       try {
         await this.render();
         await this.plugin.repairEnvironment();
-        new Notice("Crisp Launchpad：环境检查与快照修复完成");
+        new Notice(t("Crisp Launchpad：环境检查与快照修复完成", "Crisp Launchpad: environment check and snapshot repair complete"));
         this.busy = false;
         await this.render();
       } catch (error) {
         this.busy = false;
-        new Notice(`Crisp Launchpad：修复失败 · ${error.message || error}`, 8000);
+        new Notice(t(`Crisp Launchpad：修复失败 · ${error.message || error}`, `Crisp Launchpad: repair failed · ${error.message || error}`), 8000);
         await this.render();
       }
     });
@@ -4171,8 +4188,10 @@ class LaunchpadOnboardingModal extends Modal {
 /* 新建和推进弹窗共用的「计划发布日」。填了会在 Tempo 建行动，所以留一句说明。 */
 function addPlannedPublishSetting(parent, plugin, value, onChange) {
   new Setting(parent)
-    .setName("计划发布日")
-    .setDesc(plugin.tempoApi() ? "填了会在 Crisp Tempo 建一条带截止日期的「发布」行动" : "可选；启用 Crisp Tempo 后会同步成一条行动")
+    .setName(t("计划发布日", "Planned publish date"))
+    .setDesc(plugin.tempoApi()
+      ? t("填了会在 Crisp Tempo 建一条带截止日期的「发布」行动", "Creates a \"Publish\" action with a due date in Crisp Tempo")
+      : t("可选；启用 Crisp Tempo 后会同步成一条行动", "Optional; syncs to an action once Crisp Tempo is enabled"))
     .addText((text) => {
       text.inputEl.type = "date";
       text.setValue(isDateKey(value) ? value : "").onChange(onChange);
@@ -4182,11 +4201,11 @@ function addPlannedPublishSetting(parent, plugin, value, onChange) {
 /* 计划发布日同步到 Tempo 的结果里，需要用户知道的才提示。 */
 function noticePublishAction(action) {
   const message = {
-    "no-tempo": "计划发布日已保存；没有启用 Crisp Tempo，未建行动",
-    "old-tempo": "计划发布日已保存；同步成行动需要 Crisp Tempo 0.17.0 或更高版本",
-    kept: "计划发布日已保存；Tempo 里那条行动的截止日期你改过，保持不变",
-    failed: `计划发布日已保存，但 Tempo 行动没有同步：${action?.message || "未知原因"}`,
-    "open-after-publish": "项目已发布，Tempo 里对应的「发布」行动还没标完成",
+    "no-tempo": t("计划发布日已保存；没有启用 Crisp Tempo，未建行动", "Planned publish date saved; Crisp Tempo isn't enabled, so no action was created"),
+    "old-tempo": t("计划发布日已保存；同步成行动需要 Crisp Tempo 0.17.0 或更高版本", "Planned publish date saved; syncing it as an action needs Crisp Tempo 0.17.0 or later"),
+    kept: t("计划发布日已保存；Tempo 里那条行动的截止日期你改过，保持不变", "Planned publish date saved; you changed that action's due date in Tempo, so it is left as is"),
+    failed: t(`计划发布日已保存，但 Tempo 行动没有同步：${action?.message || "未知原因"}`, `Planned publish date saved, but the Tempo action wasn't synced: ${action?.message || "unknown reason"}`),
+    "open-after-publish": t("项目已发布，Tempo 里对应的「发布」行动还没标完成", "Project published, but its \"Publish\" action in Tempo isn't marked done yet"),
   }[action?.status];
   if (message) new Notice(`Crisp Launchpad：${message}`, 8000);
 }
@@ -4211,25 +4230,25 @@ class ContentProjectCreateModal extends Modal {
   onOpen() {
     this.contentEl.empty();
     this.contentEl.addClass("crisp-content-project-modal");
-    this.contentEl.createEl("h2", { text: "新建内容项目" });
+    this.contentEl.createEl("h2", { text: t("新建内容项目", "New content project") });
     this.contentEl.createDiv({
       cls: "launchpad-modal-hint",
       text: !this.canCreate
-        ? "当前工作台没有检测到可用的内容模板和 Profile；请先在 Topic 中配置内容流水线。"
+        ? t("当前工作台没有检测到可用的内容模板和 Profile；请先在 Topic 中配置内容流水线。", "No content template or profile was detected in this workspace. Set up a content pipeline in a topic first.")
         : this.plugin.canRunAnks()
-          ? `使用 ${this.topic} / ${this.platform} 模板创建项目，并立即执行 schema 校验。`
-          : `使用 ${this.topic} / ${this.platform} 模板创建项目；校验待桌面端执行。`,
+          ? t(`使用 ${this.topic} / ${this.platform} 模板创建项目，并立即执行 schema 校验。`, `Creates a project from the ${this.topic} / ${this.platform} template and validates the schema right away.`)
+          : t(`使用 ${this.topic} / ${this.platform} 模板创建项目；校验待桌面端执行。`, `Creates a project from the ${this.topic} / ${this.platform} template; validation runs on desktop.`),
     });
     new Setting(this.contentEl)
-      .setName("项目标题")
+      .setName(t("项目标题", "Project title"))
       .addText((text) =>
-        text.setPlaceholder("例如：Agent OS 的底层反转").onChange((value) => {
+        text.setPlaceholder(t("例如：Agent OS 的底层反转", "e.g. The underlying inversion of Agent OS")).onChange((value) => {
           this.title = value;
         }),
       );
     new Setting(this.contentEl)
-      .setName("英文简称")
-      .setDesc("用于 content_id，只保留 A-Z / 0-9 / -。")
+      .setName(t("英文简称", "Short English name"))
+      .setDesc(t("用于 content_id，只保留 A-Z / 0-9 / -。", "Used for content_id; only A-Z / 0-9 / - are kept."))
       .addText((text) =>
         text.setPlaceholder("AGENT-OS-SUBSTRATE").onChange((value) => {
           this.slug = value;
@@ -4237,7 +4256,7 @@ class ContentProjectCreateModal extends Modal {
       );
     if (this.platform === "wechat") {
       new Setting(this.contentEl)
-        .setName("创作轨道")
+        .setName(t("创作轨道", "Track"))
         .addDropdown((dropdown) =>
           dropdown
             .addOption("obsidian", "Obsidian")
@@ -4250,7 +4269,7 @@ class ContentProjectCreateModal extends Modal {
     }
     if (this.profileOptions.length) {
       new Setting(this.contentEl)
-        .setName("模板类型")
+        .setName(t("模板类型", "Template type"))
         .addDropdown((dropdown) => {
           for (const profile of this.profileOptions) {
             dropdown.addOption(profile, profile.replace(/-/g, " "));
@@ -4263,14 +4282,14 @@ class ContentProjectCreateModal extends Modal {
     } else {
       this.contentEl.createDiv({
         cls: "launchpad-empty-tip",
-        text: "此模板尚未提供 profiles/*.yaml，无法创建项目。",
+        text: t("此模板尚未提供 profiles/*.yaml，无法创建项目。", "This template has no profiles/*.yaml, so no project can be created."),
       });
     }
     addPlannedPublishSetting(this.contentEl, this.plugin, "", (value) => {
       this.plannedPublishAt = value;
     });
     const actions = this.contentEl.createDiv({ cls: "launchpad-modal-actions" });
-    const create = addButton(actions, "创建项目", "launchpad-btn is-primary");
+    const create = addButton(actions, t("创建项目", "Create project"), "launchpad-btn is-primary");
     create.disabled = !this.canCreate;
     create.addEventListener("click", async () => {
       try {
@@ -4287,16 +4306,16 @@ class ContentProjectCreateModal extends Modal {
         noticePublishAction(created.publishAction);
         new Notice(
           created.validation.status === "passed"
-            ? `Crisp Launchpad：已创建 ${created.contentId} 并通过校验`
+            ? t(`Crisp Launchpad：已创建 ${created.contentId} 并通过校验`, `Crisp Launchpad: created ${created.contentId} and it passed validation`)
             : created.validation.status === "desktop-required"
-              ? `Crisp Launchpad：已创建 ${created.contentId}，校验待桌面端执行`
-              : `Crisp Launchpad：已创建 ${created.contentId}，仍有流水线校验待办`,
+              ? t(`Crisp Launchpad：已创建 ${created.contentId}，校验待桌面端执行`, `Crisp Launchpad: created ${created.contentId}; validation runs on desktop`)
+              : t(`Crisp Launchpad：已创建 ${created.contentId}，仍有流水线校验待办`, `Crisp Launchpad: created ${created.contentId}; pipeline validation still has to-dos`),
           8000,
         );
         this.close();
         await this.view.render();
       } catch (error) {
-        new Notice(`Crisp Launchpad：${error.message || error}`, 8000);
+        new Notice(`Crisp Launchpad${t("：", ": ")}${error.message || error}`, 8000);
         create.disabled = false;
       }
     });
@@ -4324,7 +4343,7 @@ class ContentProjectStageModal extends Modal {
     try {
       const path = `${this.projectDir}/project.yaml`;
       if (!(await this.app.vault.adapter.exists(path))) {
-        throw new Error(`找不到配置文件：${path}`);
+        throw new Error(t(`找不到配置文件：${path}`, `Config file not found: ${path}`));
       }
       const content = await this.app.vault.adapter.read(path);
       this.stage = projectField(content, "stage") || "intake";
@@ -4333,10 +4352,10 @@ class ContentProjectStageModal extends Modal {
       this.plannedPublishAt = projectField(content, "planned_publish_at");
       this.contentEl.empty();
       this.contentEl.addClass("crisp-content-project-modal");
-      this.contentEl.createEl("h2", { text: `推进：${this.projectName}` });
+      this.contentEl.createEl("h2", { text: t(`推进：${this.projectName}`, `Advance: ${this.projectName}`) });
       this.contentEl.createDiv({ cls: "launchpad-modal-hint", text: this.projectDir });
       new Setting(this.contentEl)
-        .setName("阶段")
+        .setName(t("阶段", "Stage"))
         .addDropdown((dropdown) => {
           for (const stage of CONTENT_STAGES) {
             const label = STAGE_LABEL[stage] ? `${STAGE_LABEL[stage]} (${stage})` : stage;
@@ -4347,7 +4366,7 @@ class ContentProjectStageModal extends Modal {
           });
         });
       new Setting(this.contentEl)
-        .setName("状态")
+        .setName(t("状态", "Status"))
         .addDropdown((dropdown) => {
           for (const status of CONTENT_STATUSES) dropdown.addOption(status, status);
           dropdown.setValue(this.status).onChange((value) => {
@@ -4355,7 +4374,7 @@ class ContentProjectStageModal extends Modal {
           });
         });
       new Setting(this.contentEl)
-        .setName("下一步")
+        .setName(t("下一步", "Next step"))
         .addTextArea((text) => {
           text.inputEl.rows = 3;
           text.setValue(this.nextAction).onChange((value) => {
@@ -4366,7 +4385,7 @@ class ContentProjectStageModal extends Modal {
         this.plannedPublishAt = value;
       });
       const actions = this.contentEl.createDiv({ cls: "launchpad-modal-actions" });
-      const save = addButton(actions, "保存状态", "launchpad-btn is-primary");
+      const save = addButton(actions, t("保存状态", "Save status"), "launchpad-btn is-primary");
       save.addEventListener("click", async () => {
         try {
           save.disabled = true;
@@ -4377,24 +4396,24 @@ class ContentProjectStageModal extends Modal {
             plannedPublishAt: this.plannedPublishAt,
             title: this.projectName,
           });
-          new Notice("Crisp Launchpad：项目状态已更新");
+          new Notice(t("Crisp Launchpad：项目状态已更新", "Crisp Launchpad: project status updated"));
           noticePublishAction(saved.publishAction);
           this.close();
           await this.view.render();
         } catch (error) {
-          new Notice(`Crisp Launchpad：${error.message || error}`, 8000);
+          new Notice(`Crisp Launchpad${t("：", ": ")}${error.message || error}`, 8000);
           save.disabled = false;
         }
       });
     } catch (error) {
       this.contentEl.empty();
       this.contentEl.addClass("crisp-content-project-modal");
-      this.contentEl.createEl("h2", { text: `推进：${this.projectName}` });
+      this.contentEl.createEl("h2", { text: t(`推进：${this.projectName}`, `Advance: ${this.projectName}`) });
       this.contentEl.createDiv({
         cls: "launchpad-empty-tip",
-        text: `无法读取项目配置：${error.message || error}`,
+        text: t(`无法读取项目配置：${error.message || error}`, `Can't read the project config: ${error.message || error}`),
       });
-      new Notice(`Crisp Launchpad：${error.message || error}`);
+      new Notice(`Crisp Launchpad${t("：", ": ")}${error.message || error}`);
     }
   }
 
@@ -4412,16 +4431,16 @@ class CrispLaunchpadSettingTab extends PluginSettingTab {
   display() {
     this.containerEl.empty();
     new Setting(this.containerEl)
-      .setName("工作台形态")
+      .setName(t("工作台形态", "Workspace mode"))
       .setDesc(
-        "决定工作台显示哪些入口。默认「自动」：按库内 Topic、知识区和内容模板适配；识别结果显示在下方，也可以手动覆盖。",
+        t("决定工作台显示哪些入口。默认「自动」：按库内 Topic、知识区和内容模板适配；识别结果显示在下方，也可以手动覆盖。", "Controls which entry points the workspace shows. Default is Auto: it adapts to the topics, knowledge area and content templates in your vault. What it detected is shown below, and you can override it."),
       )
       .addDropdown((dropdown) => {
         for (const [value, label] of [
-          ["auto", "自动（按库结构）"],
-          ["content-ops", "内容运营（创作 + 复盘）"],
-          ["knowledge", "知识管理（无创作页）"],
-          ["actions-only", "仅行动（最小界面）"],
+          ["auto", t("自动（按库结构）", "Auto (by vault structure)")],
+          ["content-ops", t("内容运营（创作 + 复盘）", "Content ops (create + review)")],
+          ["knowledge", t("知识管理（无创作页）", "Knowledge management (no Create page)")],
+          ["actions-only", t("仅行动（最小界面）", "Actions only (minimal UI)")],
         ]) {
           dropdown.addOption(value, label);
         }
@@ -4435,8 +4454,8 @@ class CrispLaunchpadSettingTab extends PluginSettingTab {
     const detected = this.containerEl.createDiv({ cls: "setting-item-description" });
     detected.setText(this.plugin.describeCapabilities());
     new Setting(this.containerEl)
-      .setName("启动时打开启动台")
-      .setDesc("Obsidian 启动后自动打开原生启动台视图。")
+      .setName(t("启动时打开启动台", "Open launchpad on startup"))
+      .setDesc(t("Obsidian 启动后自动打开原生启动台视图。", "Open the native launchpad view automatically when Obsidian starts."))
       .addToggle((toggle) =>
         toggle.setValue(this.plugin.settings.openOnStartup).onChange(async (value) => {
           this.plugin.settings.openOnStartup = value;
@@ -4444,8 +4463,8 @@ class CrispLaunchpadSettingTab extends PluginSettingTab {
         }),
       );
     new Setting(this.containerEl)
-      .setName("允许一键刷新快照")
-      .setDesc("只执行 Vault 内固定的 Sidecar/bin/anks 命令；关闭后界面只读取现有快照。")
+      .setName(t("允许一键刷新快照", "Allow one-click snapshot refresh"))
+      .setDesc(t("只执行 Vault 内固定的 Sidecar/bin/anks 命令；关闭后界面只读取现有快照。", "Only runs the fixed Sidecar/bin/anks commands in the vault. When off, the UI only reads existing snapshots."))
       .addToggle((toggle) =>
         toggle.setValue(this.plugin.settings.allowSnapshotRefresh).onChange(async (value) => {
           this.plugin.settings.allowSnapshotRefresh = value;
@@ -4454,9 +4473,9 @@ class CrispLaunchpadSettingTab extends PluginSettingTab {
         }),
       );
     new Setting(this.containerEl)
-      .setName("启用自动路由与状态同步")
+      .setName(t("启用自动路由与状态同步", "Enable auto routing and status sync"))
       .setDesc(
-        "监听 Topics/ 和 Core/ 变更：只在路由真正处理的路径上执行 route fix --min-confidence 1（路由忽略的前缀如 content-projects/、Core/System/ 只重建快照），不启用 Core promotion。移动端不可用。",
+        t("监听 Topics/ 和 Core/ 变更：只在路由真正处理的路径上执行 route fix --min-confidence 1（路由忽略的前缀如 content-projects/、Core/System/ 只重建快照），不启用 Core promotion。移动端不可用。", "Watches changes in Topics/ and Core/. Runs route fix --min-confidence 1 only on paths the router actually handles (prefixes the router ignores, such as content-projects/ and Core/System/, only rebuild snapshots). Core promotion stays off. Not available on mobile."),
       )
       .addToggle((toggle) =>
         toggle.setValue(this.plugin.settings.autoRouteEnabled).onChange(async (value) => {
@@ -4464,9 +4483,9 @@ class CrispLaunchpadSettingTab extends PluginSettingTab {
         }),
       );
     new Setting(this.containerEl)
-      .setName("启动时打开侧栏面板")
+      .setName(t("启动时打开侧栏面板", "Open sidebar panel on startup"))
       .setDesc(
-        "在右侧栏打开「Crisp 行动面板」，把今天 / 速记 / 新建行动 / 收藏收进同一个入口。",
+        t("在右侧栏打开「Crisp 行动面板」，把今天 / 速记 / 新建行动 / 收藏收进同一个入口。", "Opens Crisp Action Panel in the right sidebar, with today, memos, new actions and bookmarks in one place."),
       )
       .addToggle((toggle) =>
         toggle.setValue(this.plugin.settings.panelOnStartup).onChange(async (value) => {
@@ -4476,10 +4495,10 @@ class CrispLaunchpadSettingTab extends PluginSettingTab {
         }),
       );
     new Setting(this.containerEl)
-      .setName("重新运行启动向导")
-      .setDesc("重新检查 ANKS CLI 和快照状态。")
+      .setName(t("重新运行启动向导", "Run setup again"))
+      .setDesc(t("重新检查 ANKS CLI 和快照状态。", "Recheck the ANKS CLI and snapshot status."))
       .addButton((button) =>
-        button.setButtonText("运行向导").onClick(() => {
+        button.setButtonText(t("运行向导", "Run setup")).onClick(() => {
           new LaunchpadOnboardingModal(this.app, this.plugin).open();
         }),
       );
@@ -4487,10 +4506,10 @@ class CrispLaunchpadSettingTab extends PluginSettingTab {
 }
 
 const AUTO_SYNC_COMPONENT_LABELS = {
-  route: "路由",
-  snapshot: "快照",
-  health: "健康",
-  actions: "行动",
+  route: t("路由", "Routing"),
+  snapshot: t("快照", "Snapshot"),
+  health: t("健康", "Health"),
+  actions: t("行动", "Actions"),
 };
 
 function newAutoSyncComponentState() {
@@ -4513,7 +4532,7 @@ function refreshAutoSyncError(plugin) {
   const status = ensureAutoSyncStatus(plugin);
   plugin.autoSyncLastError = Object.entries(status)
     .filter(([, state]) => state?.error)
-    .map(([component, state]) => `${AUTO_SYNC_COMPONENT_LABELS[component] || component}：${state.error}`)
+    .map(([component, state]) => `${AUTO_SYNC_COMPONENT_LABELS[component] || component}${t("：", ": ")}${state.error}`)
     .join(" · ");
 }
 
@@ -4697,13 +4716,13 @@ class CrispLaunchpadPlugin extends Plugin {
 
   // Never overwrite a data.json that could not be read and could not be backed up either.
   async saveData(data) {
-    if (this.dataWriteBlocked) throw new Error("设置文件受保护，本次运行无法保存设置");
+    if (this.dataWriteBlocked) throw new Error(t("设置文件受保护，本次运行无法保存设置", "The settings file is protected, so settings can't be saved this session"));
     const text = JSON.stringify(data, null, 2);
     const path = `${this.manifest.dir}/data.json`;
     const adapter = this.app.vault.adapter;
     const write = async () => {
       await adapter.write(path, text);
-      if (await adapter.read(path) !== text) throw new Error("设置保存校验失败，请重试");
+      if (await adapter.read(path) !== text) throw new Error(t("设置保存校验失败，请重试", "Settings save verification failed. Try again."));
     };
     const pending = (this.settingsSaveQueue || Promise.resolve()).catch(() => {}).then(write);
     this.settingsSaveQueue = pending;
@@ -4715,11 +4734,11 @@ class CrispLaunchpadPlugin extends Plugin {
     if (raw !== undefined) return;
     const result = await preserveUnreadableData(this.app?.vault?.adapter, `${this.manifest?.dir}/data.json`);
     if (result.state === "preserved") {
-      new Notice(`Crisp Launchpad 的设置文件无法读取，已备份为 ${result.backupPath.split("/").pop()} 并恢复默认设置。`, 12000);
+      new Notice(t(`Crisp Launchpad 的设置文件无法读取，已备份为 ${result.backupPath.split("/").pop()} 并恢复默认设置。`, `Crisp Launchpad couldn't read its settings file. It was backed up as ${result.backupPath.split("/").pop()} and defaults were restored.`), 12000);
     } else if (result.state === "failed") {
       this.dataWriteBlocked = true;
       console.error("Crisp Launchpad could not back up unreadable data.json", result.error);
-      new Notice("Crisp Launchpad 的设置文件无法读取，也无法备份。为保护原文件，本次运行不会保存设置。", 0);
+      new Notice(t("Crisp Launchpad 的设置文件无法读取，也无法备份。为保护原文件，本次运行不会保存设置。", "Crisp Launchpad couldn't read its settings file or back it up. To protect the original, settings won't be saved this session."), 0);
     }
   }
   async onload() {
@@ -4748,42 +4767,42 @@ class CrispLaunchpadPlugin extends Plugin {
     this.registerView(VIEW_TYPE_LAUNCHPAD, (leaf) => new CrispLaunchpadView(leaf, this));
     this.registerView(VIEW_TYPE_PANEL, (leaf) => new CrispPanelView(leaf, this));
     crispRegisterIcons();
-    this.addRibbonIcon(CRISP_LAUNCHPAD_ICON_ID, "打开 Crisp Launchpad", () => this.activateView());
+    this.addRibbonIcon(CRISP_LAUNCHPAD_ICON_ID, t("打开 Crisp Launchpad", "Open Crisp Launchpad"), () => this.activateView());
     this.addCommand({
       id: "open-crisp-launchpad-view",
-      name: "打开 Crisp Launchpad",
+      name: t("打开 Crisp Launchpad", "Open Crisp Launchpad"),
       callback: () => this.activateView(),
     });
     this.addCommand({
       id: "open-crisp-panel-view",
-      name: "打开 Crisp 行动面板（侧栏）",
+      name: t("打开 Crisp 行动面板（侧栏）", "Open Crisp Action Panel (sidebar)"),
       callback: () => this.activatePanelView(),
     });
     this.addCommand({
       id: "refresh-crisp-launchpad-actions",
-      name: "刷新 Crisp Launchpad 行动快照",
+      name: t("刷新 Crisp Launchpad 行动快照", "Refresh Crisp Launchpad action snapshot"),
       callback: async () => {
         try {
           await this.refreshActionSnapshots();
         } catch (error) {
-          new Notice(`Crisp Launchpad：${error.message || error}`, 8000);
+          new Notice(`Crisp Launchpad${t("：", ": ")}${error.message || error}`, 8000);
         }
       },
     });
     this.addCommand({
       id: "refresh-crisp-launchpad-system",
-      name: "刷新 Crisp Launchpad 系统快照",
+      name: t("刷新 Crisp Launchpad 系统快照", "Refresh Crisp Launchpad system snapshot"),
       callback: async () => {
         try {
           await this.refreshSystemSnapshots();
         } catch (error) {
-          new Notice(`Crisp Launchpad：${error.message || error}`, 8000);
+          new Notice(`Crisp Launchpad${t("：", ": ")}${error.message || error}`, 8000);
         }
       },
     });
     this.addCommand({
       id: "quick-capture",
-      name: "Crisp Launchpad：速记",
+      name: t("Crisp Launchpad：速记", "Crisp Launchpad: memo"),
       callback: async () => {
         const leaf = await this.activateView();
         this.openQuickCapture(leaf?.view);
@@ -4791,19 +4810,19 @@ class CrispLaunchpadPlugin extends Plugin {
     });
     this.addCommand({
       id: "new-action",
-      name: "Crisp Launchpad：新建行动",
+      name: t("Crisp Launchpad：新建行动", "Crisp Launchpad: new action"),
       callback: async () => {
         this.openNewAction();
       },
     });
     this.addCommand({
       id: "run-onboarding",
-      name: "Crisp Launchpad：运行环境向导",
+      name: t("Crisp Launchpad：运行环境向导", "Crisp Launchpad: run environment setup"),
       callback: () => new LaunchpadOnboardingModal(this.app, this).open(),
     });
     this.addCommand({
       id: "new-content-project",
-      name: "Crisp Launchpad：新建内容项目",
+      name: t("Crisp Launchpad：新建内容项目", "Crisp Launchpad: new content project"),
       callback: async () => {
         await this.resolveWorkspaceProfile();
         const leaf = await this.activateView();
@@ -4812,7 +4831,7 @@ class CrispLaunchpadPlugin extends Plugin {
     });
     this.addCommand({
       id: "open-content-base",
-      name: "Crisp Launchpad：打开内容总览 Base",
+      name: t("Crisp Launchpad：打开内容总览 Base", "Crisp Launchpad: open content overview Base"),
       callback: async () => {
         await this.resolveWorkspaceProfile();
         const topic = primaryContentTopic(this.lastCapabilities);
@@ -4821,7 +4840,7 @@ class CrispLaunchpadPlugin extends Plugin {
         if (file instanceof TFile) {
           await this.app.workspace.getLeaf(false).openFile(file);
         } else {
-          new Notice("Crisp Launchpad：当前内容 Topic 没有可用的 Base");
+          new Notice(t("Crisp Launchpad：当前内容 Topic 没有可用的 Base", "Crisp Launchpad: the current content topic has no Base"));
         }
       },
     });
@@ -4906,7 +4925,7 @@ class CrispLaunchpadPlugin extends Plugin {
   async saveSettings() {
     try { await this.saveData(this.settings); }
     catch (error) {
-      new Notice(`Crisp Launchpad：设置未保存，${error.message || error}`, 8000);
+      new Notice(t(`Crisp Launchpad：设置未保存，${error.message || error}`, `Crisp Launchpad: settings not saved, ${error.message || error}`), 8000);
       throw error;
     }
   }
@@ -4923,7 +4942,7 @@ class CrispLaunchpadPlugin extends Plugin {
       this.settings.autoRouteEnabled = false;
       await this.saveSettings();
       this.refreshViews();
-      new Notice("Crisp Launchpad：当前环境不支持自动事件桥");
+      new Notice(t("Crisp Launchpad：当前环境不支持自动事件桥", "Crisp Launchpad: the auto event bridge isn't supported here"));
       return;
     }
     this.settings.autoRouteEnabled = value === true;
@@ -5118,7 +5137,7 @@ class CrispLaunchpadPlugin extends Plugin {
     if (repeated) {
       return;
     }
-    new Notice(`Crisp Launchpad：自动事件桥 · ${message}`, 8000);
+    new Notice(t(`Crisp Launchpad：自动事件桥 · ${message}`, `Crisp Launchpad: auto event bridge · ${message}`), 8000);
   }
 
   /* 插件更新后原来的标签要过一会儿才恢复成启动台视图，这时 getLeavesOfType 还找不到它；
@@ -5216,20 +5235,20 @@ class CrispLaunchpadPlugin extends Plugin {
         this.refreshViews();
         return false;
       }
-      throw new Error("当前环境不支持本地 ANKS CLI");
+      throw new Error(t("当前环境不支持本地 ANKS CLI", "Local ANKS CLI isn't supported in this environment"));
     }
     if (!this.settings.allowSnapshotRefresh) {
       if (options.silent) {
         this.refreshViews();
         return false;
       }
-      throw new Error("一键刷新已在设置中关闭");
+      throw new Error(t("一键刷新已在设置中关闭", "One-click refresh is turned off in settings"));
     }
     recordAutoSyncAttempt(this, "actions");
     try {
       await this.runAnks(["actions", "snapshot"]);
       recordAutoSyncSuccess(this, "actions");
-      if (!options.silent) new Notice("Crisp Launchpad：行动快照已刷新");
+      if (!options.silent) new Notice(t("Crisp Launchpad：行动快照已刷新", "Crisp Launchpad: action snapshot refreshed"));
       this.refreshViews();
       return true;
     } catch (error) {
@@ -5301,14 +5320,14 @@ class CrispLaunchpadPlugin extends Plugin {
         this.refreshViews();
         return false;
       }
-      throw new Error("当前环境不支持本地 ANKS CLI");
+      throw new Error(t("当前环境不支持本地 ANKS CLI", "Local ANKS CLI isn't supported in this environment"));
     }
     if (!this.settings.allowSnapshotRefresh) {
       if (options.silent) {
         this.refreshViews();
         return false;
       }
-      throw new Error("一键刷新已在设置中关闭");
+      throw new Error(t("一键刷新已在设置中关闭", "One-click refresh is turned off in settings"));
     }
     recordAutoSyncAttempt(this, "snapshot");
     recordAutoSyncAttempt(this, "health");
@@ -5316,7 +5335,7 @@ class CrispLaunchpadPlugin extends Plugin {
       await this.runAnks(["snapshot", "build"]);
       recordAutoSyncSuccess(this, "snapshot");
       recordAutoSyncSuccess(this, "health");
-      if (!options.silent) new Notice("Crisp Launchpad：系统快照已刷新");
+      if (!options.silent) new Notice(t("Crisp Launchpad：系统快照已刷新", "Crisp Launchpad: system snapshot refreshed"));
       this.refreshViews();
       return true;
     } catch (error) {
@@ -5347,18 +5366,18 @@ class CrispLaunchpadPlugin extends Plugin {
       const candidate = `${stem}-${index}${extension}`;
       if (!(await this.app.vault.adapter.exists(candidate))) return candidate;
     }
-    throw new Error("无法生成唯一文件名");
+    throw new Error(t("无法生成唯一文件名", "Couldn't generate a unique file name"));
   }
 
   async createInboxCapture({ text, inboxType = "scratch", topic = "" }) {
-    if (!String(text ?? "").trim()) throw new Error("内容不能为空");
+    if (!String(text ?? "").trim()) throw new Error(t("内容不能为空", "Content can't be empty"));
     const cleanTopic = String(topic ?? "").trim();
     if (!cleanTopic) {
-      throw new Error("尚未配置 Topic：先在 Topics/ 下建一个（如 Topics/<topic>），再使用捕获");
+      throw new Error(t("尚未配置 Topic：先在 Topics/ 下建一个（如 Topics/<topic>），再使用捕获", "No topic configured: create one under Topics/ (e.g. Topics/<topic>) before capturing"));
     }
     const topicFolder = this.app.vault.getAbstractFileByPath(`Topics/${cleanTopic}`);
     if (!(topicFolder instanceof TFolder)) {
-      throw new Error(`Topic「${cleanTopic}」不存在：先在 Topics/ 下建好目录再捕获`);
+      throw new Error(t(`Topic「${cleanTopic}」不存在：先在 Topics/ 下建好目录再捕获`, `Topic "${cleanTopic}" doesn't exist: create its folder under Topics/ before capturing`));
     }
     const note = buildInboxNote(text, inboxType, new Date(), cleanTopic);
     await this.ensureFolder(note.folder);
@@ -5369,7 +5388,7 @@ class CrispLaunchpadPlugin extends Plugin {
 
   async createAction({ text, due = "", project = "", link = "", identity = "" }) {
     const clean = String(text ?? "").trim();
-    if (!clean) throw new Error("行动不能为空");
+    if (!clean) throw new Error(t("行动不能为空", "Action can't be empty"));
     const tempo = this.tempoApi();
     if (!tempo) throw new Error(TEMPO_REQUIRED_HINT);
     const notes = [due ? `截止 ${due}` : "", project ? `#${project}` : ""].filter(Boolean).join(" · ");
@@ -5385,19 +5404,19 @@ class CrispLaunchpadPlugin extends Plugin {
   }
 
   async markProcessed(file) {
-    if (!(file instanceof TFile)) throw new Error("原文不存在");
+    if (!(file instanceof TFile)) throw new Error(t("原文不存在", "Source note doesn't exist"));
     const topic = strictTopicFromPath(file.path);
-    if (!topic) throw new Error("原文不属于 Topics/，不能按 Topic 路由标记");
+    if (!topic) throw new Error(t("原文不属于 Topics/，不能按 Topic 路由标记", "The note isn't under Topics/, so it can't be marked by topic routing"));
     await this.app.vault.process(file, content => markProcessedContent(content, new Date(), topic, inboxTypeForPath(file.path)));
   }
 
   async convertInboxToTopic(file) {
-    if (!(file instanceof TFile)) throw new Error("原文不存在");
+    if (!(file instanceof TFile)) throw new Error(t("原文不存在", "Source note doesn't exist"));
     if (!this.canRunAnks()) {
-      throw new Error("当前环境不支持本地 ANKS CLI，请在桌面端转换选题");
+      throw new Error(t("当前环境不支持本地 ANKS CLI，请在桌面端转换选题", "Local ANKS CLI isn't supported here. Convert to a topic on desktop."));
     }
     const topic = strictTopicFromPath(file.path);
-    if (!topic) throw new Error("原文不属于 Topics/，不能转换为该 Topic 的选题");
+    if (!topic) throw new Error(t("原文不属于 Topics/，不能转换为该 Topic 的选题", "The note isn't under Topics/, so it can't be turned into a topic card"));
     await this.runAnks([
       "topic",
       "--input",
@@ -5477,12 +5496,12 @@ class CrispLaunchpadPlugin extends Plugin {
         console.warn("[Crisp Launchpad] opening Crisp Pulse memos failed:", error);
       }
     }
-    this.runCrispCommand("crisp-pulse:open-memo-view", "Crisp Pulse 速记");
+    this.runCrispCommand("crisp-pulse:open-memo-view", t("Crisp Pulse 速记", "Crisp Pulse memo"));
   }
 
   runCrispCommand(command, name) {
     if (this.hasCommand(command) && this.app.commands.executeCommandById(command)) return true;
-    new Notice(`Crisp Launchpad：「${name}」暂时打不开`);
+    new Notice(t(`Crisp Launchpad：「${name}」暂时打不开`, `Crisp Launchpad: "${name}" can't be opened right now`));
     return false;
   }
 
@@ -5520,7 +5539,7 @@ class CrispLaunchpadPlugin extends Plugin {
   async readReviewTasks(today = new Date(), context = null) {
     const tempo = this.tempoApi();
     if (!tempo || typeof tempo.getCompletedOn !== "function" || typeof tempo.getActionOverview !== "function") {
-      throw new Error("请启用支持完成历史查询的 Crisp Tempo");
+      throw new Error(t("请启用支持完成历史查询的 Crisp Tempo", "Enable a Crisp Tempo version that supports completion history"));
     }
     const overview = await tempo.getActionOverview();
     if (!overview?.licensed || !Array.isArray(overview.tasks)) throw new Error(TEMPO_REQUIRED_HINT);
@@ -5532,14 +5551,14 @@ class CrispLaunchpadPlugin extends Plugin {
     });
     const history = await Promise.all(days.map(async key => {
       const result = await tempo.getCompletedOn(key);
-      if (!Array.isArray(result?.tasks)) throw new Error("Tempo 完成历史不可用");
+      if (!Array.isArray(result?.tasks)) throw new Error(t("Tempo 完成历史不可用", "Tempo completion history isn't available"));
       return result.tasks.map(task => ({
         ...tempoSummaryToAction({ ...task, bucket: "done" }), doneAt: key,
       }));
     }));
     const all = new Map([...tasks, ...history.flat()].map(task => [task.id, task]));
     if (context) {
-      if (typeof tempo.getTasksBySource !== "function") throw new Error("Tempo 来源查询不可用，请更新后重试");
+      if (typeof tempo.getTasksBySource !== "function") throw new Error(t("Tempo 来源查询不可用，请更新后重试", "Tempo source lookup isn't available. Update and try again."));
       const candidates = suggestReviewActions({ ...context, tasks: [], today, max: Number.MAX_SAFE_INTEGER, perGroupLimit: Number.MAX_SAFE_INTEGER });
       const bySource = new Map();
       for (const candidate of candidates) {
@@ -5558,7 +5577,7 @@ class CrispLaunchpadPlugin extends Plugin {
       }
       if (bySource.size) {
         const linked = await tempo.getTasksBySource([...bySource.keys()]);
-        if (!linked || typeof linked !== "object" || Array.isArray(linked)) throw new Error("Tempo 来源查询失败");
+        if (!linked || typeof linked !== "object" || Array.isArray(linked)) throw new Error(t("Tempo 来源查询失败", "Tempo source lookup failed"));
         for (const task of Object.values(linked)) {
           const existing = all.get(`tempo:${task.id}`);
           const identity = bySource.get(task.sourceId);
@@ -5571,7 +5590,7 @@ class CrispLaunchpadPlugin extends Plugin {
 
   runTempoCommand(command) {
     if (this.tempoApi() && this.app.commands.executeCommandById(`${TEMPO_PLUGIN_ID}:${command}`)) return true;
-    new Notice(`Crisp Launchpad：${TEMPO_REQUIRED_HINT}`);
+    new Notice(`Crisp Launchpad${t("：", ": ")}${TEMPO_REQUIRED_HINT}`);
     return false;
   }
 
@@ -5598,7 +5617,7 @@ class CrispLaunchpadPlugin extends Plugin {
     try {
       await this.tempoApi()?.revealTask?.(task.tempoId);
     } catch (error) {
-      new Notice(`Crisp Launchpad：${error.message || error}`);
+      new Notice(`Crisp Launchpad${t("：", ": ")}${error.message || error}`);
     }
   }
 
@@ -5611,11 +5630,11 @@ class CrispLaunchpadPlugin extends Plugin {
     platform = "",
     plannedPublishAt = "",
   }) {
-    if (plannedPublishAt && !isDateKey(plannedPublishAt)) throw new Error("计划发布日应为 YYYY-MM-DD");
+    if (plannedPublishAt && !isDateKey(plannedPublishAt)) throw new Error(t("计划发布日应为 YYYY-MM-DD", "Planned publish date must be YYYY-MM-DD"));
     const now = new Date();
     const projectTitle = String(title || "").trim();
     const finalSlug = contentSlug(slug || projectTitle, "CONTENT");
-    if (!projectTitle) throw new Error("项目标题不能为空");
+    if (!projectTitle) throw new Error(t("项目标题不能为空", "Project title can't be empty"));
     await this.resolveWorkspaceProfile();
     const selectedTopic = String(topic || primaryContentTopic(this.lastCapabilities)).trim();
     const selectedPlatform = String(
@@ -5624,22 +5643,22 @@ class CrispLaunchpadPlugin extends Plugin {
     const topicCapabilities = this.lastCapabilities?.perTopic?.[selectedTopic];
     const allowedProfiles = topicCapabilities?.profiles?.[selectedPlatform] || [];
     if (!selectedTopic || !selectedPlatform || !topicCapabilities) {
-      throw new Error("未找到可用的内容 Topic 或平台模板");
+      throw new Error(t("未找到可用的内容 Topic 或平台模板", "No usable content topic or platform template found"));
     }
     if (!allowedProfiles.includes(profile)) {
-      throw new Error(`Profile 未配置：${selectedPlatform}/${profile || "（空）"}`);
+      throw new Error(t(`Profile 未配置：${selectedPlatform}/${profile || "（空）"}`, `Profile not configured: ${selectedPlatform}/${profile || "(empty)"}`));
     }
     const templateRoot = contentTemplateRoot(selectedTopic, selectedPlatform);
     const projectRoot = topicCapabilities.contentProjectsPath || contentProjectsPath(selectedTopic);
     const contentId = contentProjectId(finalSlug, now, selectedPlatform);
     const projectDir = `${projectRoot}/${contentId}`;
     if (await this.app.vault.adapter.exists(projectDir)) {
-      throw new Error(`项目已存在：${contentId}`);
+      throw new Error(t(`项目已存在：${contentId}`, `Project already exists: ${contentId}`));
     }
     const templateFiles = this.app.vault
       .getFiles()
       .filter((file) => file.path.startsWith(`${templateRoot}/`));
-    if (!templateFiles.length) throw new Error(`未找到内容项目模板：${templateRoot}`);
+    if (!templateFiles.length) throw new Error(t(`未找到内容项目模板：${templateRoot}`, `Content project template not found: ${templateRoot}`));
 
     const replacements = {
       contentId,
@@ -5772,15 +5791,15 @@ class CrispLaunchpadPlugin extends Plugin {
 
   async commitContentProject(projectDir, { stage, status, nextAction, plannedPublishAt, title }) {
     if (!CONTENT_STAGES.includes(stage) || !CONTENT_STATUSES.includes(status)) {
-      throw new Error("项目阶段或状态无效");
+      throw new Error(t("项目阶段或状态无效", "Invalid project stage or status"));
     }
     if (plannedPublishAt !== undefined && plannedPublishAt !== "" && !isDateKey(plannedPublishAt)) {
-      throw new Error("计划发布日应为 YYYY-MM-DD");
+      throw new Error(t("计划发布日应为 YYYY-MM-DD", "Planned publish date must be YYYY-MM-DD"));
     }
     const today = dateKey(new Date());
     const vault = this.app.vault;
     const projectFile = vault.getAbstractFileByPath(`${projectDir}/project.yaml`);
-    if (!(projectFile instanceof TFile)) throw new Error("project.yaml 不存在");
+    if (!(projectFile instanceof TFile)) throw new Error(t("project.yaml 不存在", "project.yaml doesn't exist"));
     const changes = [];
     const previousPlanned = projectField(await vault.read(projectFile), "planned_publish_at");
     // 没传就不动；清空只对已经有这个字段的项目生效，旧项目不凭空多一个空字段。
@@ -5822,7 +5841,7 @@ class CrispLaunchpadPlugin extends Plugin {
     try {
       for (const change of changes) {
         await vault.process(change.file, current => {
-          if (current !== change.before) throw new Error(`文件已被外部修改：${change.file.path}`);
+          if (current !== change.before) throw new Error(t(`文件已被外部修改：${change.file.path}`, `File was modified externally: ${change.file.path}`));
           return change.after;
         });
         applied.push(change);
@@ -5837,8 +5856,8 @@ class CrispLaunchpadPlugin extends Plugin {
           });
         } catch (_) { conflicts.push(change.file.path); }
       }
-      if (conflicts.length) throw new Error(`保存未完成，以下文件因外部修改或写入失败未能恢复：${conflicts.join("、")}；${error.message || error}`);
-      throw new Error(`项目状态未保存，已恢复原内容：${error.message || error}`);
+      if (conflicts.length) throw new Error(t(`保存未完成，以下文件因外部修改或写入失败未能恢复：${conflicts.join("、")}；${error.message || error}`, `Save incomplete. These files couldn't be restored after an external change or write failure: ${conflicts.join(", ")}; ${error.message || error}`));
+      throw new Error(t(`项目状态未保存，已恢复原内容：${error.message || error}`, `Project status not saved; original content restored: ${error.message || error}`));
     }
     if (this.canRunAnks()) {
       const projectId = String(projectDir || "").replace(/\/+$/, "").split("/").pop();
@@ -5853,10 +5872,10 @@ class CrispLaunchpadPlugin extends Plugin {
       try {
         await this.runAnks(["content", "validate", projectId, "--strict", "--json"]);
       } catch (error) {
-        new Notice(`项目状态已保存，但 ANKS 校验未通过：${error.message || error}`, 10000);
+        new Notice(t(`项目状态已保存，但 ANKS 校验未通过：${error.message || error}`, `Project status saved, but ANKS validation failed: ${error.message || error}`), 10000);
       }
       try { await this.refreshSystemSnapshots({ silent: true }); }
-      catch (error) { new Notice(`项目状态已保存，快照刷新失败：${error.message || error}`); }
+      catch (error) { new Notice(t(`项目状态已保存，快照刷新失败：${error.message || error}`, `Project status saved, but snapshot refresh failed: ${error.message || error}`)); }
     }
     const publishAction = await this.syncPublishAction({
       projectDir, title, previous: previousPlanned, next: nextPlanned,
@@ -5901,34 +5920,34 @@ class CrispLaunchpadPlugin extends Plugin {
   describeCapabilities(capabilities = this.lastCapabilities) {
     const caps = capabilities || {};
     const modeLabels = {
-      "content-ops": "内容运营",
-      knowledge: "知识管理",
-      "actions-only": "仅行动",
+      "content-ops": t("内容运营", "Content ops"),
+      knowledge: t("知识管理", "Knowledge management"),
+      "actions-only": t("仅行动", "Actions only"),
     };
     const mode = resolveWorkspaceProfile(caps, this.settings.workspaceMode);
     const modeText = modeLabels[mode] || modeLabels["actions-only"];
-    const modeSource = this.settings.workspaceMode === "auto" ? "自动识别" : "手动选择";
+    const modeSource = this.settings.workspaceMode === "auto" ? t("自动识别", "Auto-detected") : t("手动选择", "Manually selected");
     if (!caps.topics || !caps.topics.length) {
-      return `未检测到 Topics/ 目录；${modeSource}为「${modeText}」。可以先用行动面板记录和推进事项。`;
+      return t(`未检测到 Topics/ 目录；${modeSource}为「${modeText}」。可以先用行动面板记录和推进事项。`, `No Topics/ folder detected; ${modeSource}: "${modeText}". You can use the action panel to capture and move things forward.`);
     }
     const parts = caps.topics.map((topic) => {
       const entry = caps.perTopic[topic] || {};
       const bits = [];
-      if (entry.hasContentProjects) bits.push("内容项目");
+      if (entry.hasContentProjects) bits.push(t("内容项目", "content projects"));
       if (entry.platforms && entry.platforms.length) {
         const platformSummary = entry.platforms.map((platform) => {
           const profiles = entry.profiles?.[platform] || [];
-          return profiles.length ? `${platform}（${profiles.join("、")}）` : platform;
+          return profiles.length ? t(`${platform}（${profiles.join("、")}）`, `${platform} (${profiles.join(", ")})`) : platform;
         });
-        bits.push(`内容模板 ${platformSummary.join("/")}`);
+        bits.push(t(`内容模板 ${platformSummary.join("/")}`, `content templates ${platformSummary.join("/")}`));
       }
-      if (entry.hasKnowledge) bits.push("知识");
-      if (entry.hasInbox) bits.push("收件箱");
-      if (entry.outputsPath) bits.push("产出");
-      return `${topic}（${bits.join(" · ") || "已识别 Topic"}）`;
+      if (entry.hasKnowledge) bits.push(t("知识", "knowledge"));
+      if (entry.hasInbox) bits.push(t("收件箱", "inbox"));
+      if (entry.outputsPath) bits.push(t("产出", "outputs"));
+      return t(`${topic}（${bits.join(" · ") || "已识别 Topic"}）`, `${topic} (${bits.join(" · ") || "topic detected"})`);
     });
-    const cliText = caps.hasCli ? "本机 CLI 可用" : "未找到本机 CLI，命令行能力关闭";
-    return `${modeSource}：${parts.join("；")}。当前形态：${modeText}。${cliText}。`;
+    const cliText = caps.hasCli ? t("本机 CLI 可用", "Local CLI available") : t("未找到本机 CLI，命令行能力关闭", "Local CLI not found; command-line features are off");
+    return t(`${modeSource}：${parts.join("；")}。当前形态：${modeText}。${cliText}。`, `${modeSource}: ${parts.join("; ")}. Current mode: ${modeText}. ${cliText}.`);
   }
 
   async checkEnvironment() {
@@ -5937,15 +5956,15 @@ class CrispLaunchpadPlugin extends Plugin {
       const ok = await this.app.vault.adapter.exists(path);
       checks.push({ label, detail, ok });
     };
-    await addCheck("ANKS CLI", "Sidecar/bin/anks", "用于生成快照和执行确定性转化");
-    await addCheck("系统状态快照", ".runtime/snapshot/health.json", "健康与索引状态");
-    await addCheck("行动快照", ".runtime/snapshot/actions.json", "今天、等待、即将");
+    await addCheck("ANKS CLI", "Sidecar/bin/anks", t("用于生成快照和执行确定性转化", "Used to build snapshots and run deterministic conversions"));
+    await addCheck(t("系统状态快照", "System status snapshot"), ".runtime/snapshot/health.json", t("健康与索引状态", "Health and index status"));
+    await addCheck(t("行动快照", "Action snapshot"), ".runtime/snapshot/actions.json", t("今天、等待、即将", "Today, waiting, upcoming"));
     return checks;
   }
 
   async repairEnvironment() {
     if (!this.canRunAnks()) {
-      throw new Error("移动端不支持本地 CLI 修复");
+      throw new Error(t("移动端不支持本地 CLI 修复", "Local CLI repair isn't supported on mobile"));
     }
     await this.runAnks(["sync", "update"]);
     await this.runAnks(["snapshot", "build"]);
@@ -5964,8 +5983,8 @@ class CrispLaunchpadPlugin extends Plugin {
     if (!this.canRunAnks()) {
       throw new Error(
         Platform.isMobile
-          ? "移动端不支持本地 ANKS CLI"
-          : "当前环境不支持本地 ANKS CLI",
+          ? t("移动端不支持本地 ANKS CLI", "Local ANKS CLI isn't supported on mobile")
+          : t("当前环境不支持本地 ANKS CLI", "Local ANKS CLI isn't supported in this environment"),
       );
     }
     const vaultPath = this.app.vault.adapter.getBasePath?.();
@@ -5973,7 +5992,7 @@ class CrispLaunchpadPlugin extends Plugin {
       typeof process !== "undefined" &&
       process.platform === "win32"
     ) {
-      throw new Error("当前一键刷新仅支持 macOS / POSIX 环境");
+      throw new Error(t("当前一键刷新仅支持 macOS / POSIX 环境", "One-click refresh only supports macOS / POSIX environments"));
     }
     const processEnv = typeof process !== "undefined" ? process.env || {} : {};
     const envPath = [
