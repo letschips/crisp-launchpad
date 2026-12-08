@@ -1539,7 +1539,7 @@ class CrispLaunchpadView extends ItemView {
       todayKey, usesTempo: this.plugin.usesTempo(), err: textOr(this.plugin.autoSyncLastError),
       allowRefresh: this.plugin.settings.allowSnapshotRefresh, autoRoute: this.plugin.settings.autoRouteEnabled,
       tasksSig: (tasks || []).map((t) => `${t.id}|${t.title}|${t.bucket}|${t.due}|${t.done}|${t.project}`).join("\n"),
-      sigKey: `${signals?.pulse?.score}|${signals?.pulse?.streak}|${signals?.pulse?.memos?.pending}|${signals?.memoBacklog?.pending}|${signals?.completed}|${signals?.recent?.days?.length}`,
+      sigKey: `${signals?.pulse?.score}|${signals?.pulse?.streak}|${signals?.pulse?.memos?.pending}|${signals?.memoBacklog?.pending}|${signals?.memoBacklog?.days}|${signals?.completed}|${signals?.recent?.streak}|${(signals?.recent?.days || []).map((d) => `${d.date}:${d.recorded}:${d.active}:${d.score}:${d.focusMinutes}:${d.tasksCompleted}`).join(",")}`,
       crispKey: `${crispPlugins?.checkedAt}|${(crispPlugins?.items || []).map((i) => `${i.id}:${i.version}:${i.latest}:${i.enabled}:${i.licensed}:${i.missing.length}`).join(",")}`,
     };
     const prev = this._lastRenderSig;
