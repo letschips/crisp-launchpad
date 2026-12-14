@@ -270,3 +270,22 @@ test('publishing and editing the date in one save never creates or moves a task'
     }
   }
 });
+
+test('a matching Tempo snapshot alone cannot confirm an unsaved publish date', async () => {
+  const next = '2026-11-25';
+  const existing = { id: 't1', sourceId: SOURCE, title: 'x', status: 'todo', dueDate: next, notePath: root + '/article.md' };
+  const tempo = fakeTempo({ existing });
+  const f = fixture(files('planned_publish_at: "2026-11-20"\n'), tempo);
+  const sync = () => f.plugin.syncPublishAction({projectDir:root,title:base.title,previous:'2026-11-20',next,published:false});
+  tempo.rescheduleSourceTask = async () => { throw Error('write unavailable'); };
+  assert.equal((await sync()).status, 'failed');
+  tempo.rescheduleSourceTask = async input => {
+    assert.equal(input.ifDueDate, next);
+    assert.equal(input.dueDate, next);
+    assert.equal(input.ifNotePath, existing.notePath);
+    return {status:'kept',task:existing};
+  };
+  assert.equal((await sync()).status, 'synced');
+  tempo.rescheduleSourceTask = async () => ({status:'kept',task:{...existing,dueDate:'2026-12-01'}});
+  assert.equal((await sync()).status, 'kept');
+});

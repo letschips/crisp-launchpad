@@ -95,3 +95,24 @@ test('settings writes expose errors, truncation and blocked writes', async () =>
     if(mode==='blocked')assert.equal(bytes,'original');
   }
 });
+
+test('Tempo review cooldown covers the same 14 local calendar days across DST', async () => {
+  const priorTZ = process.env.TZ;
+  process.env.TZ = 'America/New_York';
+  try {
+    const today = new Date(2026, 10, 2, 23, 30);
+    const health = { findings: [{ code: 'STALE_INBOX', path: 'Topics/example/raw/inbox/材料.md' }] };
+    const text = '整理积压收件箱：材料';
+    const plugin = Object.assign(Object.create(P.prototype), { tempoApi: () => ({
+      getActionOverview: async () => ({licensed:true,tasks:[]}),
+      getCompletedOn: async date => ({date,tasks:date === '2026-10-19' ? [{id:'done',title:text}] : []}),
+    }) });
+    const tasks = await plugin.readReviewTasks(today);
+    assert.equal(tasks.length, 1);
+    assert.ok(P.suggestReviewActions({today,health}).some(s=>s.text===text));
+    assert.ok(!P.suggestReviewActions({today,health,tasks}).some(s=>s.text===text));
+    assert.ok(P.suggestReviewActions({today:new Date(2026,10,3),health,tasks}).some(s=>s.text===text));
+  } finally {
+    if (priorTZ === undefined) delete process.env.TZ; else process.env.TZ = priorTZ;
+  }
+});

@@ -679,7 +679,10 @@ const BLOCKING_ACTION_PREFIX = "处理系统阻塞：";
 
 function suggestReviewActions({ tasks = [], pages = [], health = null, contentProjects = [], max = 5, perGroupLimit = 2, today = new Date() } = {}) {
   const findings = Array.isArray((health?.data || health || {}).findings) ? (health?.data || health).findings : [];
-  const cooldownStart = dateKey(new Date(today.getTime() - REVIEW_DONE_COOLDOWN_DAYS * 86400000));
+  // Match the local calendar keys requested by readReviewTasks across DST changes.
+  const start = new Date(today);
+  start.setDate(start.getDate() - REVIEW_DONE_COOLDOWN_DAYS);
+  const cooldownStart = dateKey(start);
   const relevant = tasks.filter((t) => !t.done || (isDateKey(t.doneAt) && t.doneAt >= cooldownStart));
   const existing = new Set(relevant.filter((t) => !t.reviewIdentity).map((t) => normalizeActionKey(t.title)).filter(Boolean));
   const identities = new Set(relevant.map((t) => t.reviewIdentity).filter(Boolean));
@@ -2516,12 +2519,16 @@ class CrispLaunchpadPlugin extends Plugin {
         if (!next) return { status: "none" };
         task = await tempo.createTaskFromSource({ sourceId, title: `发布：${textOr(title, projectId)}`, ...(this.app.vault.getAbstractFileByPath(article) ? { notePath: article } : {}), dueDate: next });
         if (task?.notePath && !matches(task)) return unverified();
+        if (task?.dueDate === next) return { status: "synced" };
       }
-      if (task?.dueDate === next) return { status: "synced" };
-      const result = await tempo.rescheduleSourceTask({ sourceId, dueDate: next || null, ifDueDate: previous || null,
+      // Source lookups can return unsaved edits. Confirm a matching date with a no-op
+      // conditional write so that a concurrent user edit is never changed back.
+      const confirming = task?.dueDate === next;
+      const result = await tempo.rescheduleSourceTask({ sourceId, dueDate: next || null, ifDueDate: (confirming ? next : previous) || null,
         ...(task?.notePath ? { ifNotePath: task.notePath } : {}) });
       if (result?.status === "missing") return { status: "none" };
       if (task?.notePath && result?.task && !matches(result.task)) return unverified();
+      if (confirming && result?.status === "kept" && result.task?.dueDate === next) return { status: "synced" };
       return { status: result?.status === "kept" ? "kept" : "synced" };
     } catch (e) { return { status: "failed", message: e.message || String(e) }; }
   }
