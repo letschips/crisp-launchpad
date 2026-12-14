@@ -19,7 +19,8 @@ const P = require('../main.js');
 Module._load = originalLoad;
 
 const root = 'Topics/example/content-projects/WECHAT-20261111-DEMO';
-const SOURCE = 'crisp-launchpad:publish-WECHAT-20261111-DEMO';
+const LEGACY = 'crisp-launchpad:publish-WECHAT-20261111-DEMO';
+const SOURCE = P.contentPublishSourceId('WECHAT-20261111-DEMO', root);
 function fixture(files, tempo = null) {
   const data = new Map(Object.entries(files).map(([n, s]) => [`${root}/${n}`, s]));
   const plugin = Object.assign(Object.create(P.prototype), {
@@ -34,24 +35,27 @@ function fixture(files, tempo = null) {
 }
 function fakeTempo({ version = 2, existing = null, fail = null } = {}) {
   const calls = [];
-  let task = existing;
+  const tasks = new Map(existing ? [[existing.sourceId, existing]] : []);
   return {
-    calls,
+    calls, tasks,
     sourceTasksApiVersion: version,
     async createTaskFromSource(input) {
       calls.push(['create', input]);
       if (fail) throw new Error(fail);
-      task ||= { id: 't1', sourceId: input.sourceId, title: input.title, status: 'todo', ...(input.dueDate ? { dueDate: input.dueDate } : {}) };
-      return task;
+      if (!tasks.has(input.sourceId)) tasks.set(input.sourceId, { id: 't' + (tasks.size + 1), ...input, status: 'todo' });
+      return tasks.get(input.sourceId);
     },
     async rescheduleSourceTask(input) {
       calls.push(['reschedule', input]);
+      const task = tasks.get(input.sourceId);
       if (!task) return { status: 'missing' };
-      if ((task.dueDate ?? null) !== input.ifDueDate) return { status: 'kept', task };
-      task = { ...task }; if (input.dueDate) task.dueDate = input.dueDate; else delete task.dueDate;
-      return { status: 'updated', task };
+      if ((task.dueDate ?? null) !== input.ifDueDate || (input.ifNotePath && input.ifNotePath !== task.notePath)) return { status: 'kept', task };
+      const updated = { ...task };
+      if (input.dueDate) updated.dueDate = input.dueDate; else delete updated.dueDate;
+      tasks.set(input.sourceId, updated);
+      return { status: 'updated', task: updated };
     },
-    async getTasksBySource(ids) { return task && ids.includes(task.sourceId) ? { [task.sourceId]: task } : {}; },
+    async getTasksBySource(ids) { return Object.fromEntries(ids.filter(id => tasks.has(id)).map(id => [id, tasks.get(id)])); },
   };
 }
 const frontmatterOf = text => /^---\n([\s\S]*?)\n---/.exec(text)[1];
@@ -174,6 +178,95 @@ test('the project row counts down to the planned date until the project is publi
   assert.equal(row('2026-11-14', { publication_status: 'live' }), null);
   assert.equal(row(''), null);
   assert.equal(row('soon'), null);
-  assert.equal(P.contentPublishSourceId('WECHAT-20261111-DEMO'), SOURCE);
+  assert.equal(P.contentPublishSourceId('WECHAT-20261111-DEMO'), LEGACY);
   assert.equal(P.contentPublishSourceId('有中文的目录'), '');
+});
+
+test('two Topics can schedule, move and clear the same project slug independently', async () => {
+  const tempo = fakeTempo(), f = fixture(files(), tempo);
+  const other = root.replace('/example/', '/另一个 Topic/');
+  for (const [name, body] of Object.entries(files())) f.data.set(`${other}/${name}`, body);
+  const save = (dir, title, plannedPublishAt) => f.plugin.updateContentProject(dir, { ...base, title, plannedPublishAt });
+  await save(root, 'A', '2026-12-15');
+  await save(other, 'B', '2026-12-15');
+  const [a, b] = [...tempo.tasks.values()];
+  assert.equal(tempo.tasks.size, 2);
+  assert.notEqual(a.sourceId, b.sourceId);
+  assert.equal(a.notePath, root + '/article.md');
+  assert.equal(b.notePath, other + '/article.md');
+  for (const task of [a, b]) assert.match(task.sourceId, /^crisp-launchpad:[A-Za-z0-9-]{1,128}$/);
+  await save(other, 'B', '2026-12-16');
+  assert.equal(tempo.tasks.get(a.sourceId).dueDate, '2026-12-15');
+  assert.equal(tempo.tasks.get(b.sourceId).dueDate, '2026-12-16');
+  await save(other, 'B', '');
+  assert.equal(tempo.tasks.get(b.sourceId).dueDate, undefined);
+  assert.equal(tempo.tasks.get(a.sourceId).dueDate, '2026-12-15');
+  assert.equal(tempo.tasks.size, 2);
+});
+
+test('reuse legacy publish tasks only when the article matches, with a write-time path guard', async () => {
+  const legacy = { id: 'a', sourceId: LEGACY, title: 'A', notePath: root + '/article.md', status: 'todo', dueDate: '2026-11-20' };
+  const tempo = fakeTempo({ existing: legacy });
+  const f = fixture(files('planned_publish_at: "2026-11-20"\n'), tempo);
+  await f.plugin.updateContentProject(root, { ...base, plannedPublishAt: '2026-11-25' });
+  assert.deepEqual(tempo.calls, [['reschedule', { sourceId: LEGACY, dueDate: '2026-11-25', ifDueDate: '2026-11-20', ifNotePath: legacy.notePath }]]);
+  assert.equal(tempo.tasks.size, 1);
+  assert.equal(tempo.tasks.get(LEGACY).dueDate, '2026-11-25');
+  const other = root.replace('/example/', '/other/');
+  const otherSync = (next, published = false) => f.plugin.syncPublishAction({ projectDir: other, title: 'B', previous: '2026-11-25', next, published });
+  assert.equal((await otherSync('2026-11-25', true)).status, 'none', 'A is not an open task for B');
+  await otherSync('');
+  assert.equal(tempo.calls.length, 1, 'clearing B must not clear A');
+  await otherSync('2026-11-26');
+  assert.equal(tempo.tasks.get(LEGACY).dueDate, '2026-11-25');
+  assert.equal(tempo.tasks.size, 2);
+  assert.equal([...tempo.tasks.values()][1].dueDate, '2026-11-26');
+});
+
+test('a legacy task reassigned between lookup and write cannot be moved or cleared', async () => {
+  for (const next of ['2026-11-25', '']) {
+    const legacy = { id: 'a', sourceId: LEGACY, notePath: root + '/article.md', status: 'todo', dueDate: '2026-11-20' };
+    const tempo = fakeTempo({ existing: legacy }), f = fixture(files('planned_publish_at: "2026-11-20"\n'), tempo);
+    const reschedule = tempo.rescheduleSourceTask.bind(tempo);
+    tempo.rescheduleSourceTask = async input => {
+      tempo.tasks.set(LEGACY, { ...legacy, notePath: legacy.notePath.replace('/example/', '/other/') });
+      return reschedule(input);
+    };
+    const result = await f.plugin.updateContentProject(root, { ...base, plannedPublishAt: next });
+    assert.equal(result.publishAction.status, 'failed');
+    assert.match(result.publishAction.message, /核对/);
+    assert.equal(tempo.tasks.get(LEGACY).dueDate, '2026-11-20');
+    assert.equal(tempo.tasks.size, 1);
+  }
+});
+
+test('a legacy task without an identifiable source is not overwritten or duplicated', async () => {
+  const tempo = fakeTempo({ existing: { id: 'a', sourceId: LEGACY, title: 'A', status: 'todo', dueDate: '2026-11-20' } });
+  const f = fixture(files('planned_publish_at: "2026-11-20"\n'), tempo);
+  const result = await f.plugin.updateContentProject(root, { ...base, plannedPublishAt: '2026-11-25' });
+  assert.equal(result.publishAction.status, 'failed');
+  assert.match(result.publishAction.message, /核对/);
+  assert.deepEqual(tempo.calls, []);
+  assert.equal(tempo.tasks.size, 1);
+  assert.match(f.get('project.yaml'), /^planned_publish_at: "2026-11-25"$/m);
+});
+
+test('publishing and editing the date in one save never creates or moves a task', async () => {
+  const publish = { ...base, stage: 'reviewing', status: 'published' };
+  const none = fakeTempo(), a = fixture(files(), none);
+  const saved = await a.plugin.updateContentProject(root, { ...publish, plannedPublishAt: '2026-11-25' });
+  assert.equal(saved.publishAction.status, 'none');
+  assert.match(a.get('project.yaml'), /^status: published$/m);
+  assert.match(a.get('project.yaml'), /^planned_publish_at: "2026-11-25"$/m);
+  assert.deepEqual(none.calls, []);
+  for (const [status, expected] of [['todo','open-after-publish'], ['done','none'], ['canceled','none']]) {
+    for (const plannedPublishAt of ['2026-11-25', '']) {
+      const tempo = fakeTempo({ existing: { id: 'a', sourceId: LEGACY, notePath: root + '/article.md', status, dueDate: '2026-11-20' } });
+      const f = fixture(files('planned_publish_at: "2026-11-20"\n'), tempo);
+      const result = await f.plugin.updateContentProject(root, { ...publish, plannedPublishAt });
+      assert.equal(result.publishAction.status, expected);
+      assert.deepEqual(tempo.calls, []);
+      assert.equal(tempo.tasks.get(LEGACY).dueDate, '2026-11-20');
+    }
+  }
 });
