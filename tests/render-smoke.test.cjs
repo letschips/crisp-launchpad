@@ -518,6 +518,24 @@ test("行动台负荷：今天 + 逾期超过 wip 上限时显示警示徽章", 
   assert.ok(badge.classes.has("is-warning"), "超过上限时徽章应为警示态");
 });
 
+// Failure mode: Tempo returns storage order, so the 8-row cut hid tomorrow's actions
+// behind ones months away.
+test("行动台「即将」：先按日期排序再截断，最近的排最前", async () => {
+  const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const far = Array.from({ length: 9 }, (_, i) => ({ id: `far${i}`, title: `远期${i}`, status: "todo", bucket: "upcoming", dueDate: day(200 - i) }));
+  const plugin = await makePlugin({ desktop: true, tempoTasks: [
+    ...far,
+    { id: "x", title: "三天后交", status: "todo", bucket: "upcoming", dueDate: day(3) },
+    { id: "y", title: "明天动手", status: "todo", bucket: "upcoming", startDate: day(1) },
+  ] });
+  const { view } = await renderView(plugin, "crisp-launchpad-view");
+  const text = view.contentEl.allText();
+  assert.ok(text.includes("明天动手") && text.includes("三天后交"), "近期行动不能被截掉");
+  assert.ok(text.indexOf("明天动手") < text.indexOf("三天后交") && text.indexOf("三天后交") < text.indexOf("远期8"));
+  assert.ok(text.includes("明天开始"));
+  assert.ok(!text.includes("远期0"), "被截掉的应是最远的");
+});
+
 test("行动台负荷：快照没有 load 时按默认上限 5 显示", async () => {
   const plugin = await makePlugin({
     desktop: true,

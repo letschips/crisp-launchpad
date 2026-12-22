@@ -78,6 +78,18 @@ test("workbench rows count down open actions and keep the plain date for done on
   assert.equal(api.actionItemMeta({ bucket: "anytime" }, T), "随时");
 });
 
+// 失败模式：Tempo 按存储顺序返回，「即将」没排序就截前 8 条，明天的事被几个月后的挤掉；
+// 只有开始日期的行动显示成「随时」。
+test("upcoming actions sort by the nearest of start and due date, and the label shows that date", () => {
+  const T = "2026-12-22", up = (id, due, start = "") => ({ id, bucket: "upcoming", due, start });
+  const items = [up("far", "2027-05-21"), up("soon", "2026-12-25"), up("starts", "", "2026-12-23"), up("both", "2027-01-20", "2026-12-24"), up("started", "2026-12-28", "2026-12-20"), up("due", "2026-12-23"), up("starts2", "", "2026-12-23")];
+  const before = items.map((i) => i.id);
+  const sorted = api.sortUpcoming(items, T);
+  assert.deepEqual(sorted.map((i) => i.id), ["due", "starts", "starts2", "both", "soon", "started", "far"]);
+  assert.deepEqual(items.map((i) => i.id), before, "不改动传入的数组");
+  assert.deepEqual(sorted.map((i) => api.actionItemMeta(i, T)), ["明天截止", "明天开始", "明天开始", "2 天后开始", "还剩 3 天", "还剩 6 天", "还剩 150 天"]);
+});
+
 test("due tone: overdue is its own tone, today to 3 days is soon, later is plain", () => {
   assert.equal(api.dueTone(-1), "is-overdue");
   assert.equal(api.dueTone(0), "is-soon");
