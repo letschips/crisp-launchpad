@@ -100,6 +100,43 @@ test("today's actions show their start time, or 今天 when none is set", () => 
   assert.equal(api.actionItemMeta(from({ startTime: "08:00", bucket: "anytime" }), T), "随时");
 });
 
+// 失败模式：排在 08:00 的行动到了中午还显示「08:00」，看不出已经过点；
+// 旧版 Tempo 不传计划结束时间时误报；截止、即将、等待里的行动被改成「已过」。
+test("today's actions say 已过 once their planned time is over", () => {
+  const T = "2026-12-22", end = new Date(2026, 11, 22, 9, 30).getTime();
+  const from = (extra) => api.tempoSummaryToAction({ id: "a", title: "a", status: "todo", bucket: "today", focusDate: T, startTime: "08:00", plannedEndAt: end, ...extra });
+  assert.equal(api.actionItemMeta(from({}), T, end - 1), "08:00", "预计时长还没用完");
+  assert.equal(api.actionItemMeta(from({}), T, end), "08:00 已过");
+  assert.equal(api.actionItemMeta(from({ plannedEndAt: undefined }), T, end + 1), "08:00", "旧版 Tempo 或已经动手");
+  assert.equal(api.actionItemMeta(from({ plannedEndAt: "x" }), T, end + 1), "08:00");
+  assert.equal(api.actionItemMeta(from({ dueDate: T }), T, end), "今天截止", "截止优先");
+  assert.equal(api.actionItemMeta(from({ bucket: "waiting" }), T, end), "等待");
+});
+
+// 失败模式：启动台一直开着，过点后标签不更新；没有到点也反复重画；卸载后还在重画。
+test("an open launchpad repaints once when a planned time passes", async () => {
+  let paints = 0, tasks = [];
+  const plugin = Object.assign(Object.create(api.prototype), {
+    unloaded: false, refreshViews() { paints += 1; },
+    tempoApi: () => ({ getActionOverview: async () => ({ licensed: true, tasks }) }),
+  });
+  const now = Date.now();
+  tasks = [{ id: "later", bucket: "today", plannedEndAt: now + 120000 }, { id: "soon", bucket: "today", plannedEndAt: now + 60000 }, { id: "past", bucket: "today", plannedEndAt: now - 60000 }];
+  await plugin.readActions();
+  assert.equal(plugin.checkPlannedPassed(now + 59999), false);
+  assert.equal(plugin.checkPlannedPassed(now + 60000), true);
+  assert.equal(plugin.checkPlannedPassed(now + 60001), false, "同一个时间只重画一次");
+  assert.equal(paints, 1);
+  tasks = [];
+  await plugin.readActions();
+  assert.equal(plugin.checkPlannedPassed(now + 999999), false);
+  tasks = [{ id: "soon", bucket: "today", plannedEndAt: Date.now() + 60000 }];
+  await plugin.readActions();
+  plugin.unloaded = true;
+  assert.equal(plugin.checkPlannedPassed(now + 999999), false);
+  assert.equal(paints, 1);
+});
+
 // 失败模式：还没整理的行动显示「随时」，和真正的随时行动混在「接下来」里分不清。
 test("inbox actions say 收件箱 unless they have a due date", () => {
   const T = "2026-12-22";

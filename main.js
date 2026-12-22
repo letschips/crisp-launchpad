@@ -18,7 +18,7 @@ const UI_LANGUAGE = (() => {
 })();
 const UI_ZH = /^zh\b/i.test(UI_LANGUAGE);
 const UI_HANT = UI_ZH && /^zh[-_](tw|hk|mo|hant)\b/i.test(UI_LANGUAGE);
-const HANT_TABLE = /* crisp-hant:begin */{"fp":"a566ca8e66823b04","s":"不属于 不屬於|与 與|专 專|专注 專注|个 個|临 臨|为 爲|义 義|之后 之後|书 書|书签 書籤|于 於|产 產|产出 產出|仅 僅|以后 以後|众 衆|会 會|会同 會同|体 體|侧 側|修复 修復|修改 修改|停了 停了|关 關|内 內|内核 內核|写 寫|冲 衝|决 決|准 準|准备 準備|出的 出的|分钟 分鐘|划 劃|列出 列出|则 則|刚 剛|创 創|别 別|别人 別人|别人的 別人的|别到 別到|制卡 製卡|办 辦|务 務|动 動|动向 動向|区 區|单 單|历 歷|历史 歷史|压 壓|发 發|发布 發布|发现 發現|变 變|只在 只在|只读 只讀|台视 臺視|号 號|同一 同一|同一个 同一個|同一個 同一個|同步 同步|后 後|后会 後會|后重 後重|向导 嚮導|听 聽|启 啓|启用并激活 啟用並啟動|哪个 哪個|围 圍|图 圖|图表 圖表|在核 在覈|填了 填了|处 處|处理 處理|备 備|复 復|复制 複製|复原 復原|复核 複覈|复盘 復盤|天后 天后|夹 夾|实 實|对 對|导 導|将 將|层 層|属 屬|属于 屬於|工作台 工作台|带 帶|平台 平台|并 並|并激 並激|并立 並立|并重 並重|库 庫|应 應|废 廢|开 開|开复 開復|弃 棄|归 歸|当 當|当前 當前|录 錄|径 徑|态 態|总 總|恢复 恢復|战 戰|执 執|护 護|报 報|择 擇|指向 指向|捕获 捕獲|换 換|排当 排當|控制 控制|控制卡 控制卡|提炼 提煉|搁 擱|搜索 搜索|数 數|整理 整理|文档 文檔|断 斷|无 無|旧 舊|时 時|时间范围 時間範圍|显 顯|暂 暫|未通过 未通過|本周 本週|机 機|权 權|权限 權限|条 條|来 來|构 構|标 標|标注 標註|栏 欄|核可 核可|核对 覈對|核心 核心|核验 覈驗|桌面 桌面|档 檔|桥 橋|检 檢|概念 概念|模板 模板|沉淀 沉澱|没 沒|流向 流向|测 測|淀 澱|清理 清理|灵 靈|点 點|炼 煉|状 狀|献 獻|环 環|现 現|用于 用於|电 電|界面 界面|番茄钟 番茄鐘|监 監|盖 蓋|盘 盤|目录 目錄|看板 看板|确 確|确定 確定|确定性 確定性|确认 確認|积 積|称 稱|移出 移出|移动端 行動端|笔 筆|筛 篩|签 籤|简 簡|管理 管理|类 類|类型 類型|系统 系統|红 紅|约 約|纲 綱|线 線|组 組|结 結|统 統|继 繼|绪 緒|续 續|维 維|缀 綴|编 編|联 聯|脉 脈|脉冲 脈衝|脑 腦|节 節|范 範|范围 範圍|获 獲|营 營|装 裝|覆盖 覆蓋|规 規|规划 規劃|视 視|览 覽|觉 覺|计 計|计划 計劃|认 認|记 記|记录 記錄|许 許|设 設|设置文件 設定檔|识 識|识别 識別|诊 診|试 試|询 詢|该 該|详 詳|语 語|误 誤|说 說|请 請|读 讀|调 調|谱 譜|负 負|贡 貢|败 敗|质 質|贴 貼|轨 軌|转 轉|较 較|辑 輯|输 輸|输出 輸出|边 邊|过 過|运 運|运营 營運|还 還|这 這|这里 這裏|进 進|连 連|适 適|选 選|里 裏|钟 鍾|链 鏈|链接 鏈接|错 錯|键 鍵|闭 閉|问 問|间 間|队 隊|阶 階|陈 陳|随 隨|面板 面板|页 頁|页面 頁面|项 項|预 預|题 題|风 風|验 驗|齐 齊","t":"保存 儲存|信息 資訊|內核 核心|刷新 重新整理|前綴 字首|剪貼板 剪貼簿|創建 建立|命令行 命令列|啓 啟|啟用並啟動 啟用並啟動|對象 物件|工作台 工作台|平台 平台|復盤 復盤|打開 開啟|插件 外掛|搜索 搜尋|支持 支援|文件 檔案|文件名 檔名|文件夾 資料夾|文檔 文檔|未通過 未通過|查看 檢視|權限 權限|激活 啟用|營運 營運|爲 為|界面 介面|番茄鐘 番茄鐘|發布 發布|衆 眾|行動端 行動端|裏 裡|覈 核|視圖 檢視|設定檔 設定檔|設置 設定|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|面板 面板|項目 專案|類型 類型|默認 預設"}/* crisp-hant:end */;
+const HANT_TABLE = /* crisp-hant:begin */{"fp":"cef153a12dabd7cc","s":"不属于 不屬於|与 與|专 專|专注 專注|个 個|临 臨|为 爲|义 義|之后 之後|书 書|书签 書籤|于 於|产 產|产出 產出|仅 僅|以后 以後|众 衆|会 會|会同 會同|体 體|侧 側|修复 修復|修改 修改|停了 停了|关 關|内 內|内核 內核|写 寫|冲 衝|决 決|准 準|准备 準備|出的 出的|分钟 分鐘|划 劃|列出 列出|则 則|刚 剛|创 創|别 別|别人 別人|别人的 別人的|别到 別到|制卡 製卡|办 辦|务 務|动 動|动向 動向|区 區|单 單|历 歷|历史 歷史|压 壓|发 發|发布 發布|发现 發現|变 變|只在 只在|只读 只讀|台视 臺視|号 號|同一 同一|同一个 同一個|同一個 同一個|同步 同步|后 後|后会 後會|后重 後重|向导 嚮導|听 聽|启 啓|启用并激活 啟用並啟動|哪个 哪個|围 圍|图 圖|图表 圖表|在核 在覈|填了 填了|处 處|处理 處理|备 備|复 復|复制 複製|复原 復原|复核 複覈|复盘 復盤|天后 天后|夹 夾|实 實|对 對|导 導|将 將|层 層|属 屬|属于 屬於|工作台 工作台|带 帶|平台 平台|并 並|并激 並激|并立 並立|并重 並重|库 庫|应 應|废 廢|开 開|开复 開復|弃 棄|归 歸|当 當|当前 當前|录 錄|径 徑|态 態|总 總|恢复 恢復|战 戰|执 執|护 護|报 報|择 擇|指向 指向|捕获 捕獲|换 換|排当 排當|控制 控制|控制卡 控制卡|提炼 提煉|搁 擱|搜索 搜索|数 數|整理 整理|文档 文檔|断 斷|无 無|旧 舊|时 時|时间范围 時間範圍|显 顯|暂 暫|未通过 未通過|本周 本週|机 機|权 權|权限 權限|条 條|来 來|构 構|标 標|标注 標註|栏 欄|核可 核可|核对 覈對|核心 核心|核验 覈驗|桌面 桌面|档 檔|桥 橋|检 檢|概念 概念|模板 模板|沉淀 沉澱|没 沒|流向 流向|测 測|淀 澱|清理 清理|灵 靈|点 點|炼 煉|状 狀|献 獻|环 環|现 現|用于 用於|电 電|界面 界面|番茄钟 番茄鐘|监 監|盖 蓋|盘 盤|目录 目錄|看板 看板|确 確|确定 確定|确定性 確定性|确认 確認|积 積|称 稱|移出 移出|移动端 行動端|笔 筆|筛 篩|签 籤|简 簡|管理 管理|类 類|类型 類型|系统 系統|红 紅|约 約|纲 綱|线 線|组 組|结 結|统 統|继 繼|绪 緒|续 續|维 維|缀 綴|编 編|联 聯|脉 脈|脉冲 脈衝|脑 腦|节 節|范 範|范围 範圍|获 獲|营 營|装 裝|覆盖 覆蓋|规 規|规划 規劃|视 視|览 覽|觉 覺|计 計|计划 計劃|认 認|记 記|记录 記錄|许 許|设 設|设置文件 設定檔|识 識|识别 識別|诊 診|试 試|询 詢|该 該|详 詳|语 語|误 誤|说 說|请 請|读 讀|调 調|谱 譜|负 負|贡 貢|败 敗|质 質|贴 貼|轨 軌|转 轉|较 較|辑 輯|输 輸|输出 輸出|边 邊|过 過|运 運|运营 營運|还 還|这 這|这里 這裏|进 進|连 連|适 適|选 選|里 裏|钟 鍾|链 鏈|链接 鏈接|错 錯|键 鍵|闭 閉|问 問|间 間|队 隊|阶 階|陈 陳|随 隨|面板 面板|页 頁|页面 頁面|项 項|预 預|题 題|风 風|验 驗|齐 齊","t":"保存 儲存|信息 資訊|內核 核心|刷新 重新整理|前綴 字首|剪貼板 剪貼簿|創建 建立|命令行 命令列|啓 啟|啟用並啟動 啟用並啟動|對象 物件|工作台 工作台|平台 平台|復盤 復盤|打開 開啟|插件 外掛|搜索 搜尋|支持 支援|文件 檔案|文件名 檔名|文件夾 資料夾|文檔 文檔|未通過 未通過|查看 檢視|權限 權限|激活 啟用|營運 營運|爲 為|界面 介面|番茄鐘 番茄鐘|發布 發布|衆 眾|行動端 行動端|裏 裡|覈 核|視圖 檢視|設定檔 設定檔|設置 設定|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|面板 面板|項目 專案|類型 類型|默認 預設"}/* crisp-hant:end */;
 const HANT_CACHE = new Map();
 let hantStages = null;
 
@@ -348,7 +348,7 @@ function tempoSummaryToAction(item) {
     id: `tempo:${textOr(item?.id)}`, tempoId: textOr(item?.id), source: "tempo",
     title: textOr(item?.title, t("未命名行动", "Untitled action")), done,
     due: isDateKey(item?.dueDate) ? item.dueDate : "", scheduled: isDateKey(item?.focusDate) ? item.focusDate : "",
-    start: isDateKey(item?.startDate) ? item.startDate : "", startTime: /^([01]\d|2[0-3]):[0-5]\d$/.test(textOr(item?.startTime)) ? item.startTime : "", created: "", time: "",
+    start: isDateKey(item?.startDate) ? item.startDate : "", startTime: /^([01]\d|2[0-3]):[0-5]\d$/.test(textOr(item?.startTime)) ? item.startTime : "", plannedEndAt: Number(item?.plannedEndAt) || 0, created: "", time: "",
     doneAt: done && Number(item?.completedAt) ? dateKey(new Date(Number(item.completedAt))) : "",
     waiting: item?.bucket === "waiting", tags: [], project: textOr(item?.projectTitle),
     sourceId: textOr(item?.sourceId), bucket: textOr(item?.bucket, "anytime"),
@@ -615,9 +615,11 @@ function sortUpcoming(tasks, today = dateKey(new Date())) {
   return tasks.map((task) => { const start = startDaysLeft(task, today); return { task, start, days: start ?? dueDaysLeft(task, today) ?? Infinity }; })
     .sort((a, b) => (a.days === b.days ? Number(a.start !== null) - Number(b.start !== null) : a.days - b.days)).map(({ task }) => task);
 }
-const actionItemMeta = (item, today = dateKey(new Date())) => { const s = startDaysLeft(item, today); if (s !== null) return startCountdownLabel(s); const d = dueDaysLeft(item, today); return d !== null ? dueCountdownLabel(d) : item?.due ? item.due.slice(5) : item?.bucket === "waiting" ? t("等待", "Waiting") : item?.bucket === "today" ? item.startTime || t("今天", "Today") : item?.bucket === "inbox" ? t("收件箱", "Inbox") : t("随时", "Anytime"); };
+// Tempo 给出计划结束时间（开始时刻加预计时长），已经动手的不给；旧版 Tempo 没有这个字段，只显示时刻。
+const plannedPassed = (item, now = Date.now()) => item?.bucket === "today" && Boolean(item.startTime) && item.plannedEndAt > 0 && now >= item.plannedEndAt;
+const actionItemMeta = (item, today = dateKey(new Date()), now = Date.now()) => { const s = startDaysLeft(item, today); if (s !== null) return startCountdownLabel(s); const d = dueDaysLeft(item, today); return d !== null ? dueCountdownLabel(d) : item?.due ? item.due.slice(5) : item?.bucket === "waiting" ? t("等待", "Waiting") : plannedPassed(item, now) ? t(`${item.startTime} 已过`, `${item.startTime} passed`) : item?.bucket === "today" ? item.startTime || t("今天", "Today") : item?.bucket === "inbox" ? t("收件箱", "Inbox") : t("随时", "Anytime"); };
 function renderActionMeta(parent, item) {
-  const days = startDaysLeft(item) === null ? dueDaysLeft(item) : null, el = parent.createSpan({ cls: days === null ? "" : `launchpad-action-due ${dueTone(days)}`.trim(), text: actionItemMeta(item) });
+  const days = startDaysLeft(item) === null ? dueDaysLeft(item) : null, el = parent.createSpan({ cls: days !== null ? `launchpad-action-due ${dueTone(days)}`.trim() : plannedPassed(item) ? "launchpad-action-due is-soon" : "", text: actionItemMeta(item) });
   if (days !== null) el.setAttribute("title", t(`截止 ${item.due}`, `Due ${item.due}`));
   return el;
 }
@@ -1592,7 +1594,7 @@ class CrispLaunchpadView extends ItemView {
       actions, health, content, index, profileId, caps: this.plugin.lastCapabilities, pagesLen: pages.length,
       todayKey, usesTempo: this.plugin.usesTempo(), err: textOr(this.plugin.autoSyncLastError),
       allowRefresh: this.plugin.settings.allowSnapshotRefresh, autoRoute: this.plugin.settings.autoRouteEnabled,
-      tasksSig: (tasks || []).map((t) => `${t.id}|${t.title}|${t.bucket}|${t.start}|${t.startTime}|${t.due}|${t.done}|${t.project}`).join("\n"),
+      tasksSig: (tasks || []).map((t) => `${t.id}|${t.title}|${t.bucket}|${t.start}|${t.startTime}|${plannedPassed(t, now.getTime())}|${t.due}|${t.done}|${t.project}`).join("\n"),
       sigKey: `${signals?.pulse?.score}|${signals?.pulse?.streak}|${signals?.pulse?.memos?.pending}|${signals?.memoBacklog?.pending}|${signals?.memoBacklog?.days}|${signals?.completed}|${signals?.recent?.streak}|${(signals?.recent?.days || []).map((d) => `${d.date}:${d.recorded}:${d.active}:${d.score}:${d.focusMinutes}:${d.tasksCompleted}`).join(",")}`,
       crispKey: `${crispPlugins?.checkedAt}|${(crispPlugins?.items || []).map((i) => `${i.id}:${i.version}:${i.latest}:${i.enabled}:${i.licensed}:${i.missing.length}`).join(",")}`,
     };
@@ -2155,6 +2157,7 @@ class CrispLaunchpadPlugin extends Plugin {
     ]) this.addCommand({ id, name, callback });
     this.registerEvent(this.app.workspace.on("crisp-tempo:state", () => this.queueEventBridge("actions")));
     this.registerEvent(this.app.workspace.on("crisp-pulse:state", () => this.queuePulseRefresh()));
+    this.registerEvent(this.app.workspace.on("crisp-focus:session", () => this.queuePulseRefresh())); // 开始专注的行动不再算「已过」
     this.addSettingTab(new CrispLaunchpadSettingTab(this.app, this));
     this.registerEvent(this.app.metadataCache.on("changed", (f) => { if (f?.path && (f.path.startsWith("Core/") || f.path.startsWith("Topics/"))) this.handleAutoRouteCandidate(f, "metadata"); }));
     this.registerEvent(this.app.vault.on("create", (f) => { this._structRev++; this.handleAutoRouteCandidate(f, "create"); }));
@@ -2163,6 +2166,9 @@ class CrispLaunchpadPlugin extends Plugin {
     this.registerEvent(this.app.vault.on("delete", (f) => { this._structRev++; this.handleAutoRouteCandidate(f, "delete"); }));
     this.renderedDay = dateKey(new Date()); this.scheduleDayRollover();
     this.registerDomEvent(window, "focus", () => this.checkDayRollover());
+    // 每 30 秒看一次而不是定一个长定时器：电脑睡眠后长定时器会迟到。
+    const plannedTimer = window.setInterval(() => this.checkPlannedPassed(), 30000);
+    plannedTimer?.unref?.(); this.registerInterval(plannedTimer);
     const startup = !this.app.workspace.layoutReady || !this.settings.hasCompletedOnboarding;
     this.app.workspace.onLayoutReady(async () => {
       if (this.unloaded) return;
@@ -2296,6 +2302,10 @@ class CrispLaunchpadPlugin extends Plugin {
     const day = dateKey(now);
     if (day === this.renderedDay) return false;
     this.renderedDay = day; this.refreshViews(); return true;
+  }
+  checkPlannedPassed(now = Date.now()) {
+    if (this.unloaded || !this.nextPlannedEnd || now < this.nextPlannedEnd) return false;
+    this.nextPlannedEnd = 0; this.refreshViews(); return true;
   }
   scheduleDayRollover() {
     window.clearTimeout(this.dayRolloverTimer);
@@ -2433,10 +2443,15 @@ class CrispLaunchpadPlugin extends Plugin {
   async readActions() {
     const tempo = this.tempoApi();
     if (tempo) {
-      try { const ov = await tempo.getActionOverview(); if (ov?.licensed && Array.isArray(ov.tasks)) { this.actionSource = "tempo"; return ov.tasks.map(tempoSummaryToAction); } }
+      try { const ov = await tempo.getActionOverview(); if (ov?.licensed && Array.isArray(ov.tasks)) {
+          this.actionSource = "tempo";
+          const tasks = ov.tasks.map(tempoSummaryToAction), now = Date.now(), ahead = tasks.map((task) => task.plannedEndAt).filter((at) => at > now);
+          this.nextPlannedEnd = ahead.length ? Math.min(...ahead) : 0;
+          return tasks;
+        } }
       catch (e) { console.warn("[Crisp Launchpad] reading Crisp Tempo failed:", e); }
     }
-    this.actionSource = "none"; return [];
+    this.actionSource = "none"; this.nextPlannedEnd = 0; return [];
   }
   usesTempo() { return this.actionSource === "tempo" && Boolean(this.tempoApi()); }
 
