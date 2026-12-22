@@ -28,7 +28,7 @@ only interfaces.
 - Full system findings and inbox totals, with expandable stage and inbox lists.
 - Mobile-compatible capture, content project editing, and responsive layouts.
 - Content pipeline, inbox, recent outputs, knowledge activity, and navigation.
-- Explicit snapshot refresh through `Sidecar/bin/anks`.
+- Explicit snapshot refresh through `Sidecar/bin/anks` (`Sidecar/tools/anks.py` on Windows).
 - No network dependency.
 
 ## Requirements
@@ -36,7 +36,8 @@ only interfaces.
 - Obsidian 1.6.0 or later.
 - ANKS vault with `Sidecar/bin/anks`.
 - Crisp Tempo (enabled and activated) for actions; without it the action board shows a hint.
-- macOS / POSIX for one-click snapshot refresh and the automatic event bridge.
+- macOS / POSIX for the automatic event bridge, repair, topic conversion and project validation.
+- Snapshot refresh works on macOS / POSIX, and on Windows as a preview. Windows needs Python 3.11 or later (`py`, `python`, or `ANKS_PYTHON`) and ANKS tools from the 2026-12-12 Starter package or later. It has not been verified on a real Windows machine yet.
 - Mobile supports Markdown-native capture and content edits; CLI-backed refresh stays desktop-only.
 
 ## Development

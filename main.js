@@ -18,7 +18,7 @@ const UI_LANGUAGE = (() => {
 })();
 const UI_ZH = /^zh\b/i.test(UI_LANGUAGE);
 const UI_HANT = UI_ZH && /^zh[-_](tw|hk|mo|hant)\b/i.test(UI_LANGUAGE);
-const HANT_TABLE = /* crisp-hant:begin */{"fp":"a8a16032f6c17905","s":"不属于 不屬於|与 與|专 專|专注 專注|个 個|临 臨|为 爲|义 義|书 書|书签 書籤|于 於|产 產|产出 產出|仅 僅|以后 以後|众 衆|会 會|会同 會同|体 體|侧 側|修复 修復|修改 修改|停了 停了|关 關|内 內|内核 內核|写 寫|冲 衝|决 決|准 準|准备 準備|出的 出的|分钟 分鐘|划 劃|列出 列出|则 則|刚 剛|创 創|别 別|别人 別人|别人的 別人的|别到 別到|制卡 製卡|办 辦|务 務|动 動|动向 動向|区 區|单 單|历 歷|历史 歷史|压 壓|发 發|发布 發布|发现 發現|变 變|只在 只在|只读 只讀|台视 臺視|号 號|同一 同一|同一个 同一個|同一個 同一個|同步 同步|后 後|后会 後會|后重 後重|向导 嚮導|听 聽|启 啓|启用并激活 啟用並啟動|哪个 哪個|围 圍|图 圖|图表 圖表|在核 在覈|填了 填了|处 處|处理 處理|备 備|复 復|复制 複製|复原 復原|复核 複覈|复盘 復盤|夹 夾|实 實|对 對|导 導|将 將|层 層|属 屬|属于 屬於|工作台 工作台|带 帶|平台 平台|并 並|并激 並激|并立 並立|并重 並重|库 庫|应 應|废 廢|开 開|开复 開復|弃 棄|归 歸|当 當|当前 當前|录 錄|径 徑|态 態|总 總|恢复 恢復|战 戰|执 執|护 護|报 報|择 擇|指向 指向|捕获 捕獲|换 換|排当 排當|控制 控制|控制卡 控制卡|提炼 提煉|搁 擱|搜索 搜索|数 數|整理 整理|文档 文檔|断 斷|无 無|旧 舊|时 時|时间范围 時間範圍|显 顯|暂 暫|未通过 未通過|本周 本週|机 機|权 權|权限 權限|条 條|来 來|构 構|标 標|标注 標註|栏 欄|核可 核可|核对 覈對|核心 核心|核验 覈驗|桌面 桌面|档 檔|桥 橋|检 檢|概念 概念|模板 模板|沉淀 沉澱|没 沒|流向 流向|测 測|淀 澱|清理 清理|灵 靈|点 點|炼 煉|状 狀|献 獻|环 環|现 現|用于 用於|电 電|界面 界面|番茄钟 番茄鐘|监 監|盖 蓋|盘 盤|目录 目錄|看板 看板|确 確|确定 確定|确定性 確定性|确认 確認|积 積|称 稱|移出 移出|移动端 行動端|笔 筆|筛 篩|签 籤|简 簡|管理 管理|类 類|类型 類型|系统 系統|红 紅|约 約|纲 綱|线 線|组 組|结 結|统 統|继 繼|绪 緒|续 續|维 維|缀 綴|编 編|联 聯|脉 脈|脉冲 脈衝|脑 腦|节 節|范 範|范围 範圍|获 獲|营 營|覆盖 覆蓋|规 規|规划 規劃|视 視|览 覽|觉 覺|计 計|计划 計劃|认 認|记 記|记录 記錄|许 許|设 設|设置文件 設定檔|识 識|识别 識別|诊 診|试 試|询 詢|该 該|详 詳|语 語|误 誤|说 說|请 請|读 讀|调 調|谱 譜|负 負|贡 貢|败 敗|质 質|贴 貼|轨 軌|转 轉|辑 輯|输 輸|输出 輸出|边 邊|过 過|运 運|运营 營運|还 還|这 這|这里 這裏|进 進|连 連|适 適|选 選|里 裏|钟 鍾|链 鏈|链接 鏈接|错 錯|键 鍵|闭 閉|问 問|间 間|队 隊|阶 階|陈 陳|随 隨|面板 面板|页 頁|页面 頁面|项 項|预 預|题 題|风 風|验 驗|齐 齊","t":"保存 儲存|信息 資訊|內核 核心|刷新 重新整理|前綴 字首|剪貼板 剪貼簿|創建 建立|命令行 命令列|啓 啟|啟用並啟動 啟用並啟動|對象 物件|工作台 工作台|平台 平台|復盤 復盤|打開 開啟|插件 外掛|搜索 搜尋|支持 支援|文件 檔案|文件名 檔名|文件夾 資料夾|文檔 文檔|未通過 未通過|查看 檢視|權限 權限|激活 啟用|營運 營運|爲 為|界面 介面|番茄鐘 番茄鐘|發布 發布|衆 眾|行動端 行動端|裏 裡|覈 核|視圖 檢視|設定檔 設定檔|設置 設定|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|面板 面板|項目 專案|類型 類型|默認 預設"}/* crisp-hant:end */;
+const HANT_TABLE = /* crisp-hant:begin */{"fp":"c1a6766e04b71e3f","s":"不属于 不屬於|与 與|专 專|专注 專注|个 個|临 臨|为 爲|义 義|之后 之後|书 書|书签 書籤|于 於|产 產|产出 產出|仅 僅|以后 以後|众 衆|会 會|会同 會同|体 體|侧 側|修复 修復|修改 修改|停了 停了|关 關|内 內|内核 內核|写 寫|冲 衝|决 決|准 準|准备 準備|出的 出的|分钟 分鐘|划 劃|列出 列出|则 則|刚 剛|创 創|别 別|别人 別人|别人的 別人的|别到 別到|制卡 製卡|办 辦|务 務|动 動|动向 動向|区 區|单 單|历 歷|历史 歷史|压 壓|发 發|发布 發布|发现 發現|变 變|只在 只在|只读 只讀|台视 臺視|号 號|同一 同一|同一个 同一個|同一個 同一個|同步 同步|后 後|后会 後會|后重 後重|向导 嚮導|听 聽|启 啓|启用并激活 啟用並啟動|哪个 哪個|围 圍|图 圖|图表 圖表|在核 在覈|填了 填了|处 處|处理 處理|备 備|复 復|复制 複製|复原 復原|复核 複覈|复盘 復盤|夹 夾|实 實|对 對|导 導|将 將|层 層|属 屬|属于 屬於|工作台 工作台|带 帶|平台 平台|并 並|并激 並激|并立 並立|并重 並重|库 庫|应 應|废 廢|开 開|开复 開復|弃 棄|归 歸|当 當|当前 當前|录 錄|径 徑|态 態|总 總|恢复 恢復|战 戰|执 執|护 護|报 報|择 擇|指向 指向|捕获 捕獲|换 換|排当 排當|控制 控制|控制卡 控制卡|提炼 提煉|搁 擱|搜索 搜索|数 數|整理 整理|文档 文檔|断 斷|无 無|旧 舊|时 時|时间范围 時間範圍|显 顯|暂 暫|未通过 未通過|本周 本週|机 機|权 權|权限 權限|条 條|来 來|构 構|标 標|标注 標註|栏 欄|核可 核可|核对 覈對|核心 核心|核验 覈驗|桌面 桌面|档 檔|桥 橋|检 檢|概念 概念|模板 模板|沉淀 沉澱|没 沒|流向 流向|测 測|淀 澱|清理 清理|灵 靈|点 點|炼 煉|状 狀|献 獻|环 環|现 現|用于 用於|电 電|界面 界面|番茄钟 番茄鐘|监 監|盖 蓋|盘 盤|目录 目錄|看板 看板|确 確|确定 確定|确定性 確定性|确认 確認|积 積|称 稱|移出 移出|移动端 行動端|笔 筆|筛 篩|签 籤|简 簡|管理 管理|类 類|类型 類型|系统 系統|红 紅|约 約|纲 綱|线 線|组 組|结 結|统 統|继 繼|绪 緒|续 續|维 維|缀 綴|编 編|联 聯|脉 脈|脉冲 脈衝|脑 腦|节 節|范 範|范围 範圍|获 獲|营 營|装 裝|覆盖 覆蓋|规 規|规划 規劃|视 視|览 覽|觉 覺|计 計|计划 計劃|认 認|记 記|记录 記錄|许 許|设 設|设置文件 設定檔|识 識|识别 識別|诊 診|试 試|询 詢|该 該|详 詳|语 語|误 誤|说 說|请 請|读 讀|调 調|谱 譜|负 負|贡 貢|败 敗|质 質|贴 貼|轨 軌|转 轉|较 較|辑 輯|输 輸|输出 輸出|边 邊|过 過|运 運|运营 營運|还 還|这 這|这里 這裏|进 進|连 連|适 適|选 選|里 裏|钟 鍾|链 鏈|链接 鏈接|错 錯|键 鍵|闭 閉|问 問|间 間|队 隊|阶 階|陈 陳|随 隨|面板 面板|页 頁|页面 頁面|项 項|预 預|题 題|风 風|验 驗|齐 齊","t":"保存 儲存|信息 資訊|內核 核心|刷新 重新整理|前綴 字首|剪貼板 剪貼簿|創建 建立|命令行 命令列|啓 啟|啟用並啟動 啟用並啟動|對象 物件|工作台 工作台|平台 平台|復盤 復盤|打開 開啟|插件 外掛|搜索 搜尋|支持 支援|文件 檔案|文件名 檔名|文件夾 資料夾|文檔 文檔|未通過 未通過|查看 檢視|權限 權限|激活 啟用|營運 營運|爲 為|界面 介面|番茄鐘 番茄鐘|發布 發布|衆 眾|行動端 行動端|裏 裡|覈 核|視圖 檢視|設定檔 設定檔|設置 設定|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|面板 面板|項目 專案|類型 類型|默認 預設"}/* crisp-hant:end */;
 const HANT_CACHE = new Map();
 let hantStages = null;
 
@@ -68,6 +68,35 @@ async function preserveUnreadableData(adapter, dataPath, now = new Date()) {
 
 let execFile = null;
 try { ({ execFile } = require("child_process")); } catch (_) { execFile = null; }
+
+/* Windows 预览：只开放手动刷新快照的两条命令。没有 sh，直接找 Python 3.11+ 运行 Sidecar/tools/anks.py。
+   会移动或改写笔记的命令（route fix、topic、content、sync）在 Windows 真机验收前保持关闭。 */
+const WINDOWS_ANKS_COMMANDS = new Set(["snapshot build", "actions snapshot"]);
+const PYTHON_PROBE = "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)";
+const isWindowsHost = () => typeof process !== "undefined" && process.platform === "win32";
+function windowsPythonCandidates(env = {}, vaultPath = "") {
+  if (env.ANKS_PYTHON) return [[env.ANKS_PYTHON, []]];
+  return [["py", ["-3"]], ["python", []], ["python3", []], [`${vaultPath}\\.venv\\Scripts\\python.exe`, []]];
+}
+async function findWindowsPython(run, env, vaultPath) {
+  for (const [file, prefix] of windowsPythonCandidates(env, vaultPath)) {
+    const ok = await new Promise((resolve) => {
+      try { run(file, [...prefix, "-c", PYTHON_PROBE], { cwd: vaultPath, env, timeout: 15000, windowsHide: true }, (error) => resolve(!error)); } catch (_) { resolve(false); }
+    });
+    if (ok) return [file, prefix];
+  }
+  throw new Error(env.ANKS_PYTHON
+    ? t("ANKS_PYTHON 指向的 Python 不可用，需要 3.11 或更高版本", "ANKS_PYTHON doesn't point to a working Python 3.11 or later")
+    : t("没有找到 Python 3.11 或更高版本。请先安装 Python，再重启 Obsidian", "Python 3.11 or later wasn't found. Install Python, then restart Obsidian"));
+}
+function windowsCommandError(stdout, stderr, fallback) {
+  if (/No module named ['"]fcntl['"]/.test(String(stderr || ""))) return t("库里的 ANKS 工具版本较旧，不支持 Windows。请更新到 2026-12-12 或之后的 Starter 包", "The ANKS tools in this vault are too old for Windows. Update to the Starter package from 2026-12-12 or later");
+  const lines = String(stderr || "").trim().split(/\r?\n/);
+  // Python 的报错原因在 Traceback 最后一行，第一行没有信息。
+  return compactCommandError(stdout, lines[0].startsWith("Traceback") ? lines[lines.length - 1] : stderr, fallback);
+}
+/* 命令不可用时按平台说明原因：Windows 用户本来就在电脑上，不能提示「请在桌面端」。 */
+const cliHint = (windows, mobile) => (isWindowsHost() ? windows : mobile);
 
 const CRISP_LAUNCHPAD_ICON_ID = "crisp-launchpad";
 const CRISP_LAUNCHPAD_ICON_STATIC = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="6.6" stroke="currentColor" stroke-width="1.8" opacity=".5"/><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.5" opacity=".26"/></svg>`;
@@ -894,6 +923,7 @@ class LaunchpadRenderer {
       let label = t("内核就绪", "Kernel ready"), dotCls = "launchpad-dot", hint = t("本机 ANKS 内核可用：快照刷新、内容项目与确定性转化均已开启。", "Local ANKS kernel available: snapshot refresh, content projects and deterministic conversions are on.");
       if (Platform.isMobile) { label = t("移动端只读", "Mobile read-only"); dotCls = "launchpad-dot is-inactive"; hint = t("移动端不跑本地内核命令；速记、行动编辑与 Markdown 读写仍可用。", "Mobile does not run local kernel commands; memos, action editing and Markdown read/write still work."); }
       else if (!caps.hasCli) { label = t("内核缺失", "Kernel missing"); dotCls = "launchpad-dot is-inactive"; hint = t("未找到 Sidecar/bin/anks：刷新快照、新建项目、转为选题等操作已关闭，界面只读现有快照与 Markdown。", "Sidecar/bin/anks not found: refreshing snapshots, creating projects and converting to topics are off. The UI only reads existing snapshots and Markdown."); }
+      else if (isWindowsHost()) { label = t("Windows 预览", "Windows preview"); hint = t("可以手动刷新快照（需要 Python 3.11 或更高版本）；自动整理、环境修复、转为选题和项目校验暂不支持 Windows。", "You can refresh snapshots manually (needs Python 3.11 or later). Auto-organize, repair, converting to topics and project validation aren't supported on Windows yet."); }
       const pill = actions.createDiv({ cls: "launchpad-kernel-pill" });
       pill.setAttribute("aria-label", hint); pill.title = hint;
       pill.createSpan({ cls: dotCls }); pill.createSpan({ text: label });
@@ -937,8 +967,8 @@ class LaunchpadRenderer {
       m.createDiv({ cls: "launchpad-status-metric-label", text: label });
     }
     const actions = strip.createDiv({ cls: "launchpad-actions launchpad-system-status-actions" }), refresh = addButton(actions, t("刷新快照", "Refresh snapshot"), "launchpad-btn is-accent");
-    refresh.disabled = !this.plugin.settings.allowSnapshotRefresh || !this.plugin.canRunAnks();
-    if (!this.plugin.canRunAnks()) refresh.title = t("移动端只读取现有快照，请在桌面端刷新", "Mobile only reads existing snapshots. Refresh on desktop.");
+    refresh.disabled = !this.plugin.settings.allowSnapshotRefresh || !this.plugin.canRefreshSnapshots();
+    if (!this.plugin.canRefreshSnapshots()) refresh.title = t("移动端只读取现有快照，请在桌面端刷新", "Mobile only reads existing snapshots. Refresh on desktop.");
     refresh.addEventListener("click", async () => {
       refresh.disabled = true;
       try { await this.view.plugin.refreshSystemSnapshots(); await this.view.render({ force: true }); }
@@ -946,12 +976,12 @@ class LaunchpadRenderer {
     });
     const repair = addButton(actions, t("环境修复", "Repair environment"));
     repair.disabled = !this.plugin.canRunAnks();
-    if (repair.disabled) repair.title = t("移动端不支持本地 CLI 修复", "Local CLI repair isn't supported on mobile");
+    if (repair.disabled) repair.title = cliHint(t("环境修复暂不支持 Windows", "Repair isn't supported on Windows yet"), t("移动端不支持本地 CLI 修复", "Local CLI repair isn't supported on mobile"));
     repair.addEventListener("click", () => new LaunchpadOnboardingModal(this.app, this.plugin, { repairOnly: true }).open());
 
     if (!health) {
       dot.addClass("is-warning"); title.setText(t("系统快照缺失", "System snapshot missing"));
-      meta.setText(this.plugin.canRunAnks() ? t("运行 `sh Sidecar/bin/anks snapshot build` 后重新打开启动台。", "Run `sh Sidecar/bin/anks snapshot build`, then reopen the launchpad.") : t("移动端只读取现有快照；请在桌面端生成后同步 Vault。", "Mobile only reads existing snapshots; generate one on desktop and sync the vault."));
+      meta.setText(isWindowsHost() ? t("点「刷新快照」生成（需要 Python 3.11 或更高版本）。", "Select Refresh snapshot to generate one (needs Python 3.11 or later).") : this.plugin.canRunAnks() ? t("运行 `sh Sidecar/bin/anks snapshot build` 后重新打开启动台。", "Run `sh Sidecar/bin/anks snapshot build`, then reopen the launchpad.") : t("移动端只读取现有快照；请在桌面端生成后同步 Vault。", "Mobile only reads existing snapshots; generate one on desktop and sync the vault."));
       return;
     }
     const { blocking, operational, informational, age, refreshError, state } = this.healthBannerInfo(health);
@@ -1011,8 +1041,8 @@ class LaunchpadRenderer {
       const age = snapshotAge(snapshot?.generated_at || snapshot), stale = age !== null && age > 24;
       headerActions.createDiv({ cls: `launchpad-badge${stale ? " is-warning" : ""}`, text: `${t("快照", "Snapshot")} · ${snapshotAgeLabel(age)}${stale ? t(" (已陈旧)", " (stale)") : ""}` });
       const refresh = addButton(headerActions, t("刷新行动", "Refresh actions"));
-      refresh.disabled = !this.plugin.settings.allowSnapshotRefresh || !this.plugin.canRunAnks();
-      if (!this.plugin.canRunAnks()) refresh.title = t("快照请在桌面端刷新", "Refresh the snapshot on desktop");
+      refresh.disabled = !this.plugin.settings.allowSnapshotRefresh || !this.plugin.canRefreshSnapshots();
+      if (!this.plugin.canRefreshSnapshots()) refresh.title = t("快照请在桌面端刷新", "Refresh the snapshot on desktop");
       refresh.addEventListener("click", async () => { refresh.disabled = true; try { await this.view.plugin.refreshActionSnapshots(); await this.view.render({ force: true }); } catch (e) { new Notice(`Crisp Launchpad${t("：", ": ")}${e.message || e}`, 8000); refresh.disabled = false; } });
     }
     addButton(headerActions, t("新建行动", "New action")).addEventListener("click", () => this.plugin.openNewAction());
@@ -1377,7 +1407,7 @@ class LaunchpadRenderer {
     const autoOn = this.plugin.settings.autoRouteEnabled && this.plugin.canRunAnks();
     const { actions: ovActs, body: ovBody } = this.card(this.panels.review, "refresh-cw", t("统一复盘", "Unified review"), {
       headerCls: "launchpad-review-header", badgeCls: `launchpad-badge${autoOn ? " is-accent" : ""}`,
-      badge: !this.plugin.canRunAnks() ? t("自动整理仅限电脑", "Auto-organize is desktop only") : this.plugin.settings.autoRouteEnabled ? t("自动整理已开", "Auto-organize on") : t("手动整理", "Manual organize"),
+      badge: !this.plugin.canRunAnks() ? cliHint(t("自动整理暂不支持 Windows", "Auto-organize isn't on Windows yet"), t("自动整理仅限电脑", "Auto-organize is desktop only")) : this.plugin.settings.autoRouteEnabled ? t("自动整理已开", "Auto-organize on") : t("手动整理", "Manual organize"),
     });
     addButton(ovActs, t("预览下一批行动", "Preview next actions"), "launchpad-btn is-primary").addEventListener("click", () => new ReviewActionsModal(this.app, this.plugin, this.view, { pages: this.pages, health: this.snapshots.health, contentProjects }).open());
     addButton(ovActs, t("打开 Tempo", "Open Tempo")).addEventListener("click", () => this.plugin.openActionBoard());
@@ -1836,7 +1866,7 @@ class InboxConversionModal extends Modal {
     run(addButton(actions, t("转为行动", "Turn into action"), "launchpad-btn is-primary"), async () => { await this.plugin.createAction({ text: `处理「${this.page.title || this.page.name}」`, project: "收件箱", link: this.page.path }); await this.plugin.markProcessed(this.page.file); new Notice(t("Crisp Launchpad：已转为行动", "Crisp Launchpad: turned into an action")); await this.plugin.refreshActionSnapshots({ silent: true }); });
     const topicBtn = addButton(actions, t("转为选题", "Turn into topic"), "launchpad-btn is-accent");
     topicBtn.disabled = !this.plugin.canRunAnks();
-    if (topicBtn.disabled) topicBtn.title = t("移动端不支持本地 CLI，请在桌面端转换为选题", "Local CLI isn't supported on mobile. Convert to a topic on desktop.");
+    if (topicBtn.disabled) topicBtn.title = cliHint(t("转为选题暂不支持 Windows", "Converting to a topic isn't supported on Windows yet"), t("移动端不支持本地 CLI，请在桌面端转换为选题", "Local CLI isn't supported on mobile. Convert to a topic on desktop."));
     run(topicBtn, async () => { await this.plugin.convertInboxToTopic(this.page.file); await this.plugin.markProcessed(this.page.file); new Notice(t("Crisp Launchpad：已生成选题卡片", "Crisp Launchpad: topic card created")); await this.view.render(); });
     run(addButton(actions, t("标为已处理", "Mark processed")), async () => { await this.plugin.markProcessed(this.page.file); new Notice(t("Crisp Launchpad：已移出待整理视图", "Crisp Launchpad: removed from the to-sort view")); await this.view.render(); });
   }
@@ -1858,7 +1888,7 @@ class LaunchpadOnboardingModal extends Modal {
     const actions = this.contentEl.createDiv({ cls: "launchpad-modal-actions" }), recheck = addButton(actions, t("重新检查", "Recheck")), repair = addButton(actions, t("一键修复", "Repair"), "launchpad-btn is-primary"), finish = addButton(actions, this.repairOnly ? t("关闭", "Close") : t("完成", "Done"), "launchpad-btn is-accent");
     const canRepair = this.plugin.canRunAnks();
     recheck.disabled = this.busy; repair.disabled = this.busy || !canRepair; finish.disabled = this.busy;
-    if (!canRepair) repair.title = t("移动端只读检查；请在桌面端运行修复", "Read-only check on mobile; run repairs on desktop");
+    if (!canRepair) repair.title = cliHint(t("环境修复暂不支持 Windows，可在系统页刷新快照", "Repair isn't supported on Windows yet. You can refresh snapshots on the System page"), t("移动端只读检查；请在桌面端运行修复", "Read-only check on mobile; run repairs on desktop"));
     recheck.addEventListener("click", () => this.render());
     repair.addEventListener("click", async () => {
       this.busy = true;
@@ -1901,7 +1931,7 @@ class ContentProjectCreateModal extends Modal {
     modalHeader(this.contentEl, "crisp-content-project-modal", t("新建内容项目", "New content project"),
       !this.canCreate ? t("当前工作台没有检测到可用的内容模板和 Profile；请先在 Topic 中配置内容流水线。", "No content template or profile was detected in this workspace. Set up a content pipeline in a topic first.")
         : this.plugin.canRunAnks() ? t(`使用 ${this.topic} / ${this.platform} 模板创建项目，并立即执行 schema 校验。`, `Creates a project from the ${this.topic} / ${this.platform} template and validates the schema right away.`)
-          : t(`使用 ${this.topic} / ${this.platform} 模板创建项目；校验待桌面端执行。`, `Creates a project from the ${this.topic} / ${this.platform} template; validation runs on desktop.`));
+          : cliHint(t(`使用 ${this.topic} / ${this.platform} 模板创建项目；Windows 上暂不自动校验。`, `Creates a project from the ${this.topic} / ${this.platform} template; it isn't validated automatically on Windows yet.`), t(`使用 ${this.topic} / ${this.platform} 模板创建项目；校验待桌面端执行。`, `Creates a project from the ${this.topic} / ${this.platform} template; validation runs on desktop.`)));
     new Setting(this.contentEl).setName(t("项目标题", "Project title")).addText((txt) => txt.setPlaceholder(t("例如：Agent OS 的底层反转", "e.g. The underlying inversion of Agent OS")).onChange((v) => { this.title = v; }));
     new Setting(this.contentEl).setName(t("英文简称", "Short English name")).setDesc(t("用于 content_id，只保留 A-Z / 0-9 / -。", "Used for content_id; only A-Z / 0-9 / - are kept.")).addText((txt) => txt.setPlaceholder("AGENT-OS-SUBSTRATE").onChange((v) => { this.slug = v; }));
     if (this.platform === "wechat") settingDropdown(this.contentEl, t("创作轨道", "Track"), "", [["obsidian", "Obsidian"], ["ai-frontiers", "AI Frontiers"]], this.track, (v) => { this.track = v; });
@@ -1915,7 +1945,7 @@ class ContentProjectCreateModal extends Modal {
         create.disabled = true;
         const created = await this.plugin.withForegroundSync(() => this.plugin.createContentProject({ title: this.title || this.slug, slug: this.slug || this.title, profile: this.profile, track: this.track, topic: this.topic, platform: this.platform, plannedPublishAt: this.plannedPublishAt }));
         noticePublishAction(created.publishAction);
-        new Notice(created.validation.status === "passed" ? t(`Crisp Launchpad：已创建 ${created.contentId} 并通过校验`, `Crisp Launchpad: created ${created.contentId} and it passed validation`) : created.validation.status === "desktop-required" ? t(`Crisp Launchpad：已创建 ${created.contentId}，校验待桌面端执行`, `Crisp Launchpad: created ${created.contentId}; validation runs on desktop`) : t(`Crisp Launchpad：已创建 ${created.contentId}，仍有流水线校验待办`, `Crisp Launchpad: created ${created.contentId}; pipeline validation still has to-dos`), 8000);
+        new Notice(created.validation.status === "passed" ? t(`Crisp Launchpad：已创建 ${created.contentId} 并通过校验`, `Crisp Launchpad: created ${created.contentId} and it passed validation`) : created.validation.status === "desktop-required" ? cliHint(t(`Crisp Launchpad：已创建 ${created.contentId}，Windows 上暂不自动校验`, `Crisp Launchpad: created ${created.contentId}; not validated automatically on Windows yet`), t(`Crisp Launchpad：已创建 ${created.contentId}，校验待桌面端执行`, `Crisp Launchpad: created ${created.contentId}; validation runs on desktop`)) : t(`Crisp Launchpad：已创建 ${created.contentId}，仍有流水线校验待办`, `Crisp Launchpad: created ${created.contentId}; pipeline validation still has to-dos`), 8000);
         this.close(); await this.view.render();
       } catch (e) { new Notice(`Crisp Launchpad${t("：", ": ")}${e.message || e}`, 8000); create.disabled = false; }
     });
@@ -1963,7 +1993,7 @@ class CrispLaunchpadSettingTab extends PluginSettingTab {
     const toggle = (n, d, k, fn) => new Setting(this.containerEl).setName(n).setDesc(d).addToggle((tg) => tg.setValue(this.plugin.settings[k]).onChange(fn));
     toggle(t("启动时打开启动台", "Open launchpad on startup"), t("Obsidian 启动后自动打开原生启动台视图。", "Open the native launchpad view automatically when Obsidian starts."), "openOnStartup", async (v) => { this.plugin.settings.openOnStartup = v; await this.plugin.saveSettings(); });
     toggle(t("允许一键刷新快照", "Allow one-click snapshot refresh"), t("只执行 Vault 内固定的 Sidecar/bin/anks 命令；关闭后界面只读取现有快照。", "Only runs the fixed Sidecar/bin/anks commands in the vault. When off, the UI only reads existing snapshots."), "allowSnapshotRefresh", async (v) => { this.plugin.settings.allowSnapshotRefresh = v; await this.plugin.saveSettings(); this.plugin.refreshViews(); });
-    toggle(t("启用自动路由与状态同步", "Enable auto routing and status sync"), t("监听 Topics/ 和 Core/ 变更：只在路由真正处理的路径上执行 route fix --min-confidence 1（路由忽略的前缀如 content-projects/、Core/System/ 只重建快照），不启用 Core promotion。移动端不可用。", "Watches changes in Topics/ and Core/. Runs route fix --min-confidence 1 only on paths the router actually handles (prefixes the router ignores, such as content-projects/ and Core/System/, only rebuild snapshots). Core promotion stays off. Not available on mobile."), "autoRouteEnabled", (v) => this.plugin.setAutoRouteEnabled(v));
+    toggle(t("启用自动路由与状态同步", "Enable auto routing and status sync"), t("监听 Topics/ 和 Core/ 变更：只在路由真正处理的路径上执行 route fix --min-confidence 1（路由忽略的前缀如 content-projects/、Core/System/ 只重建快照），不启用 Core promotion。移动端和 Windows 不可用。", "Watches changes in Topics/ and Core/. Runs route fix --min-confidence 1 only on paths the router actually handles (prefixes the router ignores, such as content-projects/ and Core/System/, only rebuild snapshots). Core promotion stays off. Not available on mobile or Windows."), "autoRouteEnabled", (v) => this.plugin.setAutoRouteEnabled(v));
     toggle(t("启动时打开侧栏面板", "Open sidebar panel on startup"), t("在右侧栏打开「Crisp 行动面板」，把今天 / 速记 / 新建行动 / 收藏收进同一个入口。", "Opens Crisp Action Panel in the right sidebar, with today, memos, new actions and bookmarks in one place."), "panelOnStartup", async (v) => { this.plugin.settings.panelOnStartup = v === true; await this.plugin.saveSettings(); if (v === true) await this.plugin.activatePanelView(); });
     new Setting(this.containerEl).setName(t("重新运行启动向导", "Run setup again")).setDesc(t("重新检查 ANKS CLI 和快照状态。", "Recheck the ANKS CLI and snapshot status.")).addButton((b) => b.setButtonText(t("运行向导", "Run setup")).onClick(() => new LaunchpadOnboardingModal(this.app, this.plugin).open()));
   }
@@ -2140,7 +2170,9 @@ class CrispLaunchpadPlugin extends Plugin {
 
   async loadSettings() { const s = await this.loadData(); await this.protectUnreadableData(s); this.settings = Object.assign({}, DEFAULT_SETTINGS, s); }
   async saveSettings() { try { await this.saveData(this.settings); } catch (e) { new Notice(t(`Crisp Launchpad：设置未保存，${e.message || e}`, `Crisp Launchpad: settings not saved, ${e.message || e}`), 8000); throw e; } }
-  canRunAnks() { return !Platform.isMobile && typeof execFile === "function" && Boolean(this.app.vault.adapter.getBasePath?.()) && !(typeof process !== "undefined" && process.platform === "win32"); }
+  canRunAnks() { return !Platform.isMobile && typeof execFile === "function" && Boolean(this.app.vault.adapter.getBasePath?.()) && !isWindowsHost(); }
+  // 手动刷新快照比完整命令行多放行 Windows（预览）。静默刷新和自动整理仍看 canRunAnks。
+  canRefreshSnapshots() { return this.canRunAnks() || (isWindowsHost() && !Platform.isMobile && typeof execFile === "function" && Boolean(this.app.vault.adapter.getBasePath?.())); }
 
   async setAutoRouteEnabled(value) {
     if (value === true && !this.canRunAnks()) {
@@ -2266,7 +2298,7 @@ class CrispLaunchpadPlugin extends Plugin {
   }
 
   async runSnapshotRefresh(comps, args, okMsg, options = {}) {
-    if (!this.canRunAnks()) { if (options.silent) { this.refreshViews(); return false; } throw new Error(t("当前环境不支持本地 ANKS CLI", "Local ANKS CLI isn't supported in this environment")); }
+    if (!(options.silent ? this.canRunAnks() : this.canRefreshSnapshots())) { if (options.silent) { this.refreshViews(); return false; } throw new Error(t("当前环境不支持本地 ANKS CLI", "Local ANKS CLI isn't supported in this environment")); }
     if (!this.settings.allowSnapshotRefresh) { if (options.silent) { this.refreshViews(); return false; } throw new Error(t("一键刷新已在设置中关闭", "One-click refresh is turned off in settings")); }
     for (const c of comps) recordAutoSyncAttempt(this, c);
     try { await this.runAnks(args); for (const c of comps) recordAutoSyncSuccess(this, c); if (!options.silent) new Notice(okMsg); this.refreshViews(); return true; }
@@ -2344,7 +2376,7 @@ class CrispLaunchpadPlugin extends Plugin {
 
   async convertInboxToTopic(file) {
     if (!(file instanceof TFile)) throw new Error(t("原文不存在", "Source note doesn't exist"));
-    if (!this.canRunAnks()) throw new Error(t("当前环境不支持本地 ANKS CLI，请在桌面端转换选题", "Local ANKS CLI isn't supported here. Convert to a topic on desktop."));
+    if (!this.canRunAnks()) throw new Error(cliHint(t("转为选题暂不支持 Windows", "Converting to a topic isn't supported on Windows yet"), t("当前环境不支持本地 ANKS CLI，请在桌面端转换选题", "Local ANKS CLI isn't supported here. Convert to a topic on desktop.")));
     const topic = strictTopicFromPath(file.path);
     if (!topic) throw new Error(t("原文不属于 Topics/，不能转换为该 Topic 的选题", "The note isn't under Topics/, so it can't be turned into a topic card"));
     await this.runAnks(["topic", "--input", file.path, "--topic", topic, "--write"]);
@@ -2618,15 +2650,25 @@ class CrispLaunchpadPlugin extends Plugin {
   }
 
   async repairEnvironment() {
-    if (!this.canRunAnks()) throw new Error(t("移动端不支持本地 CLI 修复", "Local CLI repair isn't supported on mobile"));
+    if (!this.canRunAnks()) throw new Error(cliHint(t("环境修复暂不支持 Windows", "Repair isn't supported on Windows yet"), t("移动端不支持本地 CLI 修复", "Local CLI repair isn't supported on mobile")));
     await this.runAnks(["sync", "update"]); await this.runAnks(["snapshot", "build"]); await this.runAnks(["actions", "snapshot"]);
     this.invalidateCaches(); this.settings.hasCompletedOnboarding = true; await this.saveSettings(); this.refreshViews();
   }
   async completeOnboarding() { this.settings.hasCompletedOnboarding = true; await this.saveSettings(); }
 
+  async runAnksOnWindows(args, run = execFile) {
+    if (!this.canRefreshSnapshots() || !WINDOWS_ANKS_COMMANDS.has(args.join(" "))) throw new Error(t("这项操作暂不支持 Windows", "This action isn't supported on Windows yet"));
+    const vaultPath = this.app.vault.adapter.getBasePath(), env = { ...process.env, PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8" };
+    const [file, prefix] = await findWindowsPython(run, env, vaultPath);
+    return new Promise((resolve, reject) => {
+      run(file, [...prefix, "Sidecar/tools/anks.py", ...args], { cwd: vaultPath, timeout: 180000, maxBuffer: 1024 * 1024 * 8, env, windowsHide: true },
+        (error, stdout, stderr) => (error ? reject(new Error(windowsCommandError(stdout, stderr, error.message || String(error)))) : resolve(stdout)));
+    });
+  }
+
   async runAnks(args) {
+    if (isWindowsHost()) return this.runAnksOnWindows(args);
     if (!this.canRunAnks()) throw new Error(Platform.isMobile ? t("移动端不支持本地 ANKS CLI", "Local ANKS CLI isn't supported on mobile") : t("当前环境不支持本地 ANKS CLI", "Local ANKS CLI isn't supported in this environment"));
-    if (typeof process !== "undefined" && process.platform === "win32") throw new Error(t("当前一键刷新仅支持 macOS / POSIX 环境", "One-click refresh only supports macOS / POSIX environments"));
     const vaultPath = this.app.vault.adapter.getBasePath?.(), processEnv = typeof process !== "undefined" ? process.env || {} : {};
     const envPath = ["/opt/homebrew/bin", "/usr/local/bin", processEnv.HOME ? `${processEnv.HOME}/.local/bin` : "", processEnv.PATH].filter(Boolean).join(":");
     return new Promise((resolve, reject) => {
@@ -2645,7 +2687,7 @@ Object.assign(module.exports, {
   KPI_DEFINITIONS, primaryTopic, resolveKpiTarget, launchpadProfile, LAUNCHPAD_PROFILES, WORKSPACE_MODES,
   LaunchpadRenderer, actionItemMeta, upcomingDeadlines, dueCountdownLabel, daysBetweenKeys, dueDaysLeft, dueTone,
   publishCountdown, contentPublishSourceId, msUntilNextDay, DEADLINE_WINDOW_DAYS, buildStageBuckets,
-  collectPages, compactCommandError, contentProjectArticle, contentProjectId, contentProjectLabel,
+  collectPages, compactCommandError, windowsPythonCandidates, windowsCommandError, contentProjectArticle, contentProjectId, contentProjectLabel,
   publishedOutputPages, contentSlug, buildInboxNote, eventBridgeKind, contentIndexTopicForPath,
   controlCardProjectForPath, isGeneratedControlCard, buildControlCardFromYaml, controlCardMatchesYaml,
   parseRouterIgnorePrefixes, setRouterIgnorePrefixes, ROUTER_IGNORE_PREFIXES, ROUTING_RULES_PATH,
