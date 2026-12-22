@@ -100,6 +100,14 @@ test("today's actions show their start time, or 今天 when none is set", () => 
   assert.equal(api.actionItemMeta(from({ startTime: "08:00", bucket: "anytime" }), T), "随时");
 });
 
+// 失败模式：还没整理的行动显示「随时」，和真正的随时行动混在「接下来」里分不清。
+test("inbox actions say 收件箱 unless they have a due date", () => {
+  const T = "2026-12-22";
+  assert.equal(api.actionItemMeta({ bucket: "inbox", due: "" }, T), "收件箱");
+  assert.equal(api.actionItemMeta({ bucket: "inbox", due: "2026-12-23" }, T), "明天截止");
+  assert.equal(api.actionItemMeta({ bucket: "anytime", due: "" }, T), "随时");
+});
+
 test("due tone: overdue is its own tone, today to 3 days is soon, later is plain", () => {
   assert.equal(api.dueTone(-1), "is-overdue");
   assert.equal(api.dueTone(0), "is-soon");

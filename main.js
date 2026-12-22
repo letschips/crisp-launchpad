@@ -615,7 +615,7 @@ function sortUpcoming(tasks, today = dateKey(new Date())) {
   return tasks.map((task) => { const start = startDaysLeft(task, today); return { task, start, days: start ?? dueDaysLeft(task, today) ?? Infinity }; })
     .sort((a, b) => (a.days === b.days ? Number(a.start !== null) - Number(b.start !== null) : a.days - b.days)).map(({ task }) => task);
 }
-const actionItemMeta = (item, today = dateKey(new Date())) => { const s = startDaysLeft(item, today); if (s !== null) return startCountdownLabel(s); const d = dueDaysLeft(item, today); return d !== null ? dueCountdownLabel(d) : item?.due ? item.due.slice(5) : item?.bucket === "waiting" ? t("等待", "Waiting") : item?.bucket === "today" ? item.startTime || t("今天", "Today") : t("随时", "Anytime"); };
+const actionItemMeta = (item, today = dateKey(new Date())) => { const s = startDaysLeft(item, today); if (s !== null) return startCountdownLabel(s); const d = dueDaysLeft(item, today); return d !== null ? dueCountdownLabel(d) : item?.due ? item.due.slice(5) : item?.bucket === "waiting" ? t("等待", "Waiting") : item?.bucket === "today" ? item.startTime || t("今天", "Today") : item?.bucket === "inbox" ? t("收件箱", "Inbox") : t("随时", "Anytime"); };
 function renderActionMeta(parent, item) {
   const days = startDaysLeft(item) === null ? dueDaysLeft(item) : null, el = parent.createSpan({ cls: days === null ? "" : `launchpad-action-due ${dueTone(days)}`.trim(), text: actionItemMeta(item) });
   if (days !== null) el.setAttribute("title", t(`截止 ${item.due}`, `Due ${item.due}`));
