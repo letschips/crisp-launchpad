@@ -348,7 +348,7 @@ function tempoSummaryToAction(item) {
     id: `tempo:${textOr(item?.id)}`, tempoId: textOr(item?.id), source: "tempo",
     title: textOr(item?.title, t("未命名行动", "Untitled action")), done,
     due: isDateKey(item?.dueDate) ? item.dueDate : "", scheduled: isDateKey(item?.focusDate) ? item.focusDate : "",
-    start: isDateKey(item?.startDate) ? item.startDate : "", created: "", time: "",
+    start: isDateKey(item?.startDate) ? item.startDate : "", startTime: /^([01]\d|2[0-3]):[0-5]\d$/.test(textOr(item?.startTime)) ? item.startTime : "", created: "", time: "",
     doneAt: done && Number(item?.completedAt) ? dateKey(new Date(Number(item.completedAt))) : "",
     waiting: item?.bucket === "waiting", tags: [], project: textOr(item?.projectTitle),
     sourceId: textOr(item?.sourceId), bucket: textOr(item?.bucket, "anytime"),
@@ -615,7 +615,7 @@ function sortUpcoming(tasks, today = dateKey(new Date())) {
   return tasks.map((task) => { const start = startDaysLeft(task, today); return { task, start, days: start ?? dueDaysLeft(task, today) ?? Infinity }; })
     .sort((a, b) => (a.days === b.days ? Number(a.start !== null) - Number(b.start !== null) : a.days - b.days)).map(({ task }) => task);
 }
-const actionItemMeta = (item, today = dateKey(new Date())) => { const s = startDaysLeft(item, today); if (s !== null) return startCountdownLabel(s); const d = dueDaysLeft(item, today); return d !== null ? dueCountdownLabel(d) : item?.due ? item.due.slice(5) : item?.bucket === "waiting" ? t("等待", "Waiting") : t("随时", "Anytime"); };
+const actionItemMeta = (item, today = dateKey(new Date())) => { const s = startDaysLeft(item, today); if (s !== null) return startCountdownLabel(s); const d = dueDaysLeft(item, today); return d !== null ? dueCountdownLabel(d) : item?.due ? item.due.slice(5) : item?.bucket === "waiting" ? t("等待", "Waiting") : item?.bucket === "today" ? item.startTime || t("今天", "Today") : t("随时", "Anytime"); };
 function renderActionMeta(parent, item) {
   const days = startDaysLeft(item) === null ? dueDaysLeft(item) : null, el = parent.createSpan({ cls: days === null ? "" : `launchpad-action-due ${dueTone(days)}`.trim(), text: actionItemMeta(item) });
   if (days !== null) el.setAttribute("title", t(`截止 ${item.due}`, `Due ${item.due}`));
@@ -1592,7 +1592,7 @@ class CrispLaunchpadView extends ItemView {
       actions, health, content, index, profileId, caps: this.plugin.lastCapabilities, pagesLen: pages.length,
       todayKey, usesTempo: this.plugin.usesTempo(), err: textOr(this.plugin.autoSyncLastError),
       allowRefresh: this.plugin.settings.allowSnapshotRefresh, autoRoute: this.plugin.settings.autoRouteEnabled,
-      tasksSig: (tasks || []).map((t) => `${t.id}|${t.title}|${t.bucket}|${t.start}|${t.due}|${t.done}|${t.project}`).join("\n"),
+      tasksSig: (tasks || []).map((t) => `${t.id}|${t.title}|${t.bucket}|${t.start}|${t.startTime}|${t.due}|${t.done}|${t.project}`).join("\n"),
       sigKey: `${signals?.pulse?.score}|${signals?.pulse?.streak}|${signals?.pulse?.memos?.pending}|${signals?.memoBacklog?.pending}|${signals?.memoBacklog?.days}|${signals?.completed}|${signals?.recent?.streak}|${(signals?.recent?.days || []).map((d) => `${d.date}:${d.recorded}:${d.active}:${d.score}:${d.focusMinutes}:${d.tasksCompleted}`).join(",")}`,
       crispKey: `${crispPlugins?.checkedAt}|${(crispPlugins?.items || []).map((i) => `${i.id}:${i.version}:${i.latest}:${i.enabled}:${i.licensed}:${i.missing.length}`).join(",")}`,
     };

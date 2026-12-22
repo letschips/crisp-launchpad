@@ -90,6 +90,16 @@ test("upcoming actions sort by the nearest of start and due date, and the label 
   assert.deepEqual(sorted.map((i) => api.actionItemMeta(i, T)), ["明天截止", "明天开始", "明天开始", "2 天后开始", "还剩 3 天", "还剩 6 天", "还剩 150 天"]);
 });
 
+// 失败模式：今天的行动显示「随时」，连 Tempo 里排了 08:00 的也一样。
+test("today's actions show their start time, or 今天 when none is set", () => {
+  const T = "2026-12-22", from = (extra) => api.tempoSummaryToAction({ id: "a", title: "a", status: "todo", bucket: "today", focusDate: T, ...extra });
+  assert.equal(api.actionItemMeta(from({ startTime: "08:00" }), T), "08:00");
+  assert.equal(api.actionItemMeta(from({}), T), "今天", "旧版 Tempo 不传时间");
+  assert.equal(api.actionItemMeta(from({ startTime: "25:99" }), T), "今天");
+  assert.equal(api.actionItemMeta(from({ startTime: "08:00", dueDate: T }), T), "今天截止", "截止优先");
+  assert.equal(api.actionItemMeta(from({ startTime: "08:00", bucket: "anytime" }), T), "随时");
+});
+
 test("due tone: overdue is its own tone, today to 3 days is soon, later is plain", () => {
   assert.equal(api.dueTone(-1), "is-overdue");
   assert.equal(api.dueTone(0), "is-soon");
