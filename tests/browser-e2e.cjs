@@ -126,5 +126,19 @@ const results=[];let browser;
    await page.screenshot({path:path.join(out,`today-destinations-${width}.png`)});
   }
  });
+ await check('new content project: live ID, IME and failed create keep the form, Enter creates once',async()=>{
+  await page.evaluate(()=>{const p=fixture.plugin;window.made=[];window.failMake=true;p.lastCapabilities={perTopic:{demo:{profiles:{wechat:['deep-essay','custom-kind']}}}};p.canRunAnks=()=>true;p.tempoApi=()=>({});
+   p.createContentProject=async o=>{made.push(o);if(failMake)throw Error('disk full');return{contentId:'X',validation:{status:'passed'},publishAction:{status:'none'}};};
+   new ContentProjectCreateModal(fixture.app,p,{render:async()=>{window.rendered=1;}},{topic:'demo',platform:'wechat'}).open();});
+  const m=page.locator('.launchpad-slip');const title=m.getByLabel('项目标题');await page.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='项目标题');
+  await title.fill('新的标题');assert.match(await m.locator('.launchpad-slip-note').first().innerText(),/WECHAT-\d{8}-CONTENT/);
+  await m.getByLabel('英文简称').fill('agent os');assert.match(await m.locator('.launchpad-slip-note').first().innerText(),/WECHAT-\d{8}-AGENT-OS/);
+  await m.getByLabel('计划发布日',{exact:true}).fill('2027-01-08');assert.match(await m.innerText(),/Tempo 里会建一条/);
+  assert.equal(await m.getByRole('radiogroup',{name:'创作轨道'}).getAttribute('aria-label'),null);await m.getByRole('radio',{name:'custom kind'}).check();await m.getByRole('radio',{name:'AI Frontiers'}).check();
+  await title.evaluate(x=>x.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',isComposing:true,bubbles:true})));assert.equal(await page.evaluate(()=>made.length),0);
+  await title.press('Enter');await page.waitForFunction(()=>made.length===1&&!document.querySelector('.launchpad-slip-ok').disabled);assert.equal(await title.inputValue(),'新的标题');
+  await page.evaluate(()=>{failMake=false;});await title.press('Enter');await m.waitFor({state:'detached'});
+  assert.deepEqual(await page.evaluate(()=>[made.length,made[1],rendered]),[2,{title:'新的标题',slug:'agent os',profile:'custom-kind',track:'ai-frontiers',topic:'demo',platform:'wechat',plannedPublishAt:'2027-01-08'},1]);
+ });
  await browser.close();fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({time:new Date().toISOString(),results},null,2));console.log(JSON.stringify(results,null,2));if(results.some(r=>!r.pass))process.exitCode=1;
 })().catch(async e=>{console.error(e);await browser?.close();process.exitCode=1;});

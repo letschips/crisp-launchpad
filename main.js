@@ -18,7 +18,7 @@ const UI_LANGUAGE = (() => {
 })();
 const UI_ZH = /^zh\b/i.test(UI_LANGUAGE);
 const UI_HANT = UI_ZH && /^zh[-_](tw|hk|mo|hant)\b/i.test(UI_LANGUAGE);
-const HANT_TABLE = /* crisp-hant:begin */{"fp":"cef153a12dabd7cc","s":"不属于 不屬於|与 與|专 專|专注 專注|个 個|临 臨|为 爲|义 義|之后 之後|书 書|书签 書籤|于 於|产 產|产出 產出|仅 僅|以后 以後|众 衆|会 會|会同 會同|体 體|侧 側|修复 修復|修改 修改|停了 停了|关 關|内 內|内核 內核|写 寫|冲 衝|决 決|准 準|准备 準備|出的 出的|分钟 分鐘|划 劃|列出 列出|则 則|刚 剛|创 創|别 別|别人 別人|别人的 別人的|别到 別到|制卡 製卡|办 辦|务 務|动 動|动向 動向|区 區|单 單|历 歷|历史 歷史|压 壓|发 發|发布 發布|发现 發現|变 變|只在 只在|只读 只讀|台视 臺視|号 號|同一 同一|同一个 同一個|同一個 同一個|同步 同步|后 後|后会 後會|后重 後重|向导 嚮導|听 聽|启 啓|启用并激活 啟用並啟動|哪个 哪個|围 圍|图 圖|图表 圖表|在核 在覈|填了 填了|处 處|处理 處理|备 備|复 復|复制 複製|复原 復原|复核 複覈|复盘 復盤|天后 天后|夹 夾|实 實|对 對|导 導|将 將|层 層|属 屬|属于 屬於|工作台 工作台|带 帶|平台 平台|并 並|并激 並激|并立 並立|并重 並重|库 庫|应 應|废 廢|开 開|开复 開復|弃 棄|归 歸|当 當|当前 當前|录 錄|径 徑|态 態|总 總|恢复 恢復|战 戰|执 執|护 護|报 報|择 擇|指向 指向|捕获 捕獲|换 換|排当 排當|控制 控制|控制卡 控制卡|提炼 提煉|搁 擱|搜索 搜索|数 數|整理 整理|文档 文檔|断 斷|无 無|旧 舊|时 時|时间范围 時間範圍|显 顯|暂 暫|未通过 未通過|本周 本週|机 機|权 權|权限 權限|条 條|来 來|构 構|标 標|标注 標註|栏 欄|核可 核可|核对 覈對|核心 核心|核验 覈驗|桌面 桌面|档 檔|桥 橋|检 檢|概念 概念|模板 模板|沉淀 沉澱|没 沒|流向 流向|测 測|淀 澱|清理 清理|灵 靈|点 點|炼 煉|状 狀|献 獻|环 環|现 現|用于 用於|电 電|界面 界面|番茄钟 番茄鐘|监 監|盖 蓋|盘 盤|目录 目錄|看板 看板|确 確|确定 確定|确定性 確定性|确认 確認|积 積|称 稱|移出 移出|移动端 行動端|笔 筆|筛 篩|签 籤|简 簡|管理 管理|类 類|类型 類型|系统 系統|红 紅|约 約|纲 綱|线 線|组 組|结 結|统 統|继 繼|绪 緒|续 續|维 維|缀 綴|编 編|联 聯|脉 脈|脉冲 脈衝|脑 腦|节 節|范 範|范围 範圍|获 獲|营 營|装 裝|覆盖 覆蓋|规 規|规划 規劃|视 視|览 覽|觉 覺|计 計|计划 計劃|认 認|记 記|记录 記錄|许 許|设 設|设置文件 設定檔|识 識|识别 識別|诊 診|试 試|询 詢|该 該|详 詳|语 語|误 誤|说 說|请 請|读 讀|调 調|谱 譜|负 負|贡 貢|败 敗|质 質|贴 貼|轨 軌|转 轉|较 較|辑 輯|输 輸|输出 輸出|边 邊|过 過|运 運|运营 營運|还 還|这 這|这里 這裏|进 進|连 連|适 適|选 選|里 裏|钟 鍾|链 鏈|链接 鏈接|错 錯|键 鍵|闭 閉|问 問|间 間|队 隊|阶 階|陈 陳|随 隨|面板 面板|页 頁|页面 頁面|项 項|预 預|题 題|风 風|验 驗|齐 齊","t":"保存 儲存|信息 資訊|內核 核心|刷新 重新整理|前綴 字首|剪貼板 剪貼簿|創建 建立|命令行 命令列|啓 啟|啟用並啟動 啟用並啟動|對象 物件|工作台 工作台|平台 平台|復盤 復盤|打開 開啟|插件 外掛|搜索 搜尋|支持 支援|文件 檔案|文件名 檔名|文件夾 資料夾|文檔 文檔|未通過 未通過|查看 檢視|權限 權限|激活 啟用|營運 營運|爲 為|界面 介面|番茄鐘 番茄鐘|發布 發布|衆 眾|行動端 行動端|裏 裡|覈 核|視圖 檢視|設定檔 設定檔|設置 設定|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|面板 面板|項目 專案|類型 類型|默認 預設"}/* crisp-hant:end */;
+const HANT_TABLE = /* crisp-hant:begin */{"fp":"ecf9d71e3bd5f7f9","s":"不属于 不屬於|与 與|专 專|专注 專注|个 個|临 臨|为 爲|义 義|之后 之後|书 書|书签 書籤|于 於|产 產|产出 產出|仅 僅|以后 以後|众 衆|会 會|会同 會同|体 體|侧 側|修复 修復|修改 修改|停了 停了|关 關|内 內|内核 內核|写 寫|冲 衝|决 決|准 準|准备 準備|出的 出的|分钟 分鐘|划 劃|列出 列出|则 則|刚 剛|创 創|别 別|别人 別人|别人的 別人的|别到 別到|制卡 製卡|办 辦|务 務|动 動|动向 動向|区 區|单 單|历 歷|历史 歷史|压 壓|发 發|发布 發布|发现 發現|变 變|只在 只在|只读 只讀|台视 臺視|号 號|同一 同一|同一个 同一個|同一個 同一個|同步 同步|后 後|后会 後會|后重 後重|向导 嚮導|听 聽|启 啓|启用并激活 啟用並啟動|哪个 哪個|围 圍|图 圖|图表 圖表|在核 在覈|填了 填了|处 處|处理 處理|备 備|复 復|复制 複製|复原 復原|复核 複覈|复盘 復盤|天后 天后|夹 夾|实 實|对 對|导 導|将 將|属 屬|属于 屬於|工作台 工作台|带 帶|平台 平台|并 並|并激 並激|并重 並重|库 庫|应 應|废 廢|开 開|开复 開復|弃 棄|弹 彈|归 歸|当 當|当前 當前|录 錄|径 徑|态 態|总 總|恢复 恢復|战 戰|执 執|护 護|报 報|择 擇|指向 指向|捕获 捕獲|换 換|排当 排當|控制 控制|控制卡 控制卡|提炼 提煉|搁 擱|搜索 搜索|数 數|整理 整理|文档 文檔|断 斷|无 無|旧 舊|时 時|时间范围 時間範圍|显 顯|暂 暫|未通过 未通過|本周 本週|机 機|权 權|权限 權限|条 條|来 來|构 構|标 標|标注 標註|栏 欄|核可 核可|核对 覈對|核心 核心|核验 覈驗|桌面 桌面|档 檔|桥 橋|检 檢|概念 概念|模板 模板|沉淀 沉澱|没 沒|流向 流向|测 測|淀 澱|清理 清理|灵 靈|点 點|炼 煉|状 狀|献 獻|环 環|现 現|用于 用於|电 電|界面 界面|番茄钟 番茄鐘|监 監|盖 蓋|盘 盤|目录 目錄|看板 看板|确 確|确定 確定|确定性 確定性|确认 確認|积 積|称 稱|移出 移出|移动端 行動端|笔 筆|筛 篩|签 籤|简 簡|管理 管理|类 類|类型 類型|系统 系統|红 紅|约 約|纲 綱|线 線|组 組|结 結|统 統|继 繼|绪 緒|续 續|维 維|缀 綴|编 編|联 聯|脉 脈|脉冲 脈衝|脑 腦|节 節|范 範|范围 範圍|获 獲|营 營|装 裝|覆盖 覆蓋|规 規|规划 規劃|视 視|览 覽|觉 覺|计 計|计划 計劃|认 認|让 讓|讯 訊|记 記|记录 記錄|许 許|论 論|设 設|设置文件 設定檔|识 識|识别 識別|诊 診|试 試|询 詢|该 該|详 詳|语 語|误 誤|说 說|请 請|读 讀|调 調|谱 譜|负 負|贡 貢|败 敗|质 質|贴 貼|轨 軌|转 轉|较 較|辑 輯|输 輸|输出 輸出|边 邊|过 過|运 運|运营 營運|还 還|这 這|这里 這裏|进 進|连 連|适 適|选 選|里 裏|钟 鍾|链 鏈|链接 鏈接|错 錯|键 鍵|长 長|闭 閉|问 問|间 間|队 隊|阶 階|陈 陳|随 隨|面板 面板|页 頁|页面 頁面|项 項|预 預|题 題|风 風|验 驗|齐 齊","t":"保存 儲存|信息 資訊|內核 核心|刷新 重新整理|前綴 字首|剪貼板 剪貼簿|創建 建立|命令行 命令列|啓 啟|啟用並啟動 啟用並啟動|對象 物件|工作台 工作台|平台 平台|復盤 復盤|打開 開啟|插件 外掛|搜索 搜尋|支持 支援|數字 數字|文件 檔案|文件名 檔名|文件夾 資料夾|文檔 文檔|未通過 未通過|查看 檢視|權限 權限|激活 啟用|營運 營運|爲 為|界面 介面|番茄鐘 番茄鐘|發布 發布|衆 眾|行動端 行動端|裏 裡|覈 核|視圖 檢視|設定檔 設定檔|設置 設定|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|面板 面板|項目 專案|類型 類型|默認 預設"}/* crisp-hant:end */;
 const HANT_CACHE = new Map();
 let hantStages = null;
 
@@ -1931,6 +1931,32 @@ function noticePublishAction(action) {
   if (msg) new Notice(`Crisp Launchpad：${msg}`, 8000);
 }
 
+/* 手帐纸样的弹窗：手画的图标和标题线，底下一排按键提示和按钮。外壳仍是 Obsidian 的 */
+const SLIP_MARK = {
+  sheet: ["M5.200 3.500C8.500 3.300 11.500 3.400 14.300 3.300 15.900 4.800 17.500 6.400 19 8.100 19.100 12.200 18.900 16.500 18.800 20.600 14.300 20.500 9.700 20.800 5.300 20.500 5.100 14.800 5.400 9.200 5.200 3.500Z", "M14.200 3.600C14.100 5.200 14.200 6.700 14.300 8.200 15.800 8.300 17.300 8.200 18.700 8.200", "M8.300 12.300C10.700 12.100 13.200 12.300 15.600 12.200", "M8.400 16.200C10 16.100 11.700 16.300 13.200 16.100"],
+  tag: ["M3.700 4.100C7 3.700 9.700 3.900 12.300 4.200 15 6.700 17.700 9.500 20.300 12.300 17.800 15.200 15.300 17.700 12.500 20.200 9.500 17.500 6.600 14.700 3.900 11.900 3.600 9.300 3.500 6.700 3.700 4.100Z", "M8.100 7C6.500 7 6.400 9.400 8 9.400 9.700 9.400 9.700 7 8.100 7"],
+  calendar: ["M4 5.600C9 5.200 15 5.500 20 5.300 19.800 10 20.100 15.500 19.900 20.200 15 20.500 9 20.200 4.200 20.400 4.400 15.500 3.900 10.500 4 5.600Z", "M4.200 10C9.500 9.700 14.500 10 19.800 9.800", "M8.200 3.200C8.100 4.700 8.200 6 8.200 7.300", "M15.800 3.100C15.900 4.600 15.700 5.900 15.800 7.200"]
+};
+const PROFILE_LABEL = {
+  "short-essay": t("短稿", "Short essay"), "standard-essay": t("常规长文", "Standard essay"), "deep-essay": t("方法论长文", "Deep essay"),
+  "flash-news": t("快讯", "Flash news"), "image-post": t("贴图", "Image post"), "release-analysis": t("发布解读", "Release analysis"),
+};
+function paperSlip(modal, title, hints) {
+  const { contentEl, modalEl, titleEl } = modal, doc = contentEl.ownerDocument, NS = "http://www.w3.org/2000/svg";
+  const draw = (cls, box, paths) => {
+    const svg = doc.createElementNS(NS, "svg");
+    for (const [k, v] of [["class", cls], ["viewBox", box], ["preserveAspectRatio", "none"], ["aria-hidden", "true"]]) svg.setAttribute(k, v);
+    for (const d of paths) svg.appendChild(doc.createElementNS(NS, "path")).setAttribute("d", d);
+    return svg;
+  };
+  const sketch = (name) => draw("launchpad-slip-mark", "0 0 24 24", SLIP_MARK[name]);
+  modalEl.addClass("launchpad-slip"); modal.setTitle(title); titleEl.prepend(sketch("sheet"));
+  contentEl.appendChild(draw("launchpad-slip-rule", "0 0 490 5", ["M1 3C80 1.500 160 3.800 245 2.300 330 1.200 410 3.600 489 2.200"]));
+  const main = contentEl.createDiv({ cls: "launchpad-slip-main" }), foot = contentEl.createDiv({ cls: "launchpad-slip-foot" }), tips = foot.createDiv({ cls: "launchpad-slip-tips" });
+  for (const [key, text] of hints) { const tip = tips.createEl("span"); tip.createEl("kbd", { text: key }); tip.createEl("span", { text }); }
+  return { main, foot, sketch };
+}
+
 class ContentProjectCreateModal extends Modal {
   constructor(app, plugin, view, context = {}) {
     super(app); this.plugin = plugin; this.view = view;
@@ -1941,18 +1967,52 @@ class ContentProjectCreateModal extends Modal {
     this.title = ""; this.slug = ""; this.profile = this.profileOptions[0] || ""; this.track = this.platform === "wechat" ? "obsidian" : ""; this.plannedPublishAt = "";
   }
   onOpen() {
-    modalHeader(this.contentEl, "crisp-content-project-modal", t("新建内容项目", "New content project"),
-      !this.canCreate ? t("当前工作台没有检测到可用的内容模板和 Profile；请先在 Topic 中配置内容流水线。", "No content template or profile was detected in this workspace. Set up a content pipeline in a topic first.")
-        : this.plugin.canRunAnks() ? t(`使用 ${this.topic} / ${this.platform} 模板创建项目，并立即执行 schema 校验。`, `Creates a project from the ${this.topic} / ${this.platform} template and validates the schema right away.`)
-          : cliHint(t(`使用 ${this.topic} / ${this.platform} 模板创建项目；Windows 上暂不自动校验。`, `Creates a project from the ${this.topic} / ${this.platform} template; it isn't validated automatically on Windows yet.`), t(`使用 ${this.topic} / ${this.platform} 模板创建项目；校验待桌面端执行。`, `Creates a project from the ${this.topic} / ${this.platform} template; validation runs on desktop.`)));
-    new Setting(this.contentEl).setName(t("项目标题", "Project title")).addText((txt) => txt.setPlaceholder(t("例如：Agent OS 的底层反转", "e.g. The underlying inversion of Agent OS")).onChange((v) => { this.title = v; }));
-    new Setting(this.contentEl).setName(t("英文简称", "Short English name")).setDesc(t("用于 content_id，只保留 A-Z / 0-9 / -。", "Used for content_id; only A-Z / 0-9 / - are kept.")).addText((txt) => txt.setPlaceholder("AGENT-OS-SUBSTRATE").onChange((v) => { this.slug = v; }));
-    if (this.platform === "wechat") settingDropdown(this.contentEl, t("创作轨道", "Track"), "", [["obsidian", "Obsidian"], ["ai-frontiers", "AI Frontiers"]], this.track, (v) => { this.track = v; });
-    if (this.profileOptions.length) settingDropdown(this.contentEl, t("模板类型", "Template type"), "", this.profileOptions.map((p) => [p, p.replace(/-/g, " ")]), this.profile, (v) => { this.profile = v; });
-    else this.contentEl.createDiv({ cls: "launchpad-empty-tip", text: t("此模板尚未提供 profiles/*.yaml，无法创建项目。", "This template has no profiles/*.yaml, so no project can be created.") });
-    addPlannedPublishSetting(this.contentEl, this.plugin, "", (v) => { this.plannedPublishAt = v; });
-    const create = addButton(this.contentEl.createDiv({ cls: "launchpad-modal-actions" }), t("创建项目", "Create project"), "launchpad-btn is-primary");
-    create.disabled = !this.canCreate;
+    const title = t("新建内容项目", "New content project");
+    if (!this.canCreate) {
+      const { main } = paperSlip(this, title, [["Esc", t("关闭", "Close")]]);
+      main.createEl("p", { text: this.topic && this.platform ? t("此模板尚未提供 profiles/*.yaml，无法创建项目。", "This template has no profiles/*.yaml, so no project can be created.") : t("当前工作台没有检测到可用的内容模板和 Profile；请先在 Topic 中配置内容流水线。", "No content template or profile was detected in this workspace. Set up a content pipeline in a topic first.") });
+      return;
+    }
+    const { main, foot, sketch } = paperSlip(this, title, [["⏎", t("创建", "Create")], ["Esc", t("取消", "Cancel")]]);
+    const field = (parent, cls, label, attr = {}) => parent.createEl("input", { cls: `launchpad-slip-input ${cls}`.trim(), attr: { type: "text", spellcheck: "false", "aria-label": label, ...attr } });
+    const titleIn = field(main, "is-big", t("项目标题", "Project title"), { placeholder: t("项目标题", "Project title") });
+    const row = main.createDiv({ cls: "launchpad-slip-row" }), slugBox = row.createDiv({ cls: "launchpad-slip-field" }), dateBox = row.createDiv({ cls: "launchpad-slip-field" });
+    slugBox.appendChild(sketch("tag"));
+    const slugIn = field(slugBox, "", t("英文简称", "Short English name"), { placeholder: t("英文简称，用于编号", "Short English name, for the ID"), autocapitalize: "characters" });
+    const pick = dateBox.createEl("button", { cls: "launchpad-slip-pick", attr: { type: "button", tabindex: "-1", "aria-label": t("选计划发布日", "Pick a publish date") } });
+    pick.appendChild(sketch("calendar"));
+    const dateIn = field(dateBox, "", t("计划发布日", "Planned publish date"), { type: "date" });
+    pick.addEventListener("click", () => { dateIn.focus(); try { dateIn.showPicker(); } catch { /* 有的系统不让弹，直接改数字也行 */ } });
+    const note = main.createEl("p", { cls: "launchpad-slip-note", attr: { "aria-live": "polite" } });
+    const tell = () => {
+      const id = contentProjectId(contentSlug(this.slug || this.title, "CONTENT"), new Date(), this.platform);
+      const due = !this.plannedPublishAt ? "" : this.plugin.tempoApi() ? t("Tempo 里会建一条「发布」行动", "Adds a \"Publish\" action in Tempo") : t("启用 Crisp Tempo 后会同步成行动", "Syncs to an action once Crisp Tempo is on");
+      dateIn.toggleClass("is-empty", !this.plannedPublishAt);
+      note.empty(); note.createEl("span", { text: t(`编号 ${id}`, `ID ${id}`) }); note.createEl("span", { text: due || t("发布日可不填", "Publish date is optional") });
+    };
+    const choices = (label, options, value, onPick) => {
+      const name = `launchpad-slip-${label}`, box = main.createDiv({ cls: "launchpad-slip-choices", attr: { role: "radiogroup", "aria-labelledby": name } });
+      box.createEl("span", { cls: "launchpad-slip-label", text: label, attr: { id: name } });
+      const list = box.createDiv({ cls: "launchpad-slip-chips" });
+      for (const [v, text] of options) {
+        const chip = list.createEl("label", { cls: "launchpad-slip-chip" }), radio = chip.createEl("input", { attr: { type: "radio", name, value: v } });
+        radio.checked = v === value; radio.addEventListener("change", () => { if (radio.checked) onPick(v); });
+        chip.createEl("span", { text });
+      }
+    };
+    choices(t("模板类型", "Template"), this.profileOptions.map((p) => [p, PROFILE_LABEL[p] || p.replace(/-/g, " ")]), this.profile, (v) => { this.profile = v; });
+    if (this.platform === "wechat") choices(t("创作轨道", "Track"), [["obsidian", "Obsidian"], ["ai-frontiers", "AI Frontiers"]], this.track, (v) => { this.track = v; });
+    if (!this.plugin.canRunAnks()) main.createEl("p", { cls: "launchpad-slip-note", text: cliHint(t("Windows 上暂不自动校验。", "It isn't validated automatically on Windows yet."), t("校验待桌面端执行。", "Validation runs later on desktop.")) });
+    titleIn.addEventListener("input", () => { this.title = titleIn.value; tell(); });
+    slugIn.addEventListener("input", () => { this.slug = slugIn.value; tell(); });
+    dateIn.addEventListener("input", () => { this.plannedPublishAt = dateIn.value; tell(); });
+    tell();
+    const create = foot.createEl("button", { cls: "launchpad-slip-ok", text: t("创建项目", "Create project"), attr: { type: "button" } });
+    this.contentEl.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || e.isComposing || e.keyCode === 229 || e.target.tagName === "BUTTON") return;
+      e.preventDefault(); if (!e.repeat && !create.disabled) create.click();
+    });
+    window.setTimeout(() => titleIn.focus(), 0);
     create.addEventListener("click", async () => {
       try {
         create.disabled = true;

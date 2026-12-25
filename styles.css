@@ -591,6 +591,72 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
   .crisp-launchpad-view .launchpad-footer-caption { grid-column: 1 / -1; grid-row: 2; text-align: left; }
 }
 
+/* --- Paper slip --- */
+/* 手帐纸样的小弹窗。半透明外观的片段用 !important 改所有弹窗和输入框，要叠几层类名才压得过 */
+.launchpad-slip {
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ps-note: #fdf8ea; --ps-ink: #2b2c33; --ps-mute: #756c5e; --ps-red: #b8402e; --ps-blue: #2f6076;
+  --ps-line: rgb(60 44 20 / 24%); --ps-hover: rgb(120 84 30 / 9%);
+  --ps-hand: "ZiYuQingMeiYingBi", "HanziPen SC", "Kaiti SC", KaiTi, "Segoe Print", cursive;
+}
+.theme-dark .launchpad-slip {
+  --ps-note: #3a352c; --ps-ink: #e2dccf; --ps-mute: #a79f8f; --ps-red: #e8806c; --ps-blue: #9cc3d2;
+  --ps-line: rgb(255 236 205 / 20%); --ps-hover: rgb(255 255 255 / 8%);
+}
+.modal.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip { background: var(--grain) 0 0 / 180px, var(--ps-note) !important; color: var(--ps-ink); font: 20px/1.5 var(--ps-hand); }
+body:not(.is-phone) .modal.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip { width: min(540px, 92vw); min-height: 0; padding: 0; border: 0 !important; border-radius: 4px 12px 6px 10px; box-shadow: 0 0 0 .5px rgb(60 44 20 / 28%), -2px 4px 5px rgb(50 38 20 / 22%), -14px 26px 50px rgb(30 24 14 / 34%) !important; }
+body.theme-dark:not(.is-phone) .modal.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip { box-shadow: 0 0 0 .5px rgb(255 236 205 / 16%), -14px 26px 50px rgb(0 0 0 / 50%) !important; }
+body:not(.is-phone) .launchpad-slip.launchpad-slip .modal-header { height: auto; margin: 0; padding: 17px 56px 11px 26px; }
+.launchpad-slip.launchpad-slip .modal-title { display: flex; align-items: center; gap: 11px; min-width: 0; margin: 0; font: 400 25px/1.4 var(--ps-hand); color: var(--ps-ink); overflow-wrap: anywhere; }
+.launchpad-slip svg:is(.launchpad-slip-mark, .launchpad-slip-rule) { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.launchpad-slip .launchpad-slip-mark { width: 27px; height: 27px; color: var(--ps-red); }
+body:not(.is-phone) .launchpad-slip.launchpad-slip :is(.modal-close-button, .modal-header-button) { top: 19px; inset-inline-end: 17px; color: var(--ps-mute); }
+.launchpad-slip.launchpad-slip .modal-content { font: inherit; color: inherit; }
+.launchpad-slip .launchpad-slip-rule { display: block; width: calc(100% - 48px); height: 5px; margin: 0 24px; color: var(--ps-line); }
+.launchpad-slip-main { padding: 16px 26px 18px; }
+.launchpad-slip-main p { margin: 0; overflow-wrap: anywhere; }
+.launchpad-slip-foot { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 12px 22px 16px 26px; border-top: 1px dashed var(--ps-line); background: var(--grain) 0 0 / 180px, var(--ps-note); }
+.launchpad-slip-tips { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-inline-end: auto; font-size: 17px; color: var(--ps-mute); }
+.launchpad-slip-tips kbd { margin: 0 5px 0 0; padding: 1px 5px; border: 0; border-radius: 4px; background: none; box-shadow: inset 0 0 0 1px var(--ps-line); font: 13px/1.4 -apple-system, "Segoe UI", sans-serif; color: inherit; }
+.launchpad-slip.launchpad-slip.launchpad-slip .launchpad-slip-foot button { height: auto; min-height: 0; padding: 8px 12px 9px; border: 0; border-radius: 6px 9px 5px 8px; background: none; box-shadow: none; font: 20px/1.15 var(--ps-hand); color: inherit; white-space: nowrap; cursor: pointer; }
+.launchpad-slip.launchpad-slip.launchpad-slip .launchpad-slip-foot button:hover { background: var(--ps-hover); }
+.launchpad-slip.launchpad-slip.launchpad-slip .launchpad-slip-foot button.launchpad-slip-ok { padding: 8px 20px 9px; border-radius: 9px 12px 8px 13px; background: var(--ps-ink); color: var(--ps-note); }
+.launchpad-slip.launchpad-slip.launchpad-slip .launchpad-slip-foot button.launchpad-slip-ok:hover { background: color-mix(in srgb, var(--ps-ink) 86%, var(--ps-note)); }
+.launchpad-slip.launchpad-slip.launchpad-slip .launchpad-slip-foot button:disabled { opacity: .55; cursor: default; }
+.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip .launchpad-slip-foot button:focus-visible { outline: 2px solid var(--ps-blue) !important; outline-offset: 1px; }
+/* 手指操作时不提按键，按钮放大 */
+@media (max-width: 540px) { .launchpad-slip-tips { display: none; } }
+@media (pointer: coarse) { .launchpad-slip-tips { display: none; } .launchpad-slip.launchpad-slip.launchpad-slip .launchpad-slip-foot button { min-height: 44px; } }
+.is-phone .modal.launchpad-slip.launchpad-slip .modal-content { padding: 0; }
+.is-phone .launchpad-slip.launchpad-slip .modal-header { height: auto; }
+.is-phone .launchpad-slip.launchpad-slip .modal-title { padding-inline-end: 44px; white-space: normal; text-align: start; }
+.is-phone .launchpad-slip-foot { padding-bottom: calc(16px + var(--safe-area-inset-bottom, 0px)); }
+
+.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip .launchpad-slip-input.launchpad-slip-input { width: 100%; min-width: 0; height: auto; margin: 0; padding: 0 2px; border: 0 !important; border-radius: 0; outline: none !important; background: none !important; box-shadow: none !important; font: inherit; color: inherit; caret-color: var(--ps-red); }
+.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip .launchpad-slip-input.is-big.is-big { height: 52px; box-shadow: inset 0 -1.8px 0 var(--ps-line) !important; font-size: 29px; }
+.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip .launchpad-slip-input.is-big.is-big:focus { box-shadow: inset 0 -1.8px 0 var(--ps-red) !important; }
+.launchpad-slip .launchpad-slip-input::placeholder { color: var(--ps-mute); opacity: .85; }
+.launchpad-slip-row { display: grid; grid-template-columns: minmax(0, 1fr) 196px; gap: 22px; margin-top: 16px; }
+.launchpad-slip-field { display: flex; align-items: center; gap: 9px; min-width: 0; height: 44px; box-shadow: inset 0 -1px 0 var(--ps-line); font-size: 22px; }
+.launchpad-slip-field:focus-within { box-shadow: inset 0 -1.8px 0 var(--ps-red); }
+.launchpad-slip-field .launchpad-slip-mark { display: block; width: 21px; height: 21px; color: var(--ps-blue); }
+.launchpad-slip.launchpad-slip.launchpad-slip button.launchpad-slip-pick { height: auto; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; cursor: pointer; }
+.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip.launchpad-slip .launchpad-slip-input.launchpad-slip-input.is-empty:not(:focus) { color: var(--ps-mute); }
+.launchpad-slip-field input::-webkit-calendar-picker-indicator { display: none; }
+.launchpad-slip-main p.launchpad-slip-note { display: flex; flex-direction: column; margin-top: 9px; font-size: 17px; color: var(--ps-mute); }
+.launchpad-slip-note > span { min-width: 0; }
+.launchpad-slip-choices { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; margin-top: 14px; }
+.launchpad-slip-label { padding-top: 4px; font-size: 18px; color: var(--ps-mute); }
+.launchpad-slip-chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.launchpad-slip-chip { position: relative; cursor: pointer; }
+.launchpad-slip-chip > span { display: block; padding: 4px 12px 5px; border-radius: 48% 52% 44% 56% / 55% 46% 54% 45%; font-size: 20px; line-height: 1.3; white-space: nowrap; }
+.launchpad-slip-chip:hover > span { background: var(--ps-hover); }
+.launchpad-slip.launchpad-slip.launchpad-slip .launchpad-slip-chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.launchpad-slip-chip > input:checked + span { background: color-mix(in srgb, var(--ps-blue) 24%, transparent); }
+.launchpad-slip-chip > input:focus-visible + span { outline: 2px solid var(--ps-blue); outline-offset: 1px; }
+@media (max-width: 540px) { .launchpad-slip-row { grid-template-columns: minmax(0, 1fr); gap: 8px; } .launchpad-slip-choices { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+@media (pointer: coarse) { .launchpad-slip-chip > span { padding: 9px 14px 10px; } }
+
 /* --- Modals & Onboarding --- */
 :is(.crisp-launchpad-quick-modal, .crisp-launchpad-convert-modal, .crisp-launchpad-onboarding-modal, .crisp-content-project-modal) { --lp-modal-accent: var(--interactive-accent, #6b84bf); }
 :is(.crisp-launchpad-quick-modal, .crisp-launchpad-convert-modal, .crisp-launchpad-onboarding-modal, .crisp-content-project-modal) h2 { margin-top: 0; }
