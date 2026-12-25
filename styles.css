@@ -237,7 +237,7 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
   min-height: 0 !important; height: auto !important; padding: 2px 7px !important;
   border: 1px solid var(--background-modifier-border) !important; border-radius: 6px !important;
   background: var(--background-primary) !important; color: var(--text-muted) !important;
-  box-shadow: none !important; font-size: 10px !important;
+  box-shadow: none !important; font-size: 11px !important;
 }
 .crisp-launchpad-view button.launchpad-list-more { align-self: center; margin-top: 8px; }
 
@@ -276,11 +276,11 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 .crisp-launchpad-view .launchpad-status-dot.is-error { background: var(--color-red); box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
 .crisp-launchpad-view .launchpad-status-copy { min-width: 0; }
 .crisp-launchpad-view .launchpad-status-title { font-size: 12px; font-weight: 600; color: var(--text-normal); line-height: 1.3; }
-.crisp-launchpad-view .launchpad-status-meta { font-size: 10px; color: var(--text-faint); line-height: 1.45; margin-top: 1px; }
+.crisp-launchpad-view .launchpad-status-meta { font-size: 11px; color: var(--text-faint); line-height: 1.45; margin-top: 1px; }
 .crisp-launchpad-view .launchpad-system-status-metrics { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
 .crisp-launchpad-view .launchpad-status-metric { display: flex; flex-direction: column; align-items: flex-end; min-width: 56px; }
 .crisp-launchpad-view .launchpad-status-metric-value { font-size: 14px; font-weight: 700; line-height: 1.15; color: var(--text-normal); font-variant-numeric: tabular-nums; }
-.crisp-launchpad-view .launchpad-status-metric-label { font-size: 9px; color: var(--text-faint); white-space: nowrap; }
+.crisp-launchpad-view .launchpad-status-metric-label { font-size: 11px; color: var(--text-faint); white-space: nowrap; }
 .crisp-launchpad-view .launchpad-system-status-actions { flex-shrink: 0; }
 
 .crisp-launchpad-view .launchpad-system-drawer { display: block; }
@@ -530,8 +530,8 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 .crisp-launchpad-view .launchpad-nav-name span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .crisp-launchpad-view .launchpad-nav-name svg { width: 14px; height: 14px; stroke: var(--crisp-accent); stroke-width: 2; fill: none; }
 .crisp-launchpad-view .launchpad-nav-desc {
-  font-size: 10px; line-height: 1.45; color: var(--text-faint);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 29px; text-wrap: balance;
+  font-size: 11px; line-height: 1.45; color: var(--text-faint);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 32px; text-wrap: balance;
 }
 
 .crisp-launchpad-view .launchpad-footer {
@@ -720,14 +720,14 @@ body.is-mobile .crisp-launchpad-quick-modal .launchpad-quick-content-setting tex
 .crisp-panel-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--crisp-space-sm); }
 .crisp-panel-stat { padding: var(--crisp-space-sm); border: 1px solid var(--crisp-border); border-radius: var(--crisp-radius); background: var(--crisp-surface-soft); }
 .crisp-panel-stat-value { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.crisp-panel-stat-label { margin-top: 2px; color: var(--text-faint); font-size: 10px; }
+.crisp-panel-stat-label { margin-top: 2px; color: var(--text-faint); font-size: 11px; }
 .crisp-panel-section-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--crisp-space-sm); color: var(--text-muted); font-size: 11px; font-weight: 600; }
 .crisp-panel-list { display: flex; flex-direction: column; gap: var(--crisp-space-sm); }
 .crisp-panel-task { display: flex; align-items: flex-start; gap: var(--crisp-space-sm); padding: var(--crisp-space-sm); border: 1px solid var(--crisp-border); border-radius: var(--crisp-radius); background: var(--crisp-surface-soft); cursor: pointer; transition: border-color var(--crisp-dur-fast) var(--crisp-ease); }
 .crisp-panel-task:hover { border-color: color-mix(in srgb, var(--crisp-accent) 40%, var(--crisp-border)); }
 .crisp-panel-task-body { min-width: 0; flex: 1; }
 .crisp-panel-task-title { font-size: 12px; line-height: 1.45; word-break: break-word; }
-.crisp-panel-task-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; color: var(--text-faint); font-size: 10px; font-variant-numeric: tabular-nums; }
+.crisp-panel-task-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; color: var(--text-faint); font-size: 11px; font-variant-numeric: tabular-nums; }
 .crisp-panel-deadlines .crisp-panel-task,
 .crisp-panel-task:has(> .crisp-panel-countdown) { align-items: center; }
 .crisp-panel-countdown { flex-shrink: 0; padding: 2px 8px; border-radius: 999px; background: var(--background-modifier-hover); color: var(--text-muted); font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -739,7 +739,7 @@ body.is-mobile .crisp-launchpad-quick-modal .launchpad-quick-content-setting tex
 .crisp-panel-bookmark { display: flex; align-items: center; justify-content: space-between; gap: var(--crisp-space-sm); padding: 7px 8px; border-radius: var(--crisp-radius-sm); cursor: pointer; transition: background-color var(--crisp-dur-fast) var(--crisp-ease); }
 .crisp-panel-bookmark:hover { background: var(--crisp-surface-soft); }
 .crisp-panel-bookmark-title { min-width: 0; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
-.crisp-panel-bookmark-kind { flex-shrink: 0; color: var(--text-faint); font-size: 10px; }
+.crisp-panel-bookmark-kind { flex-shrink: 0; color: var(--text-faint); font-size: 11px; }
 .crisp-panel-tabs { display: flex; gap: var(--crisp-space-xs); margin-bottom: var(--crisp-space-sm); }
 .crisp-panel-tab {
   flex: 1; padding: 6px 4px; border: 1px solid var(--crisp-border); border-radius: var(--crisp-radius-pill);
@@ -752,7 +752,7 @@ body.is-mobile .crisp-launchpad-quick-modal .launchpad-quick-content-setting tex
 .crisp-panel-type { flex: 1; padding: 4px 6px; border: 1px solid var(--crisp-border); border-radius: var(--crisp-radius-sm); background: var(--crisp-surface-soft); color: var(--text-muted); font-size: 11px; cursor: pointer; }
 .crisp-panel-type.is-active { border-color: var(--crisp-accent); background: color-mix(in srgb, var(--crisp-accent) 12%, transparent); color: var(--text-normal); }
 .crisp-panel-capture-input { width: 100%; min-height: 76px; padding: var(--crisp-space-sm); border: 1px solid var(--crisp-border); border-radius: var(--crisp-radius); background: var(--crisp-surface-soft); color: var(--text-normal); font-family: inherit; font-size: 12px; line-height: 1.5; resize: vertical; }
-.crisp-panel-capture-hint { margin: var(--crisp-space-sm) 0; color: var(--text-faint); font-size: 10px; word-break: break-all; }
+.crisp-panel-capture-hint { margin: var(--crisp-space-sm) 0; color: var(--text-faint); font-size: 11px; word-break: break-all; }
 .crisp-launchpad-panel-view button.launchpad-btn { min-height: 32px; height: auto; padding: var(--crisp-space-xs) var(--crisp-space); border-radius: var(--crisp-radius); font-size: 12px; font-weight: 500; cursor: pointer; }
 .crisp-launchpad-panel-view button.launchpad-btn:hover { background: var(--background-modifier-hover); }
 .crisp-launchpad-panel-view :is(button.launchpad-btn, button.crisp-panel-type) { background: var(--background-primary) !important; color: var(--text-normal) !important; box-shadow: none !important; border: 1px solid var(--background-modifier-border); }
