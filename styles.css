@@ -10,8 +10,8 @@
 .crisp-launchpad-view,
 .crisp-launchpad-panel-view {
   --crisp-accent: var(--interactive-accent, #6b84bf);
-  --crisp-surface: var(--background-primary);
-  --crisp-surface-soft: var(--background-secondary);
+  --crisp-surface: var(--crisp-skin-surface, var(--background-primary));
+  --crisp-surface-soft: var(--crisp-skin-surface-soft, var(--background-secondary));
   --crisp-border: var(--background-modifier-border);
   --crisp-radius-sm: 6px;
   --crisp-radius: 8px;
@@ -45,8 +45,8 @@
 .crisp-launchpad-view::-webkit-scrollbar { display: none; }
 
 body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpad-view {
-  --crisp-surface: color-mix(in srgb, var(--background-primary) 82%, transparent);
-  --crisp-surface-soft: color-mix(in srgb, var(--background-secondary) 72%, transparent);
+  --crisp-surface: var(--crisp-skin-surface, color-mix(in srgb, var(--background-primary) 82%, transparent));
+  --crisp-surface-soft: var(--crisp-skin-surface-soft, color-mix(in srgb, var(--background-secondary) 72%, transparent));
   background: transparent !important;
 }
 
@@ -243,7 +243,7 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 .crisp-launchpad-view button.launchpad-row-action {
   min-height: 0 !important; height: auto !important; padding: 2px 7px !important;
   border: 1px solid var(--background-modifier-border) !important; border-radius: 6px !important;
-  background: var(--background-primary) !important; color: var(--text-muted) !important;
+  background: var(--crisp-skin-surface, var(--background-primary)) !important; color: var(--text-muted) !important;
   box-shadow: none !important; font-size: 11px !important;
 }
 .crisp-launchpad-view button.launchpad-list-more { align-self: center; margin-top: 8px; }
