@@ -26,6 +26,12 @@
   --crisp-dur: 160ms;
   --crisp-ease: cubic-bezier(0.2, 0.6, 0.35, 1);
   --crisp-glass-rim: rgba(255, 255, 255, 0.55);
+  /* Small text: the theme's faintest grey and raw status colours are too light on light papers. */
+  --crisp-text-faint: color-mix(in oklab, var(--text-faint) 55%, var(--text-normal));
+  --crisp-text-warning: color-mix(in oklab, var(--text-warning, #d97706) 50%, var(--text-normal));
+  --crisp-text-orange: color-mix(in oklab, var(--color-orange) 50%, var(--text-normal));
+  --crisp-text-error: color-mix(in oklab, var(--text-error) 55%, var(--text-normal));
+  --crisp-text-red: color-mix(in oklab, var(--color-red) 55%, var(--text-normal));
 }
 
 .crisp-launchpad-view {
@@ -254,7 +260,7 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
   border-color: color-mix(in srgb, var(--crisp-accent) 32%, transparent);
 }
 .launchpad-badge.is-warning {
-  color: var(--text-warning, #d97706);
+  color: var(--crisp-text-warning, var(--text-warning, #d97706));
   border-color: color-mix(in srgb, var(--text-warning, #d97706) 32%, transparent);
   background: color-mix(in srgb, var(--text-warning, #d97706) 12%, transparent);
 }
@@ -264,7 +270,7 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
   background: color-mix(in srgb, var(--text-normal) 6%, transparent); color: var(--text-muted);
 }
 .crisp-launchpad-view .launchpad-card-title .launchpad-badge.is-warning {
-  color: var(--color-orange); background: color-mix(in srgb, var(--color-orange) 14%, transparent);
+  color: var(--crisp-text-orange, var(--color-orange)); background: color-mix(in srgb, var(--color-orange) 14%, transparent);
 }
 
 /* --- System Status & Drawer --- */
@@ -277,11 +283,11 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 .crisp-launchpad-view .launchpad-status-dot.is-error { background: var(--color-red); box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
 .crisp-launchpad-view .launchpad-status-copy { min-width: 0; }
 .crisp-launchpad-view .launchpad-status-title { font-size: 12px; font-weight: 600; color: var(--text-normal); line-height: 1.3; }
-.crisp-launchpad-view .launchpad-status-meta { font-size: 11px; color: var(--text-faint); line-height: 1.45; margin-top: 1px; }
+.crisp-launchpad-view .launchpad-status-meta { font-size: 11px; color: var(--crisp-text-faint, var(--text-faint)); line-height: 1.45; margin-top: 1px; }
 .crisp-launchpad-view .launchpad-system-status-metrics { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
 .crisp-launchpad-view .launchpad-status-metric { display: flex; flex-direction: column; align-items: flex-end; min-width: 56px; }
 .crisp-launchpad-view .launchpad-status-metric-value { font-size: 14px; font-weight: 700; line-height: 1.15; color: var(--text-normal); font-variant-numeric: tabular-nums; }
-.crisp-launchpad-view .launchpad-status-metric-label { font-size: 11px; color: var(--text-faint); white-space: nowrap; }
+.crisp-launchpad-view .launchpad-status-metric-label { font-size: 11px; color: var(--crisp-text-faint, var(--text-faint)); white-space: nowrap; }
 .crisp-launchpad-view .launchpad-system-status-actions { flex-shrink: 0; }
 
 .crisp-launchpad-view .launchpad-system-drawer { display: block; }
@@ -332,12 +338,12 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 }
 .crisp-launchpad-view .launchpad-breakdown-row:last-child { border-bottom: none; }
 .crisp-launchpad-view .launchpad-breakdown-row:hover { background: var(--background-modifier-hover); }
-.crisp-launchpad-view .launchpad-breakdown-row.is-empty { justify-content: center; text-align: center; cursor: default; padding: 20px 8px; color: var(--text-faint); font-size: 12px; line-height: 1.6; }
+.crisp-launchpad-view .launchpad-breakdown-row.is-empty { justify-content: center; text-align: center; cursor: default; padding: 20px 8px; color: var(--crisp-text-faint, var(--text-faint)); font-size: 12px; line-height: 1.6; }
 .crisp-launchpad-view .launchpad-breakdown-row.is-empty:hover { background: transparent; }
 
 .crisp-launchpad-view .launchpad-row-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
 .crisp-launchpad-view .launchpad-row-title { font-size: 13px; color: var(--text-normal); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400; transition: opacity 0.15s ease, text-decoration 0.15s ease; }
-.crisp-launchpad-view .launchpad-row-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 11px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.crisp-launchpad-view .launchpad-row-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 11px; color: var(--crisp-text-faint, var(--text-faint)); font-variant-numeric: tabular-nums; }
 .crisp-launchpad-view .launchpad-inbox-card .launchpad-row-right { flex-shrink: 0; }
 .crisp-launchpad-view .launchpad-action-group-buttons { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -354,11 +360,11 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 .crisp-launchpad-view .launchpad-action-list.is-single-column { max-height: 380px; overflow-y: auto; }
 .crisp-launchpad-view .launchpad-action-list .is-empty { min-height: 48px; padding: 12px; }
 .crisp-launchpad-view .launchpad-action-item { padding-inline: 4px; }
-.crisp-launchpad-view .launchpad-action-note { padding: 2px 4px 4px; color: var(--text-faint); font-size: 12px; }
-.crisp-launchpad-view .launchpad-action-status { color: var(--text-faint); font-size: 11px; line-height: 1.5; }
+.crisp-launchpad-view .launchpad-action-note { padding: 2px 4px 4px; color: var(--crisp-text-faint, var(--text-faint)); font-size: 12px; }
+.crisp-launchpad-view .launchpad-action-status { color: var(--crisp-text-faint, var(--text-faint)); font-size: 11px; line-height: 1.5; }
 .crisp-launchpad-view .launchpad-action-status:empty { display: none; }
-.crisp-launchpad-view .launchpad-action-due.is-soon { color: var(--text-warning, #d99a2b); }
-.crisp-launchpad-view .launchpad-action-due.is-overdue { color: var(--text-error); }
+.crisp-launchpad-view .launchpad-action-due.is-soon { color: var(--crisp-text-warning, var(--text-warning, #d99a2b)); }
+.crisp-launchpad-view .launchpad-action-due.is-overdue { color: var(--crisp-text-error, var(--text-error)); }
 
 .crisp-launchpad-view .launchpad-seg {
   display: inline-flex; flex-wrap: wrap; align-self: flex-start; gap: 2px; padding: 3px; margin: 0;
@@ -377,8 +383,8 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
   background: var(--crisp-surface) !important; color: var(--text-normal) !important;
   border-color: var(--crisp-border) !important; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06) !important;
 }
-.crisp-launchpad-view button.launchpad-seg-btn.is-zero:not([aria-selected="true"]) { color: var(--text-faint) !important; }
-.crisp-launchpad-view .launchpad-seg-count { font-family: var(--font-monospace); font-size: 11.5px; color: var(--text-faint); }
+.crisp-launchpad-view button.launchpad-seg-btn.is-zero:not([aria-selected="true"]) { color: var(--crisp-text-faint, var(--text-faint)) !important; }
+.crisp-launchpad-view .launchpad-seg-count { font-family: var(--font-monospace); font-size: 11.5px; color: var(--crisp-text-faint, var(--text-faint)); }
 .crisp-launchpad-view button.launchpad-seg-btn[aria-selected="true"] .launchpad-seg-count { color: var(--crisp-accent); }
 
 /* --- Today Strip, Judge List & Crisp Tools --- */
@@ -395,7 +401,7 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 .crisp-launchpad-view .launchpad-today-item:hover::before,
 .crisp-launchpad-view .launchpad-today-item:hover + .launchpad-today-item::before { opacity: 0; }
 .crisp-launchpad-view .launchpad-today-value { font-family: var(--font-monospace); font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; color: var(--text-normal); white-space: nowrap; }
-.crisp-launchpad-view .launchpad-today-item.is-warning .launchpad-today-value { color: var(--color-orange); }
+.crisp-launchpad-view .launchpad-today-item.is-warning .launchpad-today-value { color: var(--crisp-text-orange, var(--color-orange)); }
 .crisp-launchpad-view .launchpad-today-unit { margin-left: 3px; font-size: 13px; font-weight: 400; color: var(--text-muted); letter-spacing: 0; }
 .crisp-launchpad-view .launchpad-today-caption { display: flex; align-items: center; gap: 5px; margin-top: 4px; color: var(--text-muted); }
 .crisp-launchpad-view .launchpad-today-caption svg { width: 14px; height: 14px; }
@@ -404,7 +410,7 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 
 .crisp-launchpad-view .launchpad-today-item.is-zero .launchpad-today-value,
 .crisp-launchpad-view .launchpad-kpi-box.is-zero .launchpad-kpi-val,
-.crisp-launchpad-view .launchpad-review-metric.is-zero .launchpad-review-metric-value { color: var(--text-faint); }
+.crisp-launchpad-view .launchpad-review-metric.is-zero .launchpad-review-metric-value { color: var(--crisp-text-faint, var(--text-faint)); }
 
 .crisp-launchpad-view .launchpad-judge-list { display: flex; flex-direction: column; margin: -6px -8px; }
 .crisp-launchpad-view .launchpad-judge-row { display: flex; align-items: center; gap: 14px; padding: 10px 8px; border-radius: 8px; cursor: pointer; transition: background-color var(--crisp-dur-fast) var(--crisp-ease); }
@@ -417,7 +423,7 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 
 .crisp-launchpad-view .launchpad-tool-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px 20px; }
 .crisp-launchpad-view .launchpad-tool-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.crisp-launchpad-view .launchpad-tool-group-label { padding: 0 8px; color: var(--text-faint); font-size: var(--font-ui-smaller); font-weight: var(--font-medium, 500); letter-spacing: 0.04em; }
+.crisp-launchpad-view .launchpad-tool-group-label { padding: 0 8px; color: var(--crisp-text-faint, var(--text-faint)); font-size: var(--font-ui-smaller); font-weight: var(--font-medium, 500); letter-spacing: 0.04em; }
 .crisp-launchpad-view .launchpad-tool-list { display: flex; flex-direction: column; gap: 2px; }
 .crisp-launchpad-view button.launchpad-tool {
   display: flex; align-items: center; justify-content: flex-start; gap: 10px;
@@ -460,9 +466,9 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 .crisp-launchpad-view .launchpad-breakdown-row.launchpad-stage-head:first-child { padding-top: 4px; }
 .crisp-launchpad-view .launchpad-breakdown-row.launchpad-stage-head:hover { background: transparent; }
 .crisp-launchpad-view .launchpad-stage-name { font-size: 13px; font-weight: 600; color: var(--text-normal); }
-.crisp-launchpad-view .launchpad-stage-count { font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
-.crisp-launchpad-view .launchpad-stuck-days { font-family: var(--font-monospace); font-size: 11.5px; color: var(--text-faint); white-space: nowrap; }
-.crisp-launchpad-view .launchpad-stuck-days.is-warning { color: var(--color-orange); }
+.crisp-launchpad-view .launchpad-stage-count { font-size: 12px; color: var(--crisp-text-faint, var(--text-faint)); font-variant-numeric: tabular-nums; }
+.crisp-launchpad-view .launchpad-stuck-days { font-family: var(--font-monospace); font-size: 11.5px; color: var(--crisp-text-faint, var(--text-faint)); white-space: nowrap; }
+.crisp-launchpad-view .launchpad-stuck-days.is-warning { color: var(--crisp-text-orange, var(--color-orange)); }
 .crisp-launchpad-view .launchpad-status-chip { padding: 1px 7px; border-radius: var(--crisp-radius-pill); background: var(--background-modifier-hover); color: var(--text-muted); font-size: 11px; line-height: 1.6; white-space: nowrap; }
 
 @media (hover: hover) {
@@ -480,7 +486,7 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 .crisp-launchpad-view .launchpad-pulse-bar { flex: 1 1 0; min-width: 2px; border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--crisp-accent) 45%, transparent); }
 .crisp-launchpad-view .launchpad-pulse-bar.is-active { background: var(--crisp-accent); }
 .crisp-launchpad-view .launchpad-pulse-bar.is-missing { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--text-normal) 7%, transparent) 0 3px, transparent 3px 6px); }
-.crisp-launchpad-view .launchpad-pulse-axis { display: flex; justify-content: space-between; margin-top: 6px; color: var(--text-faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+.crisp-launchpad-view .launchpad-pulse-axis { display: flex; justify-content: space-between; margin-top: 6px; color: var(--crisp-text-faint, var(--text-faint)); font-size: 11px; font-variant-numeric: tabular-nums; }
 
 .crisp-launchpad-view .launchpad-finding-groups { display: flex; flex-direction: column; margin: -6px -8px; }
 .crisp-launchpad-view .launchpad-finding-group + .launchpad-finding-group { border-top: 1px solid color-mix(in srgb, var(--crisp-border) 60%, transparent); }
@@ -493,8 +499,8 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 .crisp-launchpad-view .launchpad-finding-group-name { flex: 1; min-width: 0; font-size: 13.5px; color: var(--text-normal); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .crisp-launchpad-view .launchpad-finding-group-count { font-family: var(--font-monospace); font-size: 13px; color: var(--text-normal); min-width: 3ch; text-align: right; }
 .crisp-launchpad-view .launchpad-severity { border: 0; }
-.crisp-launchpad-view .launchpad-severity.is-0 { color: var(--color-red); background: color-mix(in srgb, var(--color-red) 12%, transparent); }
-.crisp-launchpad-view .launchpad-severity.is-2 { color: var(--text-faint); }
+.crisp-launchpad-view .launchpad-severity.is-0 { color: var(--crisp-text-red, var(--color-red)); background: color-mix(in srgb, var(--color-red) 12%, transparent); }
+.crisp-launchpad-view .launchpad-severity.is-2 { color: var(--crisp-text-faint, var(--text-faint)); }
 .crisp-launchpad-view .launchpad-finding-group-body { display: none; padding: 0 8px 8px 33px; flex-direction: column; }
 .crisp-launchpad-view .launchpad-finding-group.is-open .launchpad-finding-group-body { display: flex; }
 .launchpad-finding-row { min-width: 0; }
@@ -502,15 +508,15 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 .crisp-launchpad-view .launchpad-finding-group-body .launchpad-row-left { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; }
 .crisp-launchpad-view .launchpad-finding-group-body .launchpad-row-title { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
 .launchpad-finding-path { font-size: var(--font-ui-smaller); color: var(--text-muted); overflow-wrap: anywhere; }
-.crisp-launchpad-view .launchpad-finding-group-body .launchpad-finding-path { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; font-size: 11.5px; color: var(--text-faint); }
+.crisp-launchpad-view .launchpad-finding-group-body .launchpad-finding-path { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; font-size: 11.5px; color: var(--crisp-text-faint, var(--text-faint)); }
 
 .crisp-launchpad-view .launchpad-crisp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); column-gap: 20px; }
 .crisp-launchpad-view .launchpad-crisp-row { display: flex; align-items: center; gap: 8px; min-height: 34px; border-bottom: 1px solid color-mix(in srgb, var(--crisp-border) 45%, transparent); }
 .crisp-launchpad-view .launchpad-crisp-name { font-size: 13px; color: var(--text-normal); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.crisp-launchpad-view .launchpad-crisp-version { font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.crisp-launchpad-view .launchpad-crisp-version { font-size: 12px; color: var(--crisp-text-faint, var(--text-faint)); font-variant-numeric: tabular-nums; }
 .crisp-launchpad-view .launchpad-crisp-tags { display: flex; gap: 4px; margin-left: auto; flex-shrink: 0; }
 .crisp-launchpad-view .launchpad-crisp-tags a.launchpad-badge { text-decoration: none; }
-.crisp-launchpad-view .launchpad-crisp-checked { font-size: 12px; color: var(--text-faint); align-self: center; }
+.crisp-launchpad-view .launchpad-crisp-checked { font-size: 12px; color: var(--crisp-text-faint, var(--text-faint)); align-self: center; }
 
 /* --- Navigation Strip & Footer --- */
 .crisp-launchpad-view .launchpad-nav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
@@ -531,7 +537,7 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 .crisp-launchpad-view .launchpad-nav-name span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .crisp-launchpad-view .launchpad-nav-name svg { width: 14px; height: 14px; stroke: var(--crisp-accent); stroke-width: 2; fill: none; }
 .crisp-launchpad-view .launchpad-nav-desc {
-  font-size: 11px; line-height: 1.45; color: var(--text-faint);
+  font-size: 11px; line-height: 1.45; color: var(--crisp-text-faint, var(--text-faint));
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 32px; text-wrap: balance;
 }
 
@@ -544,8 +550,8 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 .crisp-launchpad-view .launchpad-footer-icon { display: inline-flex; color: var(--crisp-accent); }
 .crisp-launchpad-view .launchpad-footer-icon svg { width: 15px; height: 15px; }
 .crisp-launchpad-view .launchpad-footer-name { color: var(--text-normal); font-weight: 500; }
-.crisp-launchpad-view .launchpad-footer-version { color: var(--text-faint); font-variant-numeric: tabular-nums; }
-.crisp-launchpad-view .launchpad-footer-caption { min-width: 0; text-align: center; color: var(--text-faint); overflow-wrap: anywhere; }
+.crisp-launchpad-view .launchpad-footer-version { color: var(--crisp-text-faint, var(--text-faint)); font-variant-numeric: tabular-nums; }
+.crisp-launchpad-view .launchpad-footer-caption { min-width: 0; text-align: center; color: var(--crisp-text-faint, var(--text-faint)); overflow-wrap: anywhere; }
 .crisp-launchpad-view .launchpad-footer-links { display: flex; gap: 14px; }
 .crisp-launchpad-view button.launchpad-footer-link {
   height: auto !important; min-height: 0 !important; padding: 0 !important;
@@ -717,30 +723,30 @@ body.is-mobile .crisp-launchpad-quick-modal .launchpad-quick-content-setting tex
 .crisp-panel-section { padding: var(--crisp-space); border: 1px solid var(--crisp-border); border-radius: var(--crisp-radius-lg); background: var(--crisp-surface); margin-bottom: var(--crisp-space); }
 .crisp-panel-header { display: flex; flex-direction: column; gap: var(--crisp-space-sm); }
 .crisp-panel-title { display: flex; align-items: center; gap: var(--crisp-space-sm); font-size: 14px; font-weight: 650; }
-.crisp-panel-subtitle { color: var(--text-faint); font-size: 11px; }
+.crisp-panel-subtitle { color: var(--crisp-text-faint, var(--text-faint)); font-size: 11px; }
 .crisp-panel-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--crisp-space-sm); }
 .crisp-panel-stat { padding: var(--crisp-space-sm); border: 1px solid var(--crisp-border); border-radius: var(--crisp-radius); background: var(--crisp-surface-soft); }
 .crisp-panel-stat-value { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.crisp-panel-stat-label { margin-top: 2px; color: var(--text-faint); font-size: 11px; }
+.crisp-panel-stat-label { margin-top: 2px; color: var(--crisp-text-faint, var(--text-faint)); font-size: 11px; }
 .crisp-panel-section-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--crisp-space-sm); color: var(--text-muted); font-size: 11px; font-weight: 600; }
 .crisp-panel-list { display: flex; flex-direction: column; gap: var(--crisp-space-sm); }
 .crisp-panel-task { display: flex; align-items: flex-start; gap: var(--crisp-space-sm); padding: var(--crisp-space-sm); border: 1px solid var(--crisp-border); border-radius: var(--crisp-radius); background: var(--crisp-surface-soft); cursor: pointer; transition: border-color var(--crisp-dur-fast) var(--crisp-ease); }
 .crisp-panel-task:hover { border-color: color-mix(in srgb, var(--crisp-accent) 40%, var(--crisp-border)); }
 .crisp-panel-task-body { min-width: 0; flex: 1; }
 .crisp-panel-task-title { font-size: 12px; line-height: 1.45; word-break: break-word; }
-.crisp-panel-task-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; color: var(--text-faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+.crisp-panel-task-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; color: var(--crisp-text-faint, var(--text-faint)); font-size: 11px; font-variant-numeric: tabular-nums; }
 .crisp-panel-deadlines .crisp-panel-task,
 .crisp-panel-task:has(> .crisp-panel-countdown) { align-items: center; }
 .crisp-panel-countdown { flex-shrink: 0; padding: 2px 8px; border-radius: 999px; background: var(--background-modifier-hover); color: var(--text-muted); font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.crisp-panel-countdown.is-soon { background: color-mix(in srgb, var(--text-warning, #d99a2b) 14%, transparent); color: var(--text-warning, #d99a2b); }
-.crisp-panel-countdown.is-overdue { background: color-mix(in srgb, var(--text-error) 14%, transparent); color: var(--text-error); }
+.crisp-panel-countdown.is-soon { background: color-mix(in srgb, var(--text-warning, #d99a2b) 14%, transparent); color: var(--crisp-text-warning, var(--text-warning, #d99a2b)); }
+.crisp-panel-countdown.is-overdue { background: color-mix(in srgb, var(--text-error) 14%, transparent); color: var(--crisp-text-error, var(--text-error)); }
 .crisp-panel-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--crisp-space-sm); }
 .crisp-panel-actions button { width: 100%; }
-.crisp-panel-empty { padding: 12px 4px; color: var(--text-faint); font-size: 11px; text-align: center; }
+.crisp-panel-empty { padding: 12px 4px; color: var(--crisp-text-faint, var(--text-faint)); font-size: 11px; text-align: center; }
 .crisp-panel-bookmark { display: flex; align-items: center; justify-content: space-between; gap: var(--crisp-space-sm); padding: 7px 8px; border-radius: var(--crisp-radius-sm); cursor: pointer; transition: background-color var(--crisp-dur-fast) var(--crisp-ease); }
 .crisp-panel-bookmark:hover { background: var(--crisp-surface-soft); }
 .crisp-panel-bookmark-title { min-width: 0; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
-.crisp-panel-bookmark-kind { flex-shrink: 0; color: var(--text-faint); font-size: 11px; }
+.crisp-panel-bookmark-kind { flex-shrink: 0; color: var(--crisp-text-faint, var(--text-faint)); font-size: 11px; }
 .crisp-panel-tabs { display: flex; gap: var(--crisp-space-xs); margin-bottom: var(--crisp-space-sm); }
 .crisp-panel-tab {
   flex: 1; padding: 6px 4px; border: 1px solid var(--crisp-border); border-radius: var(--crisp-radius-pill);
@@ -753,7 +759,7 @@ body.is-mobile .crisp-launchpad-quick-modal .launchpad-quick-content-setting tex
 .crisp-panel-type { flex: 1; padding: 4px 6px; border: 1px solid var(--crisp-border); border-radius: var(--crisp-radius-sm); background: var(--crisp-surface-soft); color: var(--text-muted); font-size: 11px; cursor: pointer; }
 .crisp-panel-type.is-active { border-color: var(--crisp-accent); background: color-mix(in srgb, var(--crisp-accent) 12%, transparent); color: var(--text-normal); }
 .crisp-panel-capture-input { width: 100%; min-height: 76px; padding: var(--crisp-space-sm); border: 1px solid var(--crisp-border); border-radius: var(--crisp-radius); background: var(--crisp-surface-soft); color: var(--text-normal); font-family: inherit; font-size: 12px; line-height: 1.5; resize: vertical; }
-.crisp-panel-capture-hint { margin: var(--crisp-space-sm) 0; color: var(--text-faint); font-size: 11px; word-break: break-all; }
+.crisp-panel-capture-hint { margin: var(--crisp-space-sm) 0; color: var(--crisp-text-faint, var(--text-faint)); font-size: 11px; word-break: break-all; }
 .crisp-launchpad-panel-view button.launchpad-btn { min-height: 32px; height: auto; padding: var(--crisp-space-xs) var(--crisp-space); border-radius: var(--crisp-radius); font-size: 12px; font-weight: 500; cursor: pointer; }
 .crisp-launchpad-panel-view button.launchpad-btn:hover { background: var(--background-modifier-hover); }
 .crisp-launchpad-panel-view :is(button.launchpad-btn, button.crisp-panel-type) { background: var(--background-primary) !important; color: var(--text-normal) !important; box-shadow: none !important; border: 1px solid var(--background-modifier-border); }
