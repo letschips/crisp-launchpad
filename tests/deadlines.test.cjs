@@ -22,6 +22,137 @@ Module._load = function load(request, parent, isMain) {
 const api = require("../main.js");
 Module._load = originalLoad;
 
+test("知识流转：创建不是修改，跨 Topic 引用按项目去重，来源与知识分开", () => {
+  const note = (path, type, fields = {}) => ({ path: `Topics/${path}.md`, type, frontmatter: fields, mtime: Date.now() });
+  const raw = note("demo/raw/inbox/a", "raw", { created: "2026-12-01" });
+  const source = note("demo/sources/b", "source", { id: "S1" });
+  const claim = note("demo/knowledge/c", "claim", { id: "K1", source_ids: ["S1"] });
+  const article = note("other/content-projects/p/article", "output", { knowledge_ids: ["K1"] });
+  article.content_role = "article";
+  const control = note("other/content-projects/p/project", "output", { knowledge_ids: ["K1"] });
+  control.content_role = "project-control";
+  const pages = [raw, source, claim, article, control, note("demo/raw/b", "raw"), note("demo/raw/c", "raw", { created: "2026-12-28" }), note("demo/system/template", "claim")];
+  const links = { [article.path]: { [claim.path]: 3 } };
+  const run = () => api.knowledgeFlow(pages, links, "demo", new Date(2026, 11, 28));
+  const flow = run();
+  assert.deepEqual(flow.knowledge, [claim]);
+  assert.deepEqual(flow.source, [source]);
+  assert.deepEqual(flow.fresh, [pages[6]]);
+  assert.deepEqual(flow.stale, [raw]);
+  assert.deepEqual(flow.missing, [pages[5]]);
+  assert.deepEqual(flow.reused, []);
+  assert.deepEqual(flow.incoming.get(claim.path), [article, control]);
+  assert.deepEqual(flow.outgoing.get(claim.path), [source]);
+  pages.push(note("other/outputs/item", "output", { knowledge_ids: ["K1"] }));
+  assert.deepEqual(run().reused, [claim]);
+  assert.equal(api.knowledgeFlow(pages, null, "demo").unlinked, null);
+  const memo = note("demo/raw/inbox/memo", "raw", { capture_type: "pulse-memo", memo_date: "2026-12-28" });
+  pages.push(memo);
+  assert.deepEqual(run().fresh, [pages[6], memo]);
+  assert.deepEqual(run().missing, [pages[5]]);
+});
+
+test("知识流转：文章回写字段算引用，目录索引不算元数据缺口", () => {
+  const note = (path, type, fields = {}) => ({ path: `Topics/${path}.md`, type, frontmatter: fields, mtime: Date.now() });
+  const claim = note("demo/knowledge/claims/c1", "claim", { id: "C1" });
+  const article = note("demo/content-projects/p/article", "output", { knowledge_updates: ["Topics/demo/knowledge/claims/c1.md"] });
+  article.content_role = "article";
+  const report = note("demo/outputs/reports/r", "output", { distilled_to: ["C1"] });
+  const index = note("demo/sources/index", "");
+  const readme = note("demo/raw/README", "");
+  const undated = note("demo/raw/undated", "raw");
+  const flow = api.knowledgeFlow([claim, article, report, index, readme, undated], {}, "demo", new Date(2026, 11, 28));
+  assert.deepEqual(flow.knowledge, [claim]);
+  assert.deepEqual(flow.incoming.get(claim.path), [article, report]);
+  assert.deepEqual(flow.unlinked, []);
+  assert.deepEqual(flow.reused, [claim]);
+  assert.deepEqual(flow.missing, [undated]);
+});
+
+test("今日简报：停滞天数跟随设置，不再写死一周", () => {
+  const today = "2026-12-31", projects = [{ path: "a.md", next: "写初稿", updated: new Date(2026, 11, 20).getTime() }];
+  assert.deepEqual(api.todayBrief({ projects, today }).map(item => item.key), ["a.md"]);
+  assert.deepEqual(api.todayBrief({ projects, today, stallDays: 30 }), []);
+  assert.match(api.todayBrief({ projects, today, stallDays: 7 })[0].reason, /超过 7 天未更新/);
+});
+
+test("首页布局：异常配置回退，未知卡片和重复入口不进入布局", () => {
+  const available = ["pins", "brief", "actions", "flow"];
+  assert.deepEqual(api.homeLayout(null, available).order, available);
+  const saved = api.homeLayout({ order: ["flow", "bad", "flow"], hidden: ["actions"], pins: ["note:a", "note:a", "bad"] }, available);
+  assert.deepEqual(saved.order, ["flow", "pins", "brief", "actions"]);
+  assert.deepEqual(saved.pins, ["note:a"]);
+  assert.deepEqual(saved.hidden, ["actions"]);
+  assert.deepEqual(api.homeLayout({ order: "oops", hidden: 123 }, available).order, available);
+});
+
+test("项目生命周期：停滞按本地日历与阈值判断，不把等待或已完成项目误判为停滞", () => {
+  const project = { status: "active", updated: new Date(2026, 11, 14, 23).getTime(), planned: "2026-12-27" };
+  const classify = (status, tasks = [], threshold = 14) => api.projectLifecycle({ ...project, status }, tasks, "2026-12-28", threshold);
+  assert.equal(classify("active").group, "stalled");
+  assert.equal(classify("active", [], 30).group, "active");
+  assert.equal(classify("parked").group, "waiting");
+  assert.deepEqual(classify("done", [{ done: false }]).flags, ["openActions"]);
+  assert.deepEqual(classify("active", [{ done: true, completedAt: project.updated + 1000 }]).flags, ["stalled", "late", "missingNext", "checkStatus"]);
+  assert.ok(!classify("active", [{ done: true, completedAt: project.updated - 1 }]).flags.includes("checkStatus"));
+  assert.equal(classify("published").group, "done");
+  assert.equal(classify("").group, "unknown");
+});
+
+test("待处理中心：速记按条计数；收件箱与快照重叠不重复，归位后旧快照不复活", () => {
+  const path = "Topics/demo/raw/inbox/idea.md", today = "2026-12-28";
+  const inbox = [{ path, title: "Idea", routing_status: "needs-review", mtime: new Date(2026, 11, 23).getTime() }];
+  const findings = [{ code: "STALE_INBOX", path }, { code: "UNROUTABLE_NOTE", path }, { code: "STALE_INBOX", path: "gone.md" },
+    { code: "ORPHAN_ASSET_RECENT", severity: "informational" }, { code: "CONTRACT_ERROR", severity: "blocking" }];
+  const items = api.pendingItems({ today, inbox, findings, backlog: { days: 7, pending: 6 } });
+  assert.equal(items.reduce((sum, item) => sum + item.count, 0), 8);
+  assert.equal(items[0].source, "system");
+  assert.equal(items.find(item => item.path === path).age, 5);
+  assert.deepEqual(api.pendingItems({ today, findings }).map(item => item.source), ["system"]);
+  const attachment = { code: "UNROUTABLE_NOTE", path: "Topics/demo/raw/inbox/page.html" };
+  assert.equal(api.pendingItems({ today, findings: [attachment, attachment] }).length, 1);
+});
+
+test("待处理中心：同一发布行动与项目只算一次；同名不同 ID、已完成、等待、远期分别处理", () => {
+  const today = "2026-12-28", sourceId = "crisp-launchpad:publish2-example";
+  const task = { title: "稿件", bucket: "today", id: "tempo:a", sourceId };
+  const tasks = [task, task, { ...task, id: "tempo:b", bucket: "overdue", due: "2026-12-20", sourceId: "" },
+    { id: "tempo:c", bucket: "waiting" }, { id: "tempo:d", bucket: "today", done: true }];
+  const projects = [{ path: "first.md", sourceId, planned: today }, { path: "second.md", planned: "2027-01-01" }];
+  const items = api.pendingItems({ today, tasks, projects });
+  assert.deepEqual(items.map(item => item.key), ["tempo:b", "tempo:a"]);
+  assert.equal(items[0].age, 8);
+  assert.equal(api.pendingItems({ today, projects })[0].path, "first.md");
+});
+
+test("今日简报按日期排序，同名不同来源保留，发布行动不重复推荐项目", () => {
+  const today = "2026-12-31", sourceId = api.contentPublishSourceId("POST", "Topics/demo/content-projects/POST");
+  const tasks = [
+    { id: "closed", done: true, bucket: "overdue" },
+    { id: "write", title: "同名", bucket: "today", sourceId },
+    { id: "late", title: "同名", bucket: "overdue", due: "2026-12-29" },
+    { id: "late", bucket: "overdue", due: "2026-12-29" },
+  ];
+  const projects = [{ path: "article.md", planned: "2026-12-31", sourceId }];
+  const brief = api.todayBrief({ tasks, projects, backlog: { pending: 4, days: 7 }, today });
+  assert.deepEqual(brief.map(item => item.key), ["late", "write", "pulse"]);
+  assert.deepEqual(api.todayBrief({ projects, today }).map(item => item.key), ["article.md"]);
+  assert.deepEqual(api.todayBrief({ today, backlog: { pending: 0 } }), []);
+  assert.deepEqual(api.todayBrief({ today, backlog: { pending: 5, to: "2026-12-29" } }), []);
+  const scheduled = ["2027-01-03", "2027-01-01", "2027-01-02"].map(planned => ({ planned, path: planned }));
+  assert.deepEqual(api.todayBrief({ today, projects: scheduled }).map(item => item.key), ["2027-01-01", "2027-01-02"]);
+  assert.equal(api.todayBrief({ tasks, today, hidden: ["late"] })[0].key, "write");
+});
+
+test("恢复现场按固定、访问、排期回退；合并项目双入口，排除失效和隐藏路径", () => {
+  const pages = ["Core/A.md", "Topics/demo/B.md", "Topics/demo/C.md"].map(path => ({ path, name: path, mtime: 100 }));
+  const project = { path: "Topics/demo/content-projects/Q/article.md", controlPath: "Topics/demo/content-projects/Q/project.md" };
+  const recent = ["missing.md", pages[1].path, project.controlPath, project.path, pages[2].path];
+  const prefs = { pinned: [pages[0].path], hidden: [pages[1].path] };
+  assert.deepEqual(api.resumeWork(pages, [project], recent, prefs).map(item => item.path), [pages[0].path, project.path, pages[2].path]);
+  assert.deepEqual(api.resumeWork([], [], ["missing.md"], prefs), []);
+});
+
 test("daysBetweenKeys counts calendar days across month, year and DST boundaries", () => {
   assert.equal(api.daysBetweenKeys("2026-11-11", "2026-11-11"), 0);
   assert.equal(api.daysBetweenKeys("2026-11-11", "2026-11-09"), -2);
@@ -182,4 +313,65 @@ test("the next rollover check lands just after local midnight", () => {
   assert.equal(api.msUntilNextDay(new Date(2026, 10, 11, 0, 0, 0)), 86401000);
   const late = new Date(2026, 11, 31, 12, 0, 0);
   assert.equal(new Date(late.getTime() + api.msUntilNextDay(late)).getFullYear(), 2027);
+});
+
+// Agent 工作中心。失败模式：
+// - 交接内容里的事实没有来源，缺失项被编出来，或读出了密钥类字段；
+// - 预览输出解析不了时仍报「没有问题」；
+// - CLI 用非零退出码表达结果时预览被当成失败，真正的崩溃又被当成结果；
+// - 周复盘把 10 分钟内刚完成的行动也写进去。
+test("handoff lists sourced facts, marks gaps, and ignores unlisted fields", () => {
+  const text = api.buildHandoff({
+    at: "2026-12-28 15:00", title: "项目 A", path: "Topics/demo/content-projects/A/article.md",
+    frontmatter: { stage: "drafting", next_action: "补证据", api_key: "SECRET-VALUE" },
+    source: "Topics/demo/content-projects/A/project.md", tasks: [], contracts: ["AGENTS.md"],
+  });
+  assert.match(text, /stage: drafting（来源：Topics\/demo\/content-projects\/A\/project\.md）/);
+  assert.match(text, /## 下一步\n补证据/);
+  assert.match(text, /## 未决问题\n（待补充）/);
+  assert.match(text, /## 目标\n（待补充）/);
+  assert.match(text, /## 需先读的约定\n- AGENTS\.md/);
+  assert.match(text, /## 不要做/);
+  assert.doesNotMatch(text, /SECRET-VALUE|api_key/);
+});
+
+test("check previews parse affected files and refuse unreadable output", () => {
+  const inbox = api.parseAgentCheck("inbox", "Would normalize 2 raw capture note(s) in Topics/*/raw/inbox.\n[WOULD-MOVE] a.md -> Topics/x/a.md\n[CONFLICT] b.md -> Topics/x/b.md\n  target file already exists\n");
+  assert.deepEqual(inbox.rows.map(row => row.path), ["a.md", "b.md"]);
+  assert.match(inbox.summary, /1 项待移动.*1 项冲突.*2 份待规范/);
+  assert.deepEqual(api.parseAgentCheck("inbox", "No deterministic moves required.\n").rows, []);
+  const routing = api.parseAgentCheck("routing", "AI-native Knowledge Router scan\n  correct=3, unroutable=1\n[UNROUTABLE] c.md\n  reason: needs review\n");
+  assert.deepEqual(routing.rows, [{ path: "c.md", detail: "needs review" }]);
+  const health = api.parseAgentCheck("health", JSON.stringify({ counts: { blocking: 1, operational: 1, informational: 0 }, findings: [{ severity: "operational", path: "o.md", message: "later" }, { severity: "blocking", path: "k.md", message: "now" }] }));
+  assert.equal(health.rows[0].path, "k.md");
+  for (const kind of ["inbox", "routing", "health"]) assert.throws(() => api.parseAgentCheck(kind, "Traceback (most recent call last):"));
+});
+
+test("runAnks keeps preview output for declared exit codes and still rejects crashes", async () => {
+  const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
+  const vault = fs.mkdtempSync(path.join(os.tmpdir(), "lp-anks-"));
+  fs.mkdirSync(path.join(vault, "Sidecar/bin"), { recursive: true });
+  fs.writeFileSync(path.join(vault, "Sidecar/bin/anks"), 'if [ "$1" = crash ]; then echo boom >&2; exit 1; fi\necho report; exit 1\n');
+  const plugin = { canRunAnks: () => true, app: { vault: { adapter: { getBasePath: () => vault } } } };
+  const run = (args, options) => api.prototype.runAnks.call(plugin, args, options);
+  assert.equal(await run(["health"], { okCodes: [1] }), "report\n");
+  await assert.rejects(run(["health"]));
+  await assert.rejects(run(["crash"], { okCodes: [1] }), /boom/);
+  fs.rmSync(vault, { recursive: true, force: true });
+});
+
+test("weekly draft keeps the last seven days and skips just-completed actions", () => {
+  const now = new Date(2026, 11, 28, 15, 0).getTime();
+  const text = api.buildWeeklyDraft({
+    now,
+    done: [{ title: "周一做完", doneAt: "2026-12-22" }, { title: "刚做完", doneAt: "2026-12-28", completedAt: now - 60000 }],
+    published: [{ title: "上周发布", path: "p.md", at: now - 86400000 }, { title: "太旧", path: "q.md", at: now - 9 * 86400000 }],
+    projects: [], open: null, days: null,
+  });
+  assert.match(text, /周一做完/);
+  assert.match(text, /上周发布（p\.md）/);
+  assert.doesNotMatch(text, /刚做完|太旧/);
+  assert.match(text, /跳过 1 项/);
+  assert.match(text, /Tempo 未提供更新时间/);
+  assert.match(text, /Pulse 节奏不可用/);
 });

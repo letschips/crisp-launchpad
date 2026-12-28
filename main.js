@@ -18,7 +18,7 @@ const UI_LANGUAGE = (() => {
 })();
 const UI_ZH = /^zh\b/i.test(UI_LANGUAGE);
 const UI_HANT = UI_ZH && /^zh[-_](tw|hk|mo|hant)\b/i.test(UI_LANGUAGE);
-const HANT_TABLE = /* crisp-hant:begin */{"fp":"47f68f424125120c","s":"不属于 不屬於|不确 不確|不确定 不確定|不确定性 不確定性|与 與|专 專|专注 專注|个 個|临 臨|为 爲|么 麼|义 義|之后 之後|书 書|书签 書籤|争 爭|于 於|产 產|产出 產出|什么 什麼|仅 僅|以后 以後|价 價|价值 價值|众 衆|会 會|会同 會同|体 體|依据 依據|侧 側|修复 修復|修改 修改|停了 停了|关 關|关系 關係|内 內|内核 內核|写 寫|冲 衝|决 決|准 準|准备 準備|出的 出的|分钟 分鐘|划 劃|列出 列出|则 則|刚 剛|创 創|别 別|别人 別人|别人的 別人的|别到 別到|制卡 製卡|办 辦|务 務|动 動|动向 動向|区 區|单 單|历 歷|历史 歷史|压 壓|双 雙|双链 雙鏈|反馈 回饋|发 發|发布 發布|发现 發現|变 變|只在 只在|只读 只讀|台视 臺視|号 號|同一 同一|同一个 同一個|同一個 同一個|同步 同步|后 後|后会 後會|后续 後續|后记 後記|后重 後重|向导 嚮導|听 聽|启 啓|启用并激活 啟用並啟動|哪个 哪個|围 圍|图 圖|图表 圖表|在核 在覈|处 處|处理 處理|备 備|备注 備註|复 復|复制 複製|复原 復原|复核 複覈|复盘 復盤|天后 天后|夹 夾|实 實|对 對|导 導|将 將|属 屬|属于 屬於|工作台 工作台|带 帶|平台 平台|并 並|并激 並激|并重 並重|库 庫|应 應|废 廢|开 開|开复 開復|弃 棄|弹 彈|归 歸|当 當|当前 當前|录 錄|径 徑|态 態|总 總|恢复 恢復|战 戰|户 戶|执 執|护 護|报 報|择 擇|指向 指向|捕获 捕獲|换 換|据 據|排当 排當|控制 控制|控制卡 控制卡|提炼 提煉|搁 擱|搜索 搜索|数 數|数据 數據|整理 整理|文档 文檔|斜杠 斜槓|断 斷|无 無|旧 舊|时 時|时间范围 時間範圍|显 顯|暂 暫|有价 有價|有价值 有價值|未通过 未通過|本周 本週|机 機|权 權|权限 權限|杠 槓|条 條|来 來|构 構|标 標|标注 標註|栏 欄|核可 核可|核对 覈對|核心 核心|核验 覈驗|桌面 桌面|档 檔|桥 橋|检 檢|概念 概念|模板 模板|沉淀 沉澱|没 沒|流向 流向|测 測|淀 澱|清理 清理|灵 靈|点 點|炼 煉|状 狀|献 獻|环 環|现 現|用于 用於|电 電|界面 界面|番茄钟 番茄鐘|监 監|盖 蓋|盘 盤|目录 目錄|看板 看板|确 確|确定 確定|确定性 確定性|确认 確認|积 積|称 稱|移出 移出|移动端 行動端|笔 筆|筛 篩|签 籤|简 簡|管理 管理|类 類|类型 類型|系统 系統|红 紅|约 約|纲 綱|线 線|组 組|结 結|统 統|继 繼|绪 緒|续 續|维 維|缀 綴|编 編|联 聯|脉 脈|脉冲 脈衝|脑 腦|节 節|范 範|范围 範圍|获 獲|营 營|装 裝|覆盖 覆蓋|观 觀|规 規|规划 規劃|视 視|览 覽|觉 覺|计 計|计划 計劃|认 認|让 讓|议 議|讯 訊|记 記|记录 記錄|许 許|论 論|设 設|设置文件 設定檔|证 證|证据 證據|识 識|识别 識別|诊 診|词 詞|试 試|话 話|询 詢|该 該|详 詳|语 語|误 誤|说 說|请 請|读 讀|调 調|谱 譜|负 負|贡 貢|败 敗|质 質|贴 貼|轨 軌|转 轉|较 較|辑 輯|输 輸|输出 輸出|边 邊|过 過|运 運|运营 營運|还 還|这 這|这里 這裏|进 進|连 連|适 適|选 選|里 裏|钟 鍾|链 鏈|链接 鏈接|错 錯|键 鍵|长 長|闭 閉|问 問|间 間|队 隊|阶 階|陈 陳|随 隨|面板 面板|页 頁|页面 頁面|项 項|预 預|频 頻|题 題|风 風|馈 饋|验 驗|齐 齊","t":"保存 儲存|信息 資訊|內核 核心|刷新 重新整理|前綴 字首|剪貼板 剪貼簿|創建 建立|命令行 命令列|啓 啟|啟用並啟動 啟用並啟動|回饋 回饋|對象 物件|工作台 工作台|平台 平台|復盤 復盤|打開 開啟|插件 外掛|搜索 搜尋|支持 支援|數字 數字|數據 資料|文件 檔案|文件名 檔名|文件夾 資料夾|文檔 文檔|未通過 未通過|查看 檢視|權限 權限|激活 啟用|營運 營運|爲 為|用戶 使用者|界面 介面|番茄鐘 番茄鐘|發布 發布|社區 社羣|衆 眾|行動端 行動端|裏 裡|覈 核|視圖 檢視|視頻 影片|設定檔 設定檔|設置 設定|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|面板 面板|項目 專案|類型 類型|默認 預設"}/* crisp-hant:end */;
+const HANT_TABLE = /* crisp-hant:begin */{"fp":"9ea1b2e5a20f598a","s":"上当 上當|下周 下週|下面 下面|不属于 不屬於|不确 不確|不确定 不確定|不确定性 不確定性|与 與|专 專|专注 專注|个 個|临 臨|为 爲|么 麼|义 義|之后 之後|书 書|书签 書籤|争 爭|于 於|产 產|产出 產出|什么 什麼|仅 僅|代表 代表|以后 以後|价 價|价值 價值|众 衆|会 會|会同 會同|体 體|余 餘|依据 依據|侧 側|修复 修復|修改 修改|停了 停了|关 關|关注 關注|关系 關係|内 內|内核 內核|写 寫|冲 衝|冲突 衝突|决 決|准 準|准备 準備|凑 湊|出的 出的|分钟 分鐘|划 劃|列出 列出|列表 列表|则 則|刚 剛|创 創|删 刪|别 別|别人 別人|别人的 別人的|别到 別到|制卡 製卡|办 辦|务 務|动 動|动向 動向|区 區|单 單|占 佔|占用 佔用|历 歷|历史 歷史|压 壓|去向 去向|参 參|参数 參數|双 雙|双链 雙鏈|反馈 回饋|发 發|发布 發布|发现 發現|变 變|只准 只准|只在 只在|只影 隻影|只读 只讀|台视 臺視|号 號|同一 同一|同一个 同一個|同一個 同一個|同步 同步|后 後|后会 後會|后续 後續|后记 後記|后重 後重|向导 嚮導|听 聽|启 啓|启用并激活 啟用並啟動|周报 週報|周期 週期|响 響|哪个 哪個|围 圍|图 圖|图表 圖表|在核 在覈|场 場|处 處|处理 處理|备 備|备注 備註|复 復|复制 複製|复原 復原|复核 複覈|复盘 復盤|天后 天后|头 頭|夹 夾|实 實|对 對|导 導|将 將|属 屬|属于 屬於|工作台 工作台|布局 佈局|带 帶|平台 平台|并 並|并激 並激|并重 並重|库 庫|应 應|废 廢|开 開|开复 開復|异 異|弃 棄|弹 彈|归 歸|当 當|当作 當作|当前 當前|录 錄|录的 錄的|径 徑|态 態|总 總|恢复 恢復|成于 成於|或采 或採|战 戰|户 戶|执 執|护 護|报 報|择 擇|指向 指向|捕获 捕獲|换 換|据 據|排当 排當|控制 控制|控制卡 控制卡|提炼 提煉|搁 擱|搜索 搜索|摘录 摘錄|数 數|数据 數據|整理 整理|文档 文檔|斜杠 斜槓|断 斷|无 無|日志 日誌|旧 舊|时 時|时间范围 時間範圍|显 顯|暂 暫|最后 最後|最后更新 最後更新|有价 有價|有价值 有價值|未通过 未通過|本周 本週|机 機|权 權|权限 權限|杠 槓|条 條|来 來|极 極|构 構|标 標|标准 標準|标注 標註|栏 欄|核可 核可|核对 覈對|核心 核心|核验 覈驗|桌面 桌面|档 檔|桥 橋|检 檢|概念 概念|模板 模板|沉淀 沉澱|没 沒|流向 流向|测 測|淀 澱|清理 清理|滞 滯|满 滿|灵 靈|点 點|炼 煉|状 狀|独 獨|献 獻|环 環|现 現|用于 用於|电 電|界面 界面|番茄钟 番茄鐘|的当 的當|监 監|盖 蓋|盘 盤|目录 目錄|看板 看板|码 碼|确 確|确定 確定|确定性 確定性|确认 確認|积 積|称 稱|移出 移出|移动端 行動端|笔 筆|符合 符合|筛 篩|签 籤|简 簡|管理 管理|类 類|类型 類型|系统 系統|紧 緊|红 紅|约 約|纲 綱|线 線|组 組|终 終|结 結|给 給|统 統|继 繼|绪 緒|续 續|维 維|缀 綴|缓 緩|编 編|联 聯|脉 脈|脉冲 脈衝|脑 腦|自定义 自訂|节 節|范 範|范围 範圍|荐 薦|获 獲|营 營|补 補|表转 錶轉|装 裝|覆盖 覆蓋|见 見|观 觀|规 規|规划 規劃|规范 規範|视 視|览 覽|觉 覺|计 計|计划 計劃|认 認|让 讓|议 議|讯 訊|记 記|记录 記錄|许 許|论 論|设 設|设置文件 設定檔|证 證|证据 證據|识 識|识别 識別|诊 診|词 詞|译 譯|试 試|话 話|询 詢|该 該|详 詳|语 語|误 誤|说 說|请 請|读 讀|调 調|谱 譜|负 負|贡 貢|败 敗|质 質|贴 貼|资 資|轨 軌|转 轉|较 較|辑 輯|输 輸|输出 輸出|边 邊|过 過|运 運|运营 營運|还 還|这 這|这里 這裏|进 進|连 連|适 適|选 選|选择范围 選擇範圍|采 採|采集 採集|里 裏|钟 鍾|钥 鑰|链 鏈|链接 鏈接|错 錯|键 鍵|长 長|闭 閉|问 問|间 間|队 隊|阶 階|陈 陳|随 隨|隐 隱|面板 面板|页 頁|页面 頁面|项 項|预 預|频 頻|题 題|风 風|馈 饋|验 驗|齐 齊","t":"保存 儲存|信息 資訊|元數據 後設資料|內核 核心|刷新 重新整理|前綴 字首|剪貼板 剪貼簿|創建 建立|參數 引數|命令行 命令列|啓 啟|啟用並啟動 啟用並啟動|回饋 回饋|對象 物件|工作台 工作台|平台 平台|復盤 復盤|打開 開啟|插件 外掛|搜索 搜尋|支持 支援|數字 數字|數據 資料|文件 檔案|文件名 檔名|文件夾 資料夾|文檔 文檔|未通過 未通過|查看 檢視|權限 權限|激活 啟用|營運 營運|爲 為|用戶 使用者|界面 介面|番茄鐘 番茄鐘|發布 發布|社區 社羣|窗口 視窗|自訂 自訂|衆 眾|行動端 行動端|裏 裡|覈 核|視圖 檢視|視頻 影片|設定檔 設定檔|設置 設定|調用 呼叫|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|面板 面板|項目 專案|類型 類型|默認 預設"}/* crisp-hant:end */;
 const HANT_CACHE = new Map();
 let hantStages = null;
 
@@ -132,6 +132,8 @@ const FINDING_CODE_LABEL = {
   UNROUTABLE_NOTE: t("无法自动归位的笔记", "Notes that can't be routed"),
   LEGACY_PROVENANCE_UNVERIFIED: t("来源未核验的知识笔记", "Knowledge notes with unverified sources"),
   PENDING_WRITEBACK: t("待回写", "Pending writeback"),
+  COMPILE_NEEDS_REVIEW: t("编译结果待确认", "Review compilation"),
+  CONTENT_PROJECT_ERROR: t("内容项目异常", "Content project issue"),
   WIP_OVERFLOW: t("在制内容过多", "Too much content in progress"),
   FORWARD_LINK: t("指向未建笔记的链接", "Links to missing notes"),
 };
@@ -954,6 +956,421 @@ function buildCrispDiagnostics({ obsidianVersion = "", platform = "", items = []
   return lines.join("\n");
 }
 
+function resumeWork(pages, projects, recent, { pinned = [], hidden = [], skipped = [] } = {}, tasks = []) {
+  const wanted = new Set([...pinned, ...recent]), byPath = new Map(), result = [], seen = new Set(hidden);
+  const linked = new Map(tasks.filter(task => task.sourceId && !task.done).map(task => [task.sourceId, task]));
+  for (const page of pages) {
+    if (!wanted.has(page.path) || page.path.includes("/content-projects/") || isPulseMemoCapture(page) || isRouterIgnoredPath(page.path)) continue;
+    byPath.set(page.path, { path: page.path, title: pageLabel(page), updated: page.mtime, next: textOr(page.frontmatter?.next_action) });
+  }
+  for (const project of projects) {
+    byPath.set(project.path, project);
+    if (project.controlPath) byPath.set(project.controlPath, project);
+  }
+  for (const path of [...pinned, ...recent, ...projects.map(project => project.path)]) {
+    const item = byPath.get(path);
+    if (!item || seen.has(item.path) || skipped.includes(`work:${item.path}`)) continue;
+    seen.add(item.path);
+    const task = linked.get(item.sourceId) || linked.get(launchpadActionSourceId(item.path, "source"));
+    result.push({ ...item, task, pinned: pinned.includes(item.path) });
+    if (result.length === 3) break;
+  }
+  return result;
+}
+
+function todayBrief({ tasks = [], projects = [], backlog, inbox = [], today, hidden = [], stallDays = 7 }) {
+  const candidates = [], seen = new Set(hidden), sources = new Set();
+  for (const task of tasks) {
+    if (task.done || !task.id || !["overdue", "today"].includes(task.bucket)) continue;
+    const late = task.bucket === "overdue";
+    const reason = late ? t("已逾期", "Overdue") : task.due === today ? t("今天截止", "Due today") : t("今日安排", "Scheduled today");
+    candidates.push({ key: task.id, task, title: task.title, rank: late ? 0 : 1, date: task.due || today, reason: `Tempo · ${reason} ${late ? task.due || "" : task.startTime || ""}`.trim() });
+    if (task.sourceId) sources.add(task.sourceId);
+  }
+  for (const project of projects) {
+    if (sources.has(project.sourceId)) continue;
+    const days = isDateKey(project.planned) ? daysBetweenKeys(today, project.planned) : null;
+    if (days !== null && days <= 2) {
+      candidates.push({ ...project, key: project.path, rank: 2, date: project.planned, reason: `ANKS · ${publishCountdown({ planned_publish_at: project.planned }, today).text}` });
+    } else if (project.next && project.updated && daysBetweenKeys(dateKeyFromTimestamp(project.updated), today) >= stallDays) {
+      candidates.push({ ...project, key: project.path, rank: 3, date: dateKeyFromTimestamp(project.updated), reason: t(`超过 ${stallDays} 天未更新 · ${project.next}`, `Inactive for ${enDays(stallDays)} · ${project.next}`) });
+    }
+  }
+  if (backlog?.pending > 0 && (!backlog.to || backlog.to === today)) {
+    const days = backlog.days || MEMO_BACKLOG_DAYS;
+    candidates.push({ key: "pulse", rank: 4, backlog, title: t("整理速记", "Process memos"), reason: t(`Pulse · 近 ${days} 天有 ${backlog.pending} 条待处理`, `Pulse · ${backlog.pending} pending in ${enDays(days)}`) });
+  }
+  for (const page of inbox) {
+    const date = dateKeyFromTimestamp(page.mtime);
+    if (!date || daysBetweenKeys(date, today) <= 3 || sources.has(launchpadActionSourceId(page.path, "source"))) continue;
+    candidates.push({ key: page.path, path: page.path, rank: 5, date, title: pageLabel(page), reason: t(`待整理 · 最后更新 ${date}`, `Inbox · updated ${date}`) });
+  }
+  const result = [];
+  for (const item of candidates.sort((left, right) => left.rank - right.rank || textOr(left.date).localeCompare(textOr(right.date)))) {
+    if (seen.has(item.key)) continue;
+    seen.add(item.key);
+    result.push(item);
+    if (result.length === 3) break;
+  }
+  return result;
+}
+
+const workKey = app => `crisp-launchpad-work:${app.appId || app.vault.getName?.() || "local"}`;
+function workPreferences(key, today) {
+  let saved;
+  try { saved = JSON.parse(lsGet(key)); } catch (_) {}
+  const list = (values) => Array.isArray(values) ? values.filter(value => typeof value === "string") : [];
+  return { pinned: list(saved?.pinned), hidden: list(saved?.hidden), today, skipped: saved?.today === today ? list(saved.skipped) : [] };
+}
+
+// Agent 工作中心只做交接和只读预览：这里的命令都不写笔记，改哪条命令都要先实测这一点。
+// okCodes 是「结果本身」用的退出码：路由冲突是 2，健康检查报错是 1。
+const AGENT_CHECKS = {
+  inbox: { icon: "inbox", name: t("整理收件箱", "Sort inbox"), input: t("各 Topic 的 raw/inbox，按路由规则试算去向", "Dry run of routing rules over raw/inbox"), args: ["route", "fix", "--dry-run"], okCodes: [2] },
+  routing: { icon: "route", name: t("知识路由检查", "Routing check"), input: t("全库笔记的当前位置和路由规则", "Current note locations against routing rules"), args: ["route", "scan"], okCodes: [] },
+  health: { icon: "heart-pulse", name: t("系统健康检查", "Health check"), input: t("现场运行统一健康检查", "Runs the unified health check now"), args: ["health", "--json"], okCodes: [1] },
+};
+
+function parseAgentCheck(kind, output) {
+  const text = String(output || ""), lines = text.split(/\r?\n/);
+  const unreadable = () => new Error(t("无法读懂检查输出", "Couldn't read the check output") + (text.trim() ? ` · ${text.trim().slice(0, 200)}` : ""));
+  if (kind === "health") {
+    let report;
+    try { report = JSON.parse(text); } catch (_) { throw unreadable(); }
+    if (!Array.isArray(report?.findings)) throw unreadable();
+    const order = ["blocking", "operational", "informational"], rank = item => (order.indexOf(item.severity) + 4) % 4, counts = report.counts || {};
+    const rows = [...report.findings].sort((a, b) => rank(a) - rank(b)).map(item => ({ path: textOr(item.path), detail: [item.severity, textOr(item.message), textOr(item.action)].filter(Boolean).join(" · ") }));
+    return { rows, summary: t(`阻塞 ${counts.blocking || 0} · 待处理 ${counts.operational || 0} · 提示 ${counts.informational || 0}`, `${counts.blocking || 0} blocking · ${counts.operational || 0} operational · ${counts.informational || 0} informational`) };
+  }
+  if (kind === "routing") {
+    if (!text.includes("Knowledge Router scan")) throw unreadable();
+    const rows = [];
+    for (const line of lines) {
+      const hit = line.match(/^\[(MISPLACED|UNROUTABLE|PROTECTED)\] (.+)$/);
+      if (hit) rows.push({ path: hit[2], detail: hit[1].toLowerCase() });
+      else if (rows.length && line.startsWith("  reason: ")) rows[rows.length - 1].detail = line.slice(10);
+    }
+    return { rows, summary: rows.length ? t(`${rows.length} 项需要确认归属`, `${rows.length} need a routing decision`) : t("没有发现放错或无法归类的文件", "Nothing misplaced or unroutable") };
+  }
+  const rows = [];
+  let move = 0, conflict = 0;
+  for (const line of lines) {
+    const hit = line.match(/^\[(WOULD-MOVE|CONFLICT|SKIPPED)\] (.+?)(?: -> (.+))?$/);
+    if (hit) {
+      if (hit[1] === "WOULD-MOVE") move++;
+      if (hit[1] === "CONFLICT") conflict++;
+      rows.push({ path: hit[2], detail: `${hit[1].toLowerCase()}${hit[3] ? ` → ${hit[3]}` : ""}` });
+    }
+  }
+  const normalize = Number(text.match(/Would normalize (\d+)/)?.[1] || 0), clean = Number(text.match(/Would clean (\d+)/)?.[1] || 0);
+  for (const line of lines) { const url = line.match(/^  \[url\] (.+)$/); if (url) rows.push({ path: url[1], detail: t("清理来源链接参数", "clean source URL") }); }
+  if (!rows.length && !normalize && !clean && !text.includes("No deterministic moves required.")) throw unreadable();
+  const summary = [t(`${move} 项待移动`, `${move} to move`), t(`${conflict} 项冲突`, `${conflict} conflicts`),
+    normalize ? t(`${normalize} 份待规范（命令未列路径）`, `${normalize} to normalize (paths not listed)`) : "", clean ? t(`${clean} 个链接待清理`, `${clean} URLs to clean`) : ""].filter(Boolean).join(" · ");
+  return { rows, summary };
+}
+
+const oneLine = value => (Array.isArray(value) ? value.join("；") : textOr(value)).replace(/\s+/g, " ").trim().slice(0, 300);
+const HANDOFF_FIELDS = ["status", "stage", "publication_status", "planned_publish_at", "routing_status", "next_action", "waiting_on", "blocked_by"];
+
+// 只摘白名单字段，不带正文：Agent 按路径自己读，密钥类字段不会被抄进剪贴板。
+function buildHandoff({ at, title, path = "", frontmatter = {}, source = path, modified = "", tasks = [], contracts = [], facts = [], notes = [], next = "" }) {
+  const gap = t("（待补充）", "(to fill in)"), from = place => t(`（来源：${place}）`, ` (source: ${place})`);
+  const known = HANDOFF_FIELDS.filter(key => oneLine(frontmatter[key])).map(key => `- ${key}: ${oneLine(frontmatter[key])}${from(source)}`);
+  if (modified) known.push(`- ${t("最后修改", "Last modified")}: ${modified}${from(path)}`);
+  for (const task of tasks) known.push(`- ${t("行动", "Action")}: ${oneLine(task.title)}${task.due ? ` · ${task.due}` : ""}${from(t("Tempo 现场读取", "Tempo, read live"))}`);
+  for (const fact of facts) known.push(`- ${oneLine(fact.text)}${fact.source ? from(fact.source) : ""}`);
+  const list = (values) => values.length ? values.join("\n") : gap;
+  return [
+    `# ${t("交接", "Handoff")}: ${oneLine(title)}`,
+    t(`生成于 ${at}`, `Generated ${at}`) + (path ? ` · ${path}` : ""),
+    ...notes,
+    `\n## ${t("目标", "Goal")}\n${oneLine(frontmatter.goal) || gap}`,
+    `\n## ${t("当前阶段", "Current stage")}\n${oneLine(frontmatter.stage || frontmatter.status) || gap}`,
+    `\n## ${t("已知事实", "Known facts")}\n${list(known)}`,
+    `\n## ${t("未决问题", "Open questions")}\n${oneLine(frontmatter.open_questions || frontmatter.waiting_on || frontmatter.blocked_by) || gap}`,
+    `\n## ${t("下一步", "Next step")}\n${next || oneLine(frontmatter.next_action) || oneLine(tasks[0]?.title) || gap}`,
+    `\n## ${t("需先读的约定", "Read these contracts first")}\n${list(contracts.map(item => `- ${item}`))}`,
+    `\n## ${t("不要做", "Out of scope")}\n${t("- 不发布、不删除、不覆盖已有内容\n- 不自动把结论写进 Core/ 或 Tempo\n- 不读取或输出激活码、私钥、密码\n- 要改文件时，先列清单等我确认", "- Don't publish, delete or overwrite existing content\n- Don't write conclusions into Core/ or Tempo on your own\n- Don't read or output activation codes, keys or passwords\n- Before changing files, list them and wait for my confirmation")}`,
+  ].join("\n");
+}
+
+function buildWeeklyDraft({ now, done, published, projects, open, days }) {
+  const since = dateKey(new Date(now - 6 * 86400000)), today = dateKey(new Date(now));
+  const fresh = (done || []).filter(task => task.completedAt && now - task.completedAt < 600000).length;
+  const list = (rows, missing) => rows === null || rows === undefined ? `- ${missing}` : rows.length ? rows.map(row => `- ${row}`).join("\n") : t("- 无", "- None");
+  const noTempo = t("Tempo 行动不可用", "Tempo actions unavailable");
+  return [
+    `# ${t("周复盘素材", "Weekly review material")} · ${since} ~ ${today}`,
+    t("启动台按现场数据摘录，不是最终周报。规范见 Core/System/workflows/weekly-review.md。", "Extracted from live data, not the finished review. See Core/System/workflows/weekly-review.md."),
+    fresh ? t(`10 分钟内刚完成的行动跳过 ${fresh} 项。`, `Skipped ${fresh} actions completed in the last 10 minutes.`) : "",
+    `\n## ${t("本周完成", "Completed")}\n${list(done && done.filter(task => !(task.completedAt && now - task.completedAt < 600000)).map(task => `${task.doneAt} ${task.title}`), noTempo)}`,
+    `\n## ${t("本周发布", "Published")}\n${list(published.filter(page => page.at <= now && dateKey(new Date(page.at)) >= since).map(page => `${page.title}（${page.path}）`), "")}`,
+    `\n## ${t("进行中的内容项目", "Content in progress")}\n${list(projects.map(item => `${item.title} · ${item.stage}${item.next ? ` · ${item.next}` : ""}（${item.path}）`), "")}`,
+    `\n## ${t("逾期与今天到期", "Overdue and due today")}\n${list(open && open.map(task => `${task.title}${task.due ? ` · ${task.due}` : ""}`), t("Tempo 未提供更新时间，无法排除 10 分钟内更新项，请到 Tempo 查看。", "Tempo does not expose update times. Check Tempo for items not edited in the last 10 minutes."))}`,
+    `\n## ${t("节奏", "Rhythm")}\n${list(days && days.filter(day => day.recorded).map(day => t(`${day.date} 贡献分 ${day.score ?? "—"}`, `${day.date} score ${day.score ?? "—"}`)), t("Pulse 节奏不可用", "Pulse rhythm unavailable"))}`,
+    `\n## ${t("下周打算", "Next week")}\n${t("（待补充）", "(to fill in)")}`,
+  ].filter(Boolean).join("\n");
+}
+
+const PENDING_SOURCES = {
+  tempo: "Tempo", pulse: t("Pulse 速记", "Pulse memos"), inbox: t("收件箱", "Inbox"),
+  content: t("内容项目", "Content"), knowledge: t("知识确认", "Knowledge"), system: t("系统", "System"),
+};
+
+function pendingItems({ today, tasks = [], backlog, inbox = [], projects = [], findings = [], plugins = [] }) {
+  const items = new Map(), links = new Set();
+  const ageOf = value => {
+    const date = dateKeyFromTimestamp(value);
+    return date ? Math.max(0, daysBetweenKeys(date, today)) : null;
+  };
+  const add = item => {
+    const existing = items.get(item.key);
+    if (!existing) items.set(item.key, { count: 1, age: null, rank: 2, ...item });
+    else if (item.rank < existing.rank) Object.assign(existing, item);
+  };
+  for (const task of tasks) {
+    if (!task.id || task.done || !["overdue", "today"].includes(task.bucket)) continue;
+    const late = task.bucket === "overdue";
+    if (task.sourceId) links.add(task.sourceId);
+    add({ key: task.id, source: "tempo", title: task.title, task, rank: late ? 0 : 1,
+      age: late && isDateKey(task.due) ? Math.max(0, daysBetweenKeys(task.due, today)) : null,
+      reason: late ? t(`逾期 ${task.due || ""}`, `Overdue ${task.due || ""}`) : task.due === today ? t("今天截止", "Due today") : t("今日安排", "Scheduled today") });
+  }
+  if (Number.isInteger(backlog?.pending) && backlog.pending > 0) {
+    const days = backlog.days || MEMO_BACKLOG_DAYS;
+    add({ key: "pulse:backlog", source: "pulse", count: backlog.pending, backlog,
+      title: t(`处理 ${backlog.pending} 条速记`, `Process ${backlog.pending} memos`),
+      reason: backlog.to && backlog.to !== today ? t(`上次结果 · 截至 ${backlog.to}`, `Last result · through ${backlog.to}`) : t(`近 ${days} 天未转换`, `Unconverted in ${enDays(days)}`) });
+  }
+  const inboxPaths = new Set(inbox.map(page => page.path));
+  for (const page of inbox) {
+    if (links.has(launchpadActionSourceId(page.path, "source"))) continue;
+    const age = ageOf(page.mtime);
+    add({ key: `inbox:${page.path}`, source: "inbox", title: pageLabel(page), path: page.path, age,
+      reason: page.routing_status === "needs-review" ? t("归属待确认", "Confirm routing") : age > 3 ? STALE_INBOX_LABEL : t("待整理", "To sort") });
+  }
+  for (const project of projects) {
+    const days = isDateKey(project.planned) ? daysBetweenKeys(today, project.planned) : null;
+    const review = project.stage === "reviewing";
+    if (!review && (days === null || days > 2 || links.has(project.sourceId))) continue;
+    add({ key: `content:${project.path}`, source: "content", path: project.path, title: project.title,
+      age: ageOf(project.updated), rank: review ? 2 : days < 0 ? 0 : 1,
+      reason: review ? STAGE_LABEL.reviewing : publishCountdown({ planned_publish_at: project.planned }, today).text });
+  }
+  for (const finding of findings) {
+    if (!finding || finding.severity === "informational") continue;
+    const path = textOr(finding.path || finding.evidence?.path), code = textOr(finding.code);
+    if (code === "STALE_INBOX" || (code === "UNROUTABLE_NOTE" && (inboxPaths.has(path) || /\/raw\/inbox\/.*\.md$/i.test(path)))) continue;
+    const source = code === "CONTENT_PROJECT_ERROR" ? "content" :
+      ["PENDING_WRITEBACK", "COMPILE_NEEDS_REVIEW", "LEGACY_PROVENANCE_UNVERIFIED", "UNROUTABLE_NOTE"].includes(code) ? "knowledge" : "system";
+    const reason = code === "PENDING_WRITEBACK" ? reviewFindingCategory(finding) : FINDING_CODE_LABEL[code] || code || t("系统异常", "System issue");
+    const target = source === "content" && /\/content-projects\/[^/]+(?:\/(?:project\.ya?ml|project\.md|article\.md))?$/.test(path)
+      ? path.replace(/\/(?:project\.ya?ml|project\.md|article\.md)$/, "") + "/article.md" : path;
+    add({ key: source === "content" && target ? `content:${target}` : `finding:${code}:${path || finding.message || finding.scope || ""}`,
+      source, path: target, title: path ? findingBasename(finding) : textOr(finding.message, reason),
+      reason: [reason, finding.action || finding.message].filter(Boolean).join(" · "), snapshot: true,
+      rank: ["blocking", "error"].includes(finding.severity) ? 0 : 2 });
+  }
+  for (const plugin of plugins) {
+    if (plugin.missing?.length) add({ key: `plugin:${plugin.id}`, source: "system", title: plugin.name || plugin.id,
+      reason: t(`缺少 ${plugin.missing.join("、")}`, `Missing ${plugin.missing.join(", ")}`), rank: 0 });
+  }
+  return [...items.values()].sort((left, right) => left.rank - right.rank || (right.age ?? -1) - (left.age ?? -1) || left.key.localeCompare(right.key));
+}
+
+function pendingPreferences(key, today) {
+  let saved;
+  try { saved = JSON.parse(lsGet(key)); } catch (_) {}
+  return new Map(Object.entries(saved || {}).filter(([, value]) => value === "mute" || value === today));
+}
+
+const isStructuralNote = (path) => /(^|\/)(index|README|_index)\.md$/i.test(textOr(path));
+
+function knowledgeFlow(pages, resolved, topic = "", now = new Date()) {
+  const incoming = new Map(), outgoing = new Map(), references = new Map(), uses = new Map();
+  const result = { raw: [], source: [], knowledge: [], output: [], fresh: [], stale: [], missing: [], unlinked: resolved ? [] : null, reused: [], inputs: [], incoming, outgoing };
+  const today = dateKey(now), monday = dateKey(startOfMonday(now)), outputTopics = new Set();
+  const records = pages.filter(page => /^Topics\/[^/]+\/(raw|sources|knowledge|outputs|content-projects|projects|research)\//.test(page.path));
+  for (const page of records) {
+    references.set(page.path, page);
+    const id = page.frontmatter?.id;
+    if (typeof id === "string" && id) references.set(id, references.has(id) ? null : page);
+    const [, owner, folder] = page.path.split("/");
+    if (topic && topic !== owner) continue;
+    const type = page.type;
+    if (type === "raw") {
+      result.raw.push(page);
+      const created = [page.frontmatter?.created_at, page.frontmatter?.created, isPulseMemoCapture(page) && page.frontmatter?.memo_date]
+        .map(value => textOr(value).split(/[T ]/)[0]).find(isDateKey);
+      if (!isDateKey(created)) { if (!isStructuralNote(page.path)) result.missing.push(page); }
+      else {
+        if (created >= monday && created <= today) result.fresh.push(page);
+        if (page.path.includes("/raw/inbox/") && !isSettledInboxStatus(page.routing_status) && !isPulseMemoCapture(page) && daysBetweenKeys(created, today) >= 7) result.stale.push(page);
+      }
+    } else if (type === "source") result.source.push(page);
+    else if (type === "claim" || KNOWLEDGE_TYPE_SET.has(type)) result.knowledge.push(page);
+    else if ((type === "output" || type === "content") && (folder !== "content-projects" || page.content_role === "article") &&
+      !AUXILIARY_CONTENT_ROLES.has(page.content_role) && page.frontmatter?.artifact_type !== "health_report") {
+      result.output.push(page);
+      outputTopics.add(owner);
+    } else if (!type && ["raw", "sources", "knowledge", "outputs"].includes(folder)) { if (!isStructuralNote(page.path)) result.missing.push(page); }
+  }
+  for (const page of records) {
+    const targets = new Set();
+    const collect = value => {
+      if (Array.isArray(value)) { value.forEach(collect); return; }
+      if (typeof value !== "string") return;
+      const key = value.trim().replace(/^!?\[\[|]]$/g, "").split(/[|#]/)[0].replace(/^\//, "");
+      const target = references.get(key) || references.get(`${key}.md`);
+      if (target && target !== page) targets.add(target);
+    };
+    for (const path of Object.keys(resolved?.[page.path] || {})) collect(path);
+    const fields = page.frontmatter || {};
+    for (const field of ["knowledge_ids", "knowledge_updates", "distilled_to", "sources", "source_ids", "source_refs", "source_ref", "source_id", "fact_sources", "provenance", "origins"]) {
+      const values = fields[field];
+      if (!values) continue;
+      for (const value of Array.isArray(values) ? values : [values]) collect(value?.path || value?.facts_path || value?.id || value?.source_id || value);
+    }
+    if (!targets.size) continue;
+    outgoing.set(page.path, [...targets]);
+    const project = page.path.match(/^Topics\/[^/]+\/(?:content-projects|projects)\/[^/]+\//)?.[0];
+    for (const target of targets) {
+      if (!incoming.has(target.path)) incoming.set(target.path, []);
+      incoming.get(target.path).push(page);
+      if (project || (page.path.includes("/outputs/") && ["output", "content"].includes(page.type))) {
+        if (!uses.has(target.path)) uses.set(target.path, new Set());
+        uses.get(target.path).add(project || page.path);
+      }
+    }
+  }
+  for (const page of result.knowledge) {
+    if (!incoming.has(page.path)) result.unlinked?.push(page);
+    if (uses.get(page.path)?.size >= 2) result.reused.push(page);
+  }
+  result.inputs = [...result.raw, ...result.source].filter(page => !outputTopics.has(page.path.split("/")[1]));
+  return result;
+}
+
+const HOME_CARDS = {
+  pins: t("固定入口", "Shortcuts"), strip: t("今日概览", "Today overview"), brief: t("今日简报", "Today’s brief"),
+  resume: t("继续上次的工作", "Resume work"), actions: t("行动台", "Actions"), pending: t("待处理中心", "Pending center"),
+  projects: t("项目进展", "Projects"), flow: t("知识流转", "Knowledge flow"), recent: t("近期资料", "Recent material"),
+  agent: t("Agent 工作中心", "Agent center"), tools: t("Crisp 工具", "Crisp tools"), health: t("系统健康", "System health"), issues: t("问题清单", "Issues"),
+};
+
+function homeLayout(saved, available) {
+  const list = value => Array.isArray(value) ? [...new Set(value.filter(item => typeof item === "string"))] : [];
+  const cards = value => list(value).filter(id => available.includes(id));
+  return { order: [...new Set([...cards(saved?.order), ...available])], hidden: cards(saved?.hidden),
+    compact: saved?.compact === true, double: saved?.double === true,
+    pins: list(saved?.pins).filter(value => /^(note|command):.+/.test(value)).slice(0, 12) };
+}
+
+const PROJECT_GROUPS = {
+  active: t("进行中", "Active"), waiting: t("等待中", "Waiting"), stalled: t("停滞", "Stalled"),
+  done: t("已完成", "Done"), unknown: t("待确认", "Unconfirmed"),
+};
+
+function projectLifecycle(project, tasks, today, threshold) {
+  const status = textOr(project.status).trim().toLowerCase();
+  const idle = project.updated ? daysBetweenKeys(dateKey(project.updated), today) : null;
+  const closed = ["done", "completed", "published", "finished", "已完成"].includes(status);
+  const waiting = ["waiting", "paused", "parked", "blocked", "on-hold", "等待中"].includes(status);
+  const active = ["active", "draft", "in-progress", "in_progress", "ongoing", "进行中"].includes(status);
+  const stalled = active && idle !== null && idle >= threshold;
+  const group = closed ? "done" : waiting ? "waiting" : stalled ? "stalled" : active ? "active" : "unknown";
+  const flags = [];
+  if (stalled) flags.push("stalled");
+  if ((active || waiting) && project.planned && project.planned < today) flags.push("late");
+  if (active && !project.next) flags.push("missingNext");
+  if (closed && tasks.some(task => !task.done)) flags.push("openActions");
+  if ((active || waiting) && project.updated && tasks.some(task => task.done && task.completedAt > project.updated)) flags.push("checkStatus");
+  return { group, flags, idle };
+}
+
+const sceneYamlCache = new WeakMap();
+async function sceneYaml(vault, file) {
+  const stamp = file.stat?.mtime, hit = sceneYamlCache.get(file);
+  if (hit && hit.stamp === stamp) return hit.data;
+  try {
+    const data = (obsidian.parseYaml || JSON.parse)(await vault.read(file));
+    if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+    sceneYamlCache.set(file, { stamp, data });
+    return data;
+  } catch { return null; }
+}
+
+async function readScenes(plugin, pages, today) {
+  const vault = plugin.app.vault, topics = new Map(), groups = new Map();
+  const threshold = Number(plugin.settings.stallDays) || 14;
+  for (const id of plugin.lastCapabilities?.topics || []) {
+    const file = vault.getAbstractFileByPath(`Topics/${id}/system/manifest.yaml`);
+    if (!file) continue;
+    const topic = (await sceneYaml(vault, file))?.topic;
+    if (topic?.id !== id || ["disabled", "archived", "inactive"].includes(topic.status)) continue;
+    topics.set(id, textOr(topic.name).trim() || id);
+  }
+  if (!topics.size) return null;
+  const group = (folder, topic) => {
+    if (!groups.has(folder)) groups.set(folder, { folder, topic, updated: 0 });
+    return groups.get(folder);
+  };
+  for (const page of pages) {
+    const match = /^Topics\/([^/]+)\/(content-projects|projects)\/([^/]+)\//.exec(page.path);
+    if (match && topics.has(match[1])) {
+      const entry = group(match[0].slice(0, -1), match[1]);
+      entry.updated = Math.max(entry.updated, page.mtime);
+      if (page.path === `${entry.folder}/project.md`) entry.control = page;
+      if (page.path === `${entry.folder}/article.md`) entry.article = page;
+      if (!entry.sample || page.mtime > entry.sample.mtime) entry.sample = page;
+    } else if (page.type === "project" && /^Topics\/[^/]+\/(knowledge|outputs)\//.test(page.path)) {
+      const topic = page.path.split("/")[1];
+      if (topics.has(topic)) groups.set(page.path, { topic, control: page, updated: page.mtime });
+    }
+  }
+  for (const file of plugin.sceneProjectFiles || []) {
+    const [, topic] = file.path.split("/");
+    if (topics.has(topic)) group(file.parent.path, topic).yaml = file;
+  }
+  const projects = [], sources = new Set();
+  for (const entry of groups.values()) {
+    const { folder, topic, article, control, yaml, sample } = entry;
+    const data = yaml ? await sceneYaml(vault, yaml) : null;
+    const fields = data || control?.frontmatter || article?.frontmatter || {};
+    const path = (control || article || sample || yaml).path;
+    const id = folder?.split("/").pop(), content = folder?.includes("/content-projects/");
+    const title = textOr(fields.title).trim() || (article && articleLabel(article)) || control?.heading || id || control.name;
+    const planned = textOr(fields.planned_publish_at || fields.planned_date || fields.due_date).split(/[T ]/)[0];
+    const updated = Math.max(entry.updated, yaml?.stat?.mtime || 0, knownTimestamp(fields.updated_at || fields.updated) || 0);
+    const paths = [control?.path, article?.path, yaml?.path].filter(Boolean);
+    const ids = paths.map(value => launchpadActionSourceId(value, "source")).filter(Boolean);
+    if (content) {
+      const source = contentPublishSourceId(id, folder);
+      if (source) ids.push(source);
+    }
+    for (const source of ids) sources.add(source);
+    projects.push({ topic, path, title, updated, ids, paths, readOnly: !control, invalid: Boolean(yaml && !data),
+      stage: textOr(fields.stage), status: textOr(fields.status), next: textOr(fields.next_action || fields.next_step).trim(),
+      planned: isDateKey(planned) ? planned : "" });
+  }
+  let linked = null;
+  const tempo = plugin.usesTempo() && plugin.tempoApi();
+  if (sources.size && tempo?.getTasksBySource) {
+    try { linked = await tempo.getTasksBySource([...sources]); }
+    catch (error) { console.warn("[Crisp Launchpad] project actions unavailable", error); }
+  }
+  for (const project of projects) {
+    const tasks = project.ids.map(id => linked?.[id]).filter(task => task && task.status !== "canceled" &&
+      (!task.notePath || project.paths.some(path => path.normalize("NFC") === task.notePath.normalize("NFC"))))
+      .map(task => ({ ...task, tempoId: task.id, done: task.status === "done" }));
+    Object.assign(project, { tasks }, projectLifecycle(project, tasks, today, threshold));
+    if (project.invalid) project.flags.push("invalid");
+  }
+  projects.sort((left, right) => Number(Boolean(right.flags.length)) - Number(Boolean(left.flags.length)) || right.updated - left.updated);
+  return { topics: [...topics], projects, threshold, linked: Boolean(linked) };
+}
+
 class LaunchpadRenderer {
   constructor(view, root, snapshots, pageData, profileId = "content-ops", capabilities = null, precomputedSummary = null) {
     this.view = view; this.app = view.app; this.plugin = view.plugin; this.root = root;
@@ -1155,13 +1572,13 @@ class LaunchpadRenderer {
       if (!usesTempo) { this.renderEmpty(bodyWrap, t(`${TEMPO_REQUIRED_HINT}，行动会显示在这里`, `${TEMPO_REQUIRED_HINT}; actions will appear here`)); return; }
       if (!currentFilter) {
         const overdue = getBucketTasks("overdue"), today = getBucketTasks("today"), waiting = getBucketTasks("waiting"), upcoming = getBucketTasks("upcoming");
-        const focus = [...overdue, ...today], next = focus.length ? [] : [...getBucketTasks("anytime"), ...getBucketTasks("inbox")];
-        const nowCol = focus.length ? { title: overdue.length ? `${t("逾期", "Overdue")} (${overdue.length}) · ${t("今天", "Today")} (${today.length})` : `${t("今天", "Today")} (${today.length})`, items: focus, limit: 8 } : { title: `${t("接下来", "Next")} (${next.length})`, items: next, limit: 5 };
+        const focus = [...overdue, ...today].filter(task => !this.briefTasks?.has(task.id)), next = focus.length || this.briefTasks?.size ? [] : [...getBucketTasks("anytime"), ...getBucketTasks("inbox")];
+        const nowCol = focus.length ? { title: this.briefTasks?.size ? t(`其他今日待办 (${focus.length})`, `Other actions today (${focus.length})`) : overdue.length ? `${t("逾期", "Overdue")} (${overdue.length}) · ${t("今天", "Today")} (${today.length})` : `${t("今天", "Today")} (${today.length})`, items: focus, limit: 8 } : { title: `${t("接下来", "Next")} (${next.length})`, items: next, limit: 5 };
         const laterCol = { title: [[t("等待", "Waiting"), waiting.length], [t("即将", "Upcoming"), upcoming.length]].filter(([, c]) => c).map(([l, c]) => `${l} (${c})`).join(" · "), items: [...waiting, ...upcoming], limit: 8 };
         const columns = [nowCol, laterCol].filter((c) => c.items.length);
-        if (!columns.length) this.renderEmpty(bodyWrap, t("今天和近期都没有行动", "No actions today or soon"));
+        if (!columns.length) this.renderEmpty(bodyWrap, this.briefTasks?.size ? t("今日待办已列在简报中", "Today's actions are in the brief") : t("今天和近期都没有行动", "No actions today or soon"));
         else {
-          if (columns.length === 1 && !focus.length) bodyWrap.createDiv({ cls: "launchpad-action-note", text: t("今天没有排期的行动", "Nothing scheduled today") });
+          if (columns.length === 1 && !focus.length && !this.briefTasks?.size) bodyWrap.createDiv({ cls: "launchpad-action-note", text: t("今天没有排期的行动", "Nothing scheduled today") });
           const grid = bodyWrap.createDiv({ cls: `launchpad-action-grid${columns.length === 1 ? " is-single" : ""}` });
           for (const col of columns) {
             const colEl = grid.createDiv({ cls: "launchpad-action-column" });
@@ -1287,12 +1704,172 @@ class LaunchpadRenderer {
   }
 
   renderToday() {
-    this.renderTodayStrip(this.panels.today, () => showTodayActions());
-    const showTodayActions = this.renderActionCard(this.panels.today);
-    if (this.hasTab("create")) this.renderTodayProjects(this.panels.today);
-    if (this.profile.features.review && this.hasTab("review")) this.renderTodayReviewSummary(this.panels.today);
-    this.renderToolCard(this.panels.today);
-    if (this.profile.features.kernelPill) this.renderSystemSummary(this.panels.today);
+    const scenes = this.snapshots.scenes;
+    const toolbar = this.panels.today.createDiv({ cls: "launchpad-home-bar" });
+    const customize = addButton(toolbar, t("自定义首页", "Customize home"));
+    const mount = (pane, scene) => {
+      const scope = `${workKey(this.app)}:layout:${scene || "all"}`;
+      const available = scene === "system" ? ["pins", "health", "issues", "agent"] :
+        scene ? ["pins", "projects", "recent", "flow"] : ["pins", "strip", "brief", "resume", "actions", "pending",
+          ...(scenes ? ["projects"] : []), ...(this.profile.features.workGrid ? ["flow"] : []), "agent", "tools", ...(this.profile.features.kernelPill ? ["health"] : [])];
+      let saved = null;
+      try { saved = JSON.parse(lsGet(scope)); } catch {}
+      const layout = homeLayout(this.view.failedLayouts?.has(scope) ? null : saved, available);
+      customize.onclick = () => new HomeLayoutModal(this.app, this, scope, available, layout).open();
+      if (!pane.children.length) this.renderHome(pane, scene, layout);
+    };
+    if (scenes) {
+      const parent = this.panels.today, bar = toolbar.createDiv({ cls: "launchpad-seg launchpad-scenes" });
+      toolbar.prepend(bar);
+      const options = [["", t("全部", "All")], ...scenes.topics.map(([id, name]) => [`topic:${id}`, name])];
+      if (this.capabilities.hasCli || this.snapshots.health) options.push(["system", t("系统维护", "Maintenance")]);
+      const views = new Map(), offsets = this.view.sceneOffsets ||= new Map();
+      const select = key => {
+        let pane = views.get(key);
+        if (!pane) {
+          pane = parent.createDiv({ cls: "launchpad-scene" });
+          views.set(key, pane);
+        }
+        mount(pane, key);
+        for (const [id, node] of views) node.style.display = id === key ? "" : "none";
+        for (const button of bar.children) button.setAttribute("aria-pressed", String(button.dataset.scene === key));
+        this.view.sceneKey = key;
+      };
+      for (const [key, name] of options) {
+        const button = addButton(bar, name, "launchpad-seg-btn");
+        button.dataset.scene = key;
+        button.addEventListener("click", () => {
+          offsets.set(this.view.sceneKey, this.view.contentEl.scrollTop);
+          select(key);
+          this.view.contentEl.scrollTop = offsets.get(key) || 0;
+        });
+      }
+      select(options.some(([key]) => key === this.view.sceneKey) ? this.view.sceneKey : "");
+      return;
+    }
+    mount(this.panels.today.createDiv({ cls: "launchpad-scene" }), "");
+  }
+
+  renderHome(parent, scene, layout) {
+    const grid = parent.createDiv({ cls: "launchpad-home" }), topic = scene.startsWith("topic:") ? scene.slice(6) : "";
+    grid.toggleClass("is-compact", layout.compact);
+    grid.toggleClass("is-double", layout.double);
+    const slots = new Map(), visible = layout.order.filter(id => !layout.hidden.includes(id));
+    const paired = !layout.double && visible.indexOf("resume") === visible.indexOf("brief") + 1 && visible.indexOf("brief") >= 0;
+    let pairSlot = null;
+    for (const id of layout.order) {
+      if (layout.hidden.includes(id) || (paired && id === "resume")) continue;
+      if (paired && id === "brief") {
+        const pair = grid.createDiv({ cls: "launchpad-home-slot launchpad-work-start" });
+        pairSlot = pair;
+        for (const card of ["brief", "resume"]) {
+          const slot = pair.createDiv({ cls: "launchpad-home-slot" });
+          slot.dataset.card = card;
+          slots.set(card, slot);
+        }
+        continue;
+      }
+      const slot = grid.createDiv({ cls: "launchpad-home-slot" });
+      slot.dataset.card = id;
+      slots.set(id, slot);
+    }
+    if (slots.has("pins") && layout.pins.length) {
+      const { body } = this.card(slots.get("pins"), "pin", HOME_CARDS.pins);
+      const buttons = body.createDiv({ cls: "launchpad-actions" });
+      const choices = this.homeChoices();
+      for (const pin of layout.pins) {
+        const label = choices.get(pin), value = pin.slice(pin.indexOf(":") + 1);
+        const button = addButton(buttons, label || t("入口已失效", "Unavailable"));
+        button.title = value;
+        button.disabled = !label;
+        button.addEventListener("click", () => {
+          if (pin.startsWith("note:")) return this.view.openTarget(value, label);
+          if (!this.app.commands?.executeCommandById(value)) new Notice(t("当前无法执行此命令", "Command unavailable"));
+        });
+      }
+    }
+    if ((slots.has("brief") || slots.has("resume")) && !this.renderWorkStart(slots.get("brief"), slots.get("resume"))) pairSlot?.empty();
+    const showActions = slots.has("actions") ? this.renderActionCard(slots.get("actions")) : () => this.plugin.openActionBoard();
+    if (slots.has("strip")) this.renderTodayStrip(slots.get("strip"), showActions);
+    if (slots.has("pending")) this.renderPendingCenter(slots.get("pending"));
+    if (slots.has("projects") && this.snapshots.scenes?.projects.length) this.renderLifecycle(slots.get("projects"), topic);
+    if (slots.has("recent")) this.renderTopicScene(slots.get("recent"), topic);
+    if (slots.has("flow")) this.renderFlow(slots.get("flow"), topic);
+    if (slots.has("agent")) this.renderAgentCenter(slots.get("agent"));
+    if (slots.has("tools")) this.renderToolCard(slots.get("tools"));
+    if (slots.has("health")) this.renderSystemSummary(slots.get("health"));
+    const findings = this.snapshots.health?.data?.findings;
+    if (slots.has("issues") && Array.isArray(findings)) this.renderFindingGroups(slots.get("issues"), findings);
+    if (![...slots.values()].some(slot => slot.children.length)) grid.createDiv({ cls: "launchpad-empty-tip", text: t("暂无可显示的卡片，可在「自定义首页」中调整。", "No cards to show. Adjust Customize home.") });
+  }
+
+  homeChoices() {
+    const choices = new Map(this.app.vault.getMarkdownFiles().map(file => [`note:${file.path}`, file.basename]));
+    for (const project of this.snapshots.scenes?.projects || []) choices.set(`note:${project.path}`, project.title);
+    for (const command of this.app.commands?.listCommands?.() || []) choices.set(`command:${command.id}`, command.name);
+    return choices;
+  }
+
+  renderTopicScene(parent, topic) {
+    const prefix = `Topics/${topic}/`, pages = this.pages.filter(page => page.path.startsWith(prefix));
+    const caps = this.capabilities.perTopic[topic];
+    const { body, actions } = this.card(parent, "files", t("近期资料", "Recent material"));
+    if (caps.hasContentProjects && this.hasTab("create") && topic === primaryContentTopic(this.capabilities))
+      addButton(actions, t("继续创作 ↗", "Create ↗")).addEventListener("click", () => this.showTab("create"));
+    for (const [label, path] of [[t("大盘", "Dashboard"), caps.dashboardPath], [t("总览", "Overview"), caps.basePath], [t("收件箱", "Inbox"), caps.inboxPath]]) {
+      if (path) addButton(actions, label).addEventListener("click", () => this.view.openTarget(path, label));
+    }
+    const recent = pages.filter(page => !/^(system|content-projects|projects)\//.test(page.path.slice(prefix.length)) && page.type !== "project")
+      .sort((left, right) => right.mtime - left.mtime).slice(0, 8);
+    if (!recent.length) body.createDiv({ cls: "launchpad-empty-tip", text: t("暂无近期资料", "No recent material") });
+    for (const page of recent) this.row(body, page.title, { rightText: dateKey(page.mtime), onClick: () => this.view.openTarget(page.path, page.title) });
+  }
+
+  renderLifecycle(parent, topic) {
+    const { projects, topics, threshold, linked } = this.snapshots.scenes;
+    const items = topic ? projects.filter(item => item.topic === topic) : projects;
+    if (!items.length) return;
+    const names = new Map(topics), filters = this.view.projectFilters ||= new Map();
+    const { body } = this.card(parent, "folder-kanban", t("项目进展", "Projects"), { cls: "launchpad-lifecycle", badge: items.length });
+    const tools = body.createDiv({ cls: "launchpad-pending-filters" });
+    const select = tools.createEl("select", { attr: { "aria-label": t("筛选项目", "Filter projects") } });
+    const matches = (item, key) => key === "all" || (key === "alerts" ? item.flags.length : item.group === key);
+    for (const [key, label] of Object.entries({ all: t("全部项目", "All projects"), alerts: t("需关注", "Needs attention"), ...PROJECT_GROUPS })) {
+      const count = items.filter(item => matches(item, key)).length;
+      select.createEl("option", { text: `${label} · ${count}`, attr: { value: key } });
+    }
+    select.value = filters.get(topic) || "all";
+    tools.createSpan({ cls: "launchpad-agent-hint", text: t(`进行中项目 ${threshold} 天无更新视为停滞`, `Active projects stall after ${threshold} days without updates`) });
+    const list = body.createDiv(), more = addButton(body, t("显示更多", "Show more"));
+    let limit = 5;
+    const draw = () => {
+      list.empty();
+      const rows = items.filter(item => matches(item, select.value));
+      more.hidden = rows.length <= limit;
+      if (!rows.length) list.createDiv({ cls: "launchpad-empty-tip", text: t("此筛选下没有项目", "No matching projects") });
+      for (const item of rows.slice(0, limit)) {
+        const row = list.createDiv({ cls: "launchpad-project-detail" });
+        const title = row.createDiv({ cls: "launchpad-row-title", text: item.title });
+        makeClickable(title, () => this.view.openTarget(item.path, item.title), item.title);
+        const detail = [names.get(item.topic), PROJECT_GROUPS[item.group], (CONTENT_STATUS_LABEL[item.status] || item.group === "unknown") && contentStatusLabel(item.status), stageLabel(item.stage),
+          item.updated && t(`更新 ${dateKey(item.updated)}`, `Updated ${dateKey(item.updated)}`),
+          item.planned && t(`计划 ${item.planned}`, `Planned ${item.planned}`), item.readOnly && t("只读", "Read-only")];
+        row.createDiv({ cls: "launchpad-agent-hint", text: detail.filter(Boolean).join(" · ") });
+        if (item.next) row.createDiv({ text: t(`下一步：${item.next}`, `Next: ${item.next}`) });
+        const labels = { stalled: t(`${item.idle} 天无更新`, `${item.idle} days idle`), late: t("已过计划日", "Past plan date"),
+          missingNext: t("缺少下一步", "Next step missing"), openActions: t("仍有未完成行动", "Actions still open"),
+          checkStatus: t("行动已完成，请核对项目状态", "Action completed since last update; check status"),
+          invalid: t("项目配置读取失败", "Project configuration unavailable") };
+        const alerts = item.flags.map(flag => labels[flag]);
+        if (alerts.length) row.createDiv({ cls: "launchpad-project-alert", text: alerts.join(" · ") });
+        if (!item.tasks.length) row.createDiv({ cls: "launchpad-agent-hint", text: linked ? t("未找到关联行动", "No linked actions found") : t("行动关联不可用", "Action links unavailable") });
+        for (const task of item.tasks) this.row(row, task.title, { rightText: task.done ? t("行动已完成", "Action done") : t("行动未完成", "Action open"),
+          onClick: () => this.plugin.tempoApi()?.revealTask ? this.plugin.openAction(task) : this.plugin.openActionBoard() });
+      }
+    };
+    select.addEventListener("change", () => { filters.set(topic, select.value); limit = 5; draw(); });
+    more.addEventListener("click", () => { limit += 10; draw(); });
+    draw();
   }
 
   renderTodayStrip(parent, showTodayActions) {
@@ -1326,29 +1903,120 @@ class LaunchpadRenderer {
     }
   }
 
-  renderTodayProjects(parent) {
-    const topic = primaryContentTopic(this.capabilities);
-    if (!topic) return;
-    const prefix = `${contentProjectsPath(topic)}/`, controls = new Map(), projects = [], revIdx = STAGE_ORDER.indexOf("reviewing");
-    for (const p of this.pages) if (p.content_role === "project-control" && p.path === `${p.folder}/project.md` && p.folder.startsWith(prefix)) controls.set(p.folder, p);
+  todayProjects() {
+    if (this._todayProjects) return this._todayProjects;
+    const prefixes = (this.capabilities?.contentTopics || []).map(topic => `${contentProjectsPath(topic)}/`);
+    if (!prefixes.length || !this.hasTab("create")) return [];
+    const controls = new Map(), projects = [], revIdx = STAGE_ORDER.indexOf("reviewing");
+    for (const p of this.pages) if (p.content_role === "project-control" && p.path === `${p.folder}/project.md`) controls.set(p.folder, p);
     for (const article of this.summary.articles) {
-      if (article.path !== `${article.folder}/article.md`) continue;
+      if (!prefixes.some(prefix => article.folder.startsWith(prefix)) || article.path !== `${article.folder}/article.md`) continue;
       const control = controls.get(article.folder), state = control || article, si = STAGE_ORDER.indexOf(state.stage);
       if (state.status !== "draft" || si < 0 || si >= revIdx || ["scheduled", "live", "withdrawn"].includes(state.publication_status)) continue;
-      const planned = textOr(control?.frontmatter?.planned_publish_at);
-      projects.push({ article, stage: state.stage, planned: isDateKey(planned) ? planned : "", updated: Math.max(knownTimestamp(state.frontmatter?.updated_at) ?? 0, control?.mtime ?? 0, article.mtime) });
+      const planned = textOr(state.frontmatter?.planned_publish_at);
+      projects.push({ path: article.path, controlPath: control?.path, title: articleLabel(article), stage: state.stage,
+        next: textOr(state.frontmatter?.next_action).trim(), sourceId: contentPublishSourceId(article.folder.split("/").pop(), article.folder),
+        planned: isDateKey(planned) ? planned : "", updated: Math.max(knownTimestamp(state.frontmatter?.updated_at) ?? 0, control?.mtime ?? 0, article.mtime) });
     }
-    if (!projects.length) return;
-    projects.sort((a, b) => Number(Boolean(b.planned)) - Number(Boolean(a.planned)) || a.planned.localeCompare(b.planned) || b.updated - a.updated || a.article.path.localeCompare(b.article.path));
-    const today = dateKey(new Date());
-    this.listCard(parent, "folder-open", t("继续创作", "Keep creating"), projects.slice(0, 3), "", (list, { article, stage, planned }) => {
-      const label = articleLabel(article);
-      const { right } = this.row(list, label, { onClick: () => this.view.openTarget(article.path, label), ariaLabel: t(`打开内容项目：${label}`, `Open content project: ${label}`) });
-      right.createSpan({ cls: "launchpad-badge", text: stageLabel(stage) });
-      const pub = publishCountdown({ planned_publish_at: planned }, today);
-      if (pub) right.createSpan({ cls: `launchpad-action-due ${pub.tone}`.trim(), text: pub.text });
-      addIcon(right, "chevron-right", "launchpad-judge-go");
+    return (this._todayProjects = projects.sort((a, b) => Number(Boolean(b.planned)) - Number(Boolean(a.planned)) || a.planned.localeCompare(b.planned) || b.updated - a.updated || a.path.localeCompare(b.path)));
+  }
+
+  renderWorkStart(briefSlot, resumeSlot) {
+    const today = dateKey(new Date()), key = workKey(this.app);
+    const prefs = workPreferences(key, today), projects = this.todayProjects();
+    const tasks = this.plugin.usesTempo() && (!this.plugin.overviewDay || this.plugin.overviewDay === today) ? this.bucketTasks().open : [];
+    const work = resumeWork(this.pages, projects, this.snapshots.recent || [], prefs, tasks);
+    const brief = briefSlot ? todayBrief({ tasks, projects, today, hidden: prefs.skipped, stallDays: Number(this.plugin.settings.stallDays) || 14, backlog: this.snapshots.signals?.memoBacklog, inbox: this.profile.features.workGrid ? this.summary.inbox : [] }) : [];
+    this.briefTasks = new Set(brief.filter(item => item.task).map(item => item.key));
+    if (!brief.length && !work.length && !prefs.hidden.length) return false;
+    briefSlot?.addClass("launchpad-work-start");
+    resumeSlot?.addClass("launchpad-work-start");
+    const save = async (changes) => {
+      const value = JSON.stringify({ ...workPreferences(key, today), ...changes });
+      lsSet(key, value);
+      if (lsGet(key) !== value) return new Notice(t("未能保存工作台偏好", "Could not save launchpad preferences"));
+      const top = this.view.contentEl.scrollTop;
+      await this.view.render();
+      this.view.contentEl.scrollTop = top;
+      this.view.contentEl.querySelector(".launchpad-work-start [role=button], .launchpad-action-seg button")?.focus({ preventScroll: true });
+    };
+    const action = (parent, icon, label, handler) => {
+      const button = addButton(parent, "", "launchpad-row-action");
+      button.setAttribute("aria-label", label); button.setAttribute("title", label);
+      addIcon(button, icon); button.addEventListener("click", handler);
+    };
+    const entry = (list, item, detail, label, open) => {
+      const row = list.createDiv({ cls: "launchpad-breakdown-row" }), left = row.createDiv({ cls: "launchpad-row-left" });
+      left.createDiv({ cls: "launchpad-row-title", text: item.title });
+      left.createDiv({ cls: "launchpad-work-detail", text: detail }).setAttribute("title", detail);
+      makeClickable(left, open, label);
+      return row.createDiv({ cls: "launchpad-row-right" });
+    };
+    const openTask = task => this.plugin.openAction(task, (path, title) => this.view.openTarget(path, title));
+    if (brief.length) this.listCard(briefSlot, "list-checks", t("今日简报", "Today’s brief"), brief, "", (list, item) => {
+      const right = entry(list, item, item.reason, `${item.title} · ${item.reason}`, () => item.task ? openTask(item.task) : item.backlog ? this.plugin.openMemoBacklog(item.backlog) : this.view.openTarget(item.path, item.title));
+      action(right, "clock", t(`今天不再推荐：${item.title}`, `Skip today: ${item.title}`), () => save({ skipped: [...prefs.skipped, item.key] }));
+    }, { cls: "launchpad-brief" });
+    if (!resumeSlot || (!work.length && !prefs.hidden.length)) return true;
+    const { actions } = this.listCard(resumeSlot, "history", t("继续上次的工作", "Resume work"), work, t("已隐藏最近的工作", "Recent work hidden"), (list, item) => {
+      const topic = item.path.startsWith("Topics/") ? item.path.split("/")[1] : "Core";
+      const pub = publishCountdown({ planned_publish_at: item.planned }, today);
+      const detail = [item.pinned && t("已固定", "Pinned"), topic, item.stage && stageLabel(item.stage), pub?.text, t(`更新于 ${formatShortDate(item.updated)}`, `Updated ${formatShortDate(item.updated)}`), item.next || item.task?.title].filter(Boolean).join(" · ");
+      const label = item.stage ? t(`打开内容项目：${item.title}`, `Open content project: ${item.title}`) : t(`打开：${item.title}`, `Open: ${item.title}`);
+      const right = entry(list, item, detail, label, () => this.view.openTarget(item.path, item.title));
+      if (item.task) action(right, "square-check", `Tempo: ${item.task.title}`, () => openTask(item.task));
+      const unpinned = prefs.pinned.filter(path => path !== item.path);
+      action(right, item.pinned ? "pin-off" : "pin", item.pinned ? t(`取消固定：${item.title}`, `Unpin: ${item.title}`) : t(`固定：${item.title}`, `Pin: ${item.title}`), () => save({ pinned: item.pinned ? unpinned : [item.path, ...unpinned].slice(0, 3) }));
+      action(right, "eye-off", t(`隐藏：${item.title}`, `Hide: ${item.title}`), () => save({ pinned: unpinned, hidden: [...prefs.hidden, item.path] }));
+      action(right, "clock", t(`今天隐藏：${item.title}`, `Hide today: ${item.title}`), () => save({ skipped: [...prefs.skipped, `work:${item.path}`] }));
     }, { cls: "launchpad-today-projects" });
+    if (prefs.hidden.length) addButton(actions, t("恢复隐藏", "Restore hidden")).addEventListener("click", () => save({ hidden: [] }));
+    return true;
+  }
+
+  agentScopes() {
+    const scopes = new Map(), add = (path, title, kind) => {
+      if (!scopes.has(path) && this.app.vault.getAbstractFileByPath(path) instanceof TFile) scopes.set(path, { path, title, kind });
+    };
+    const active = this.app.workspace.getActiveFile?.();
+    if (active?.path?.endsWith(".md")) add(active.path, active.basename, t("当前笔记", "Current note"));
+    for (const project of this.todayProjects()) add(project.path, project.title, t("内容项目", "Project"));
+    for (const item of resumeWork(this.pages, this.todayProjects(), this.snapshots.recent || [])) add(item.path, item.title, t("最近工作", "Recent"));
+    return [...scopes.values(), { path: "", title: t("今天的工作台", "Today's workspace"), kind: t("总览", "Overview") }];
+  }
+
+  renderAgentCenter(parent) {
+    const { actions, body } = this.card(parent, "bot", t("Agent 工作中心", "Agent center"), { cls: "launchpad-agent" });
+    addButton(actions, t("生成交接", "Prepare handoff"), "launchpad-btn is-primary").addEventListener("click", () => new AgentHandoffModal(this.app, this).open());
+    body.createDiv({ cls: "launchpad-agent-hint", text: t("这里只准备上下文和预览检查，不改笔记；对话和修改仍在你的 Agent 里做。", "Prepares context and previews checks without changing notes. Conversations and edits stay in your agent.") });
+    const list = body.createDiv({ cls: "launchpad-agent-list" });
+    const row = (icon, name, detail, button, label, run) => {
+      const item = list.createDiv({ cls: "launchpad-agent-row" });
+      addIcon(item, icon);
+      const text = item.createDiv({ cls: "launchpad-agent-text" });
+      text.createDiv({ cls: "launchpad-row-title", text: name });
+      const note = text.createDiv({ cls: "launchpad-work-detail", text: detail });
+      const control = addButton(item, button, "launchpad-row-action");
+      control.setAttribute("aria-label", label);
+      control.addEventListener("click", () => run(note));
+      return control;
+    };
+    if (this.profile.features.workGrid) {
+      const blocked = !this.plugin.canRunAnks() ? t("需要电脑端本地 CLI", "Needs the desktop CLI") : !this.plugin.settings.allowSnapshotRefresh ? t("设置里已关闭本地命令", "Local commands are off in settings") : "";
+      const runs = this.view.agentRuns ||= {};
+      for (const [kind, check] of Object.entries(AGENT_CHECKS)) {
+        const control = row(check.icon, check.name, blocked || runs[kind] || check.input, t("预览", "Preview"), t(`预览：${check.name}`, `Preview: ${check.name}`),
+          note => new AgentCheckModal(this.app, this, kind, summary => { runs[kind] = summary; note.setText(summary); }).open());
+        control.disabled = Boolean(blocked);
+      }
+    }
+    const weekly = t("周复盘素材", "Weekly review material");
+    row("calendar-range", weekly, t("最近 7 天完成的行动和发布，加上当前项目和节奏", "Completed actions and publishing from the last 7 days, plus current projects and rhythm"), t("生成", "Draft"), t(`生成：${weekly}`, `Draft: ${weekly}`), () => new AgentHandoffModal(this.app, this, { weekly: true }).open());
+    const project = this.todayProjects()[0];
+    if (project) {
+      const name = t("推进项目下一步", "Project next step");
+      row("arrow-right-circle", name, project.title, t("交接", "Hand off"), t(`交接：${name}`, `Hand off: ${name}`), () => new AgentHandoffModal(this.app, this, { path: project.path }).open());
+    }
   }
 
   renderToolCard(parent) {
@@ -1367,23 +2035,131 @@ class LaunchpadRenderer {
     }
   }
 
-  renderTodayReviewSummary(parent) {
-    const queues = this.getReviewQueues(), wbCounts = new Map(), toReview = () => this.showTab("review"), backlog = this.snapshots.signals?.memoBacklog;
-    for (const f of queues.writebacks) { const l = reviewFindingCategory(f); wbCounts.set(l, (wbCounts.get(l) || 0) + 1); }
-    const pending = [
-      ...[...wbCounts.entries()].map(([l, c]) => [c, l, toReview]), [queues.reviewingProjects.length, t("内容待复盘", "Content to review"), toReview],
-      [queues.staleInbox.length, STALE_INBOX_LABEL, toReview],
-      ...(backlog ? [[Number(backlog.pending), t(`近 ${backlog.days} 天的速记还没去处`, `Memos from the last ${backlog.days} days with no destination`), () => this.plugin.openMemoBacklog(backlog)]] : []),
-    ].filter(([c]) => c > 0);
-    const { actions, body } = this.card(parent, "check-circle", t("待你判断", "Needs your call"));
-    addButton(actions, t("打开复盘 ↗", "Open review ↗")).addEventListener("click", toReview);
-    if (!pending.length) { this.renderEmpty(body, t("暂无待复盘事项", "Nothing to review")); return; }
-    const list = body.createDiv({ cls: "launchpad-judge-list" });
-    for (const [count, label, open] of pending.sort((a, b) => b[0] - a[0])) {
-      const row = list.createDiv({ cls: "launchpad-judge-row" });
-      row.createSpan({ cls: "launchpad-judge-count", text: String(count) }); row.createSpan({ cls: "launchpad-judge-label", text: label });
-      addIcon(row, "chevron-right", "launchpad-judge-go"); makeClickable(row, open, t(`${label} ${count} 项`, `${label}: ${count}`));
+  renderPendingCenter(parent) {
+    const today = dateKey(new Date()), key = `${workKey(this.app)}:pending`;
+    const state = this.view.pendingState ||= { expanded: false, paused: false, source: "all", urgency: "all", age: "all", limit: 8 };
+    const { health, signals, crispPlugins } = this.snapshots, backlog = signals?.memoBacklog;
+    const tempo = this.plugin.usesTempo() && (!this.plugin.overviewDay || this.plugin.overviewDay === today);
+    const full = this.profile.features.workGrid, projects = [...this.todayProjects()];
+    if (this.hasTab("create")) {
+      const controls = new Map(this.pages.filter(page => page.content_role === "project-control").map(page => [page.folder, page]));
+      for (const article of this.summary.articles) {
+        if (article.path !== `${article.folder}/article.md`) continue;
+        const control = controls.get(article.folder) || article;
+        if (control.stage === "reviewing") projects.push({ path: article.path, title: articleLabel(article), stage: control.stage, updated: control.mtime });
+      }
     }
+    const items = pendingItems({ today, tasks: tempo ? this.bucketTasks().open : [], backlog, projects,
+      inbox: full ? this.summary.inbox : [], findings: full ? this.getReviewQueues().findings : [], plugins: crispPlugins?.items });
+    const notes = [];
+    if (!tempo) notes.push(t("Tempo 行动不可用", "Tempo unavailable"));
+    if (!backlog) notes.push(t("Pulse 速记不可用", "Pulse memos unavailable"));
+    else if (backlog.to && backlog.to !== today) notes.push(t(`速记截至 ${backlog.to}`, `Memos through ${backlog.to}`));
+    if (full) {
+      const age = snapshotAge(health?.generated_at);
+      if (!Array.isArray(health?.data?.findings)) notes.push(t("未读取到健康快照", "Health snapshot unavailable"));
+      else if (age === null || age > 24 || this.plugin.autoSyncLastError) notes.push(t(`健康检查为上次结果 · ${snapshotAgeLabel(age)}`, `Last health result · ${snapshotAgeLabel(age)}`));
+    }
+    const { actions, body, title } = this.card(parent, "inbox", t("待处理中心", "Pending center"), { cls: "launchpad-pending" });
+    const badge = title.createSpan({ cls: "launchpad-badge" });
+    const toggle = addButton(actions, "");
+    if (this.hasTab("review")) addButton(actions, t("打开复盘 ↗", "Open review ↗")).addEventListener("click", () => this.showTab("review"));
+    const open = item => {
+      if (item.task) return this.plugin.tempoApi()?.revealTask ? this.plugin.openAction(item.task) : this.plugin.openActionBoard();
+      if (item.backlog) return this.plugin.openMemoBacklog(item.backlog);
+      if (item.path && this.app.vault.getAbstractFileByPath(item.path) instanceof TFile) return this.view.openTarget(item.path, item.title);
+      this.showTab("system");
+    };
+    const count = rows => rows.reduce((total, item) => total + item.count, 0);
+    const redraw = (focus, reset = true) => {
+      if (reset) state.limit = 8;
+      draw();
+      (body.querySelector(focus) || toggle).focus?.({ preventScroll: true });
+    };
+    const change = (item, mode) => {
+      const prefs = pendingPreferences(key, today);
+      if (mode) prefs.set(item.key, mode); else prefs.delete(item.key);
+      const value = JSON.stringify(Object.fromEntries(prefs));
+      lsSet(key, value);
+      if (lsGet(key) !== value) return new Notice(t("未能保存提醒偏好", "Could not save reminder preferences"));
+      redraw(".launchpad-pending-entry [role=button]", false);
+    };
+    const draw = () => {
+      const prefs = pendingPreferences(key, today);
+      const active = items.filter(item => !prefs.has(item.key)), paused = items.filter(item => prefs.has(item.key));
+      badge.setText(String(count(active)));
+      toggle.setText(state.expanded ? t("收起", "Collapse") : t("展开处理", "View items"));
+      toggle.setAttribute("aria-expanded", String(state.expanded));
+      body.empty();
+      if (!state.expanded) {
+        const list = body.createDiv({ cls: "launchpad-judge-list" });
+        for (const [source, name] of Object.entries(PENDING_SOURCES)) {
+          const group = active.filter(item => item.source === source);
+          if (!group.length) continue;
+          const row = list.createDiv({ cls: "launchpad-judge-row" });
+          row.createSpan({ cls: "launchpad-judge-count", text: String(count(group)) });
+          const label = source === "inbox" && group.some(item => item.age > 3) ? `${name} · ${STALE_INBOX_LABEL} ${group.filter(item => item.age > 3).length}` : name;
+          row.createSpan({ cls: "launchpad-judge-label", text: label });
+          addIcon(row, "chevron-right", "launchpad-judge-go");
+          makeClickable(row, () => {
+            if (source === "pulse") return open(group[0]);
+            Object.assign(state, { expanded: true, paused: false, source, age: "all", urgency: "all" });
+            redraw("select");
+          }, `${label} ${count(group)}`);
+        }
+        if (!active.length) this.renderEmpty(list, t("当前来源暂无待处理事项", "Nothing pending from available sources"));
+        if (paused.length) addButton(body, t(`已暂缓 / 不再提示 ${count(paused)}`, `Later / muted ${count(paused)}`)).addEventListener("click", () => {
+          Object.assign(state, { expanded: true, paused: true, source: "all", age: "all", urgency: "all" }); redraw("select");
+        });
+      } else {
+        const bar = body.createDiv({ cls: "launchpad-pending-filters" });
+        const filter = (field, label, options) => {
+          const select = bar.createEl("select", { attr: { "aria-label": label, "data-filter": field } });
+          for (const [value, text] of Object.entries(options)) select.createEl("option", { text, attr: { value } });
+          select.value = state[field];
+          select.addEventListener("change", () => { state[field] = select.value; redraw(`[data-filter="${field}"]`); });
+        };
+        filter("source", t("筛选来源", "Filter source"), { all: t("全部来源", "All sources"), ...PENDING_SOURCES });
+        filter("urgency", t("筛选紧急程度", "Filter urgency"), { all: t("所有紧急程度", "Any urgency"), urgent: t("逾期或阻塞", "Overdue or blocked"), soon: t("今天或临近", "Today or soon"), normal: t("常规", "Normal") });
+        filter("age", t("筛选积压时间", "Filter age"), { all: t("不限时间", "Any age"), 3: t("至少 3 天", "3+ days"), 7: t("至少 7 天", "7+ days"), 14: t("至少 14 天", "14+ days") });
+        if (state.paused || paused.length) {
+          const switchList = addButton(bar, state.paused ? t("待处理列表", "Active items") : t(`已暂缓 / 不再提示 ${count(paused)}`, `Later / muted ${count(paused)}`));
+          switchList.addEventListener("click", () => { state.paused = !state.paused; redraw("select"); });
+        }
+        const rows = (state.paused ? paused : active).filter(item => (state.source === "all" || item.source === state.source) &&
+          (state.urgency === "all" || state.urgency === ["urgent", "soon", "normal"][item.rank]) &&
+          (state.age === "all" || item.age >= Number(state.age)));
+        const hint = state.age === "all" ? t("仅调整本机待处理中心的提示", "Reminders affect only this device’s pending center") : t("按逾期或未更新天数筛选，不含时间未知项", "Days overdue or since update; unknown ages excluded");
+        body.createDiv({ cls: "launchpad-action-note", text: t(`匹配 ${count(rows)} 项 · ${hint}`, `${count(rows)} matching · ${hint}`) });
+        if (!rows.length) this.renderEmpty(body, t("没有符合筛选条件的事项", "No matching items"));
+        for (const item of rows.slice(0, state.limit)) {
+          const row = body.createDiv({ cls: "launchpad-pending-entry" }), link = row.createDiv();
+          link.createDiv({ cls: "launchpad-row-title", text: item.title });
+          const detail = [PENDING_SOURCES[item.source], item.reason, item.snapshot && t("健康快照", "Health snapshot"),
+            item.age > 0 && !item.task && t(`${item.age} 天未更新`, `Updated ${enDays(item.age)} ago`),
+            state.paused && (prefs.get(item.key) === "mute" ? t("不再提示", "Muted") : t("明天提醒", "Tomorrow"))].filter(Boolean).join(" · ");
+          link.createDiv({ cls: "launchpad-work-detail", text: detail }).setAttribute("title", item.path || detail);
+          makeClickable(link, () => open(item), t(`处理：${item.title} · ${detail}`, `Open: ${item.title} · ${detail}`));
+          const buttons = row.createDiv({ cls: "launchpad-actions" });
+          const option = (text, mode) => {
+            const button = addButton(buttons, text, "launchpad-row-action");
+            button.setAttribute("aria-label", `${text}：${item.title}`);
+            button.addEventListener("click", () => change(item, mode));
+          };
+          if (state.paused) option(t("恢复提示", "Restore"), null);
+          else {
+            option(t("明天提醒", "Tomorrow"), today);
+            option(item.backlog ? t("不再提示速记组", "Mute memo group") : t("不再提示", "Mute"), "mute");
+          }
+        }
+        if (rows.length > state.limit) addButton(body, t(`显示更多 · 余 ${rows.length - state.limit} 行`, `Show more · ${rows.length - state.limit} left`)).addEventListener("click", () => {
+          const index = state.limit; state.limit += 8; draw(); body.querySelectorAll(".launchpad-pending-entry [role=button]")[index]?.focus();
+        });
+      }
+      if (notes.length) body.createDiv({ cls: "launchpad-action-note", text: notes.join(" · ") });
+    };
+    toggle.addEventListener("click", () => { state.expanded = !state.expanded; draw(); });
+    draw();
   }
 
   renderSystemSummary(parent) {
@@ -1477,8 +2253,67 @@ class LaunchpadRenderer {
     return (this._reviewQueues = { tasks: tasks || [], openTasks, completedTasks, healthData, findings, writebacks, staleInbox, contentProjects, reviewingProjects: contentProjects.filter((p) => textOr(p.stage).toLowerCase() === "reviewing") });
   }
 
+  renderFlow(parent, topic) {
+    const cache = this.flowCache ||= new Map();
+    if (!cache.has(topic)) cache.set(topic, knowledgeFlow(this.pages, this.app.metadataCache?.resolvedLinks, topic));
+    const flow = cache.get(topic);
+    if (![flow.raw, flow.source, flow.knowledge, flow.output, flow.missing].some(items => items.length)) return;
+    const { body } = this.card(parent, "git-fork", HOME_CARDS.flow, { cls: "launchpad-flow" });
+    const stages = body.createDiv({ cls: "launchpad-flow-stages" }), filters = body.createDiv({ cls: "launchpad-actions" });
+    const hint = body.createDiv({ cls: "launchpad-agent-hint" }), list = body.createDiv();
+    const more = addButton(body, t("显示更多", "Show more"));
+    const labels = {
+      raw: t("原始采集", "Raw"), source: t("来源整理", "Source"), knowledge: t("知识沉淀", "Knowledge"), output: t("产出应用", "Output"),
+      fresh: t("本周新增材料", "New raw this week"), stale: t("收件箱满 7 天", "Inbox ≥ 7 days"),
+      unlinked: t("暂无引用记录", "No recorded links"), reused: t("多项目或文章引用", "Reused across works"),
+      inputs: t("未见产出的 Topic 材料", "Inputs without recorded outputs"), missing: t("元数据待补", "Missing metadata"),
+    };
+    const scope = t("仅统计 Topic 内有记录的笔记，含草稿。各阶段独立计数，不代表转化率。", "Recorded Topic notes including drafts. Independent counts, not conversion rates.");
+    let selected = "", limit = 6;
+    const buttons = new Map();
+    const open = (host, page, prefix = "") => {
+      const button = addButton(host, prefix + page.path, "launchpad-flow-path");
+      button.addEventListener("click", () => this.view.openTarget(page.path, page.title));
+    };
+    const draw = () => {
+      list.empty();
+      for (const [key, button] of buttons) button.setAttribute("aria-pressed", String(selected === key));
+      const rows = flow[selected] || [];
+      more.hidden = rows.length <= limit;
+      const note = !flow.unlinked ? t("引用索引不可用，仅展示已知来源。", "Link index unavailable; recorded sources only.") :
+        selected === "missing" ? t("缺少类型或采集日期，未将修改时间当作创建日期。", "Missing type or capture date. Modified times are not creation dates.") :
+        selected === "unlinked" ? t("未发现来自其他记录的链接或来源标记，不代表没有价值。", "No recorded references from other notes. This does not measure value.") : "";
+      hint.setText([scope, note, selected && !rows.length && t("暂无记录", "No records")].filter(Boolean).join(" "));
+      for (const page of rows.slice(0, limit)) {
+        const entry = list.createDiv({ cls: "launchpad-flow-entry" });
+        open(entry, page);
+        const sources = flow.outgoing.get(page.path) || [], refs = flow.incoming.get(page.path) || [];
+        if (!sources.length && !refs.length) continue;
+        const details = entry.createEl("details");
+        details.createEl("summary", { text: t(`引用 ${sources.length || "—"} · 被引用 ${refs.length || "—"}`, `Links ${sources.length || "—"} · Backlinks ${refs.length || "—"}`) });
+        details.addEventListener("toggle", () => {
+          if (!details.open || details.children.length > 1) return;
+          for (const source of sources) open(details, source, "→ ");
+          for (const ref of refs) open(details, ref, "← ");
+        });
+      }
+    };
+    for (const [key, label] of Object.entries(labels)) {
+      const stage = ["raw", "source", "knowledge", "output"].includes(key);
+      const rows = flow[key];
+      if (!stage && !rows?.length && key !== "unlinked") continue;
+      const button = addButton(stage ? stages : filters, label);
+      button.createSpan({ text: rows?.length ? ` ${rows.length}` : rows ? t(" · 暂无记录", " · No records") : t(" · 未知", " · Unknown") });
+      buttons.set(key, button);
+      button.addEventListener("click", () => { selected = selected === key ? "" : key; limit = 6; draw(); });
+    }
+    more.addEventListener("click", () => { limit += 12; draw(); });
+    draw();
+  }
+
   renderKnowledge() {
     this.renderKpis(this.panels.knowledge);
+    this.renderFlow(this.panels.knowledge, "");
     if (this.profile.features.workGrid) this.renderWorkGrid(this.panels.knowledge);
     const active = this.capabilities?.topics?.length ? this.summary.active.filter((p) => p.path.startsWith("Topics/")) : this.summary.active;
     const { body } = this.card(this.panels.knowledge, "activity", t("近 7 天更新", "Updated in 7 days"), { badge: t(`${active.length} 篇`, String(active.length)) });
@@ -1669,11 +2504,15 @@ class CrispLaunchpadView extends ItemView {
     ]);
     if (nonce !== this.renderNonce) return;
     const { pages, reusedAll } = collectPagesWithStatus(this.app), now = new Date(), todayKey = dateKey(now);
+    const scenes = this.plugin.settings.workspaceMode === "actions-only" ? null : await readScenes(this.plugin, pages, todayKey);
+    if (nonce !== this.renderNonce) return;
+    const recent = this.app.workspace.getLastOpenFiles?.() || [];
     const sig = {
-      actions, health, content, index, profileId, caps: this.plugin.lastCapabilities, pagesLen: pages.length,
+      actions, health, content, index, profileId, caps: this.plugin.lastCapabilities, pagesLen: pages.length, sceneSig: JSON.stringify(scenes),
+      workKey: JSON.stringify([recent, lsGet(workKey(this.app)), lsGet(`${workKey(this.app)}:pending`), this.plugin.overviewDay, signals?.memoBacklog?.to]),
       todayKey, usesTempo: this.plugin.usesTempo(), err: textOr(this.plugin.autoSyncLastError),
       allowRefresh: this.plugin.settings.allowSnapshotRefresh, autoRoute: this.plugin.settings.autoRouteEnabled,
-      tasksSig: (tasks || []).map((t) => `${t.id}|${t.title}|${t.bucket}|${t.start}|${t.startTime}|${plannedPassed(t, now.getTime())}|${t.due}|${t.done}|${t.project}`).join("\n"),
+      tasksSig: (tasks || []).map((t) => `${t.id}|${t.title}|${t.bucket}|${t.start}|${t.startTime}|${plannedPassed(t, now.getTime())}|${t.due}|${t.done}|${t.project}|${t.sourceId}`).join("\n"),
       sigKey: `${signals?.pulse?.score}|${signals?.pulse?.streak}|${signals?.pulse?.memos?.pending}|${signals?.memoBacklog?.pending}|${signals?.memoBacklog?.days}|${signals?.completed}|${signals?.recent?.streak}|${(signals?.recent?.days || []).map((d) => `${d.date}:${d.recorded}:${d.active}:${d.score}:${d.focusMinutes}:${d.tasksCompleted}`).join(",")}`,
       crispKey: `${crispPlugins?.checkedAt}|${(crispPlugins?.items || []).map((i) => `${i.id}:${i.version}:${i.latest}:${i.enabled}:${i.licensed}:${i.missing.length}`).join(",")}`,
     };
@@ -1682,7 +2521,7 @@ class CrispLaunchpadView extends ItemView {
         prev.actions === sig.actions && prev.health === sig.health && prev.content === sig.content && prev.index === sig.index &&
         prev.profileId === sig.profileId && prev.caps === sig.caps && prev.pagesLen === sig.pagesLen && prev.todayKey === sig.todayKey &&
         prev.usesTempo === sig.usesTempo && prev.err === sig.err && prev.allowRefresh === sig.allowRefresh && prev.autoRoute === sig.autoRoute &&
-        prev.tasksSig === sig.tasksSig && prev.sigKey === sig.sigKey && prev.crispKey === sig.crispKey) {
+        prev.sceneSig === sig.sceneSig && prev.workKey === sig.workKey && prev.tasksSig === sig.tasksSig && prev.sigKey === sig.sigKey && prev.crispKey === sig.crispKey) {
       this.plugin.checkCrispReleases().then((changed) => { if (changed && nonce === this.renderNonce) this.render(); }).catch(() => {});
       return;
     }
@@ -1690,7 +2529,7 @@ class CrispLaunchpadView extends ItemView {
     const summary = reusedAll && this._summaryCache?.len === pages.length && now.getTime() - this._summaryCache.at < 5000
       ? this._summaryCache.summary : (this._summaryCache = { len: pages.length, at: now.getTime(), summary: summarizePages(pages, now) }).summary;
     const root = createDetachedContainer(this.contentEl, "launchpad-wrapper");
-    new LaunchpadRenderer(this, root, { actions, health, content, index, tasks, signals, crispPlugins }, pages, profileId, this.plugin.lastCapabilities, summary).render();
+    new LaunchpadRenderer(this, root, { actions, health, content, index, tasks, signals, crispPlugins, recent, scenes }, pages, profileId, this.plugin.lastCapabilities, summary).render();
     this.contentEl.empty();
     this.contentEl.appendChild(root);
     this.plugin.checkCrispReleases().then((changed) => { if (changed && nonce === this.renderNonce) this.render(); }).catch(() => {});
@@ -1890,6 +2729,119 @@ function settingDropdown(el, name, desc, options, value, onChange) {
   return s.addDropdown((dd) => { for (const [v, l] of options) dd.addOption(v, l); if (value) dd.setValue(value); dd.onChange(onChange); });
 }
 
+class HomeLayoutModal extends Modal {
+  constructor(app, renderer, layoutKey, available, layout) {
+    super(app);
+    this.renderer = renderer;
+    this.layoutKey = layoutKey; // this.scope 是 Obsidian 弹窗自己的快捷键作用域，占用就打不开
+    this.available = available;
+    this.layout = homeLayout(layout, available);
+  }
+
+  onOpen() {
+    const root = this.contentEl, layout = this.layout, choices = this.renderer.homeChoices();
+    modalHeader(root, "launchpad-layout-modal", t("自定义首页", "Customize home"), t("只影响本机当前场景。拖动卡片或用箭头排序，勾选显示。", "This scene on this device only. Drag or use arrows to reorder; check to show."));
+    const presets = root.createDiv(), options = root.createDiv(), cards = root.createDiv();
+    const toggle = (host, name, checked, change) => {
+      const label = host.createEl("label"), input = label.createEl("input", { attr: { type: "checkbox" } });
+      input.checked = checked;
+      label.createSpan({ text: name });
+      input.addEventListener("change", () => change(input.checked));
+      return input;
+    };
+    const compact = toggle(options, t("紧凑模式", "Compact"), layout.compact, value => { layout.compact = value; });
+    const double = toggle(options, t("双栏布局", "Two columns"), layout.double, value => { layout.double = value; });
+    let dragging = "";
+    const move = (id, position) => {
+      const index = layout.order.indexOf(id);
+      if (index < 0 || position < 0 || position >= layout.order.length) return;
+      layout.order.splice(index, 1);
+      layout.order.splice(position, 0, id);
+      draw();
+      cards.children[position]?.querySelector("input")?.focus();
+    };
+    const draw = () => {
+      cards.empty();
+      layout.order.forEach((id, index) => {
+        const row = cards.createDiv();
+        row.draggable = true;
+        row.addEventListener("dragstart", event => { dragging = id; event.dataTransfer?.setData("text/plain", id); });
+        row.addEventListener("dragend", () => { dragging = ""; });
+        row.addEventListener("dragover", event => { if (dragging) event.preventDefault(); });
+        row.addEventListener("drop", event => { event.preventDefault(); event.stopPropagation(); move(dragging, index); dragging = ""; });
+        toggle(row, HOME_CARDS[id], !layout.hidden.includes(id), value => {
+          layout.hidden = layout.hidden.filter(key => key !== id);
+          if (!value) layout.hidden.push(id);
+        });
+        for (const step of [-1, 1]) {
+          const button = addButton(row, step < 0 ? "↑" : "↓");
+          button.setAttribute("aria-label", `${step < 0 ? t("上移", "Move up") : t("下移", "Move down")} ${HOME_CARDS[id]}`);
+          button.disabled = index + step < 0 || index + step >= layout.order.length;
+          button.addEventListener("click", () => move(id, index + step));
+        }
+      });
+    };
+    const minimal = ["pins", "brief", "resume", "tools", "recent", "health"];
+    const manage = ["pins", "projects", "flow", "health", "issues", "agent", "pending"];
+    for (const [name, ids] of [[t("极简", "Minimal"), minimal], [t("标准", "Standard"), this.available], [t("管理", "Manage"), manage]]) {
+      addButton(presets, name).addEventListener("click", () => {
+        layout.order = homeLayout({ order: ids }, this.available).order;
+        layout.hidden = this.available.filter(id => !ids.includes(id));
+        compact.checked = layout.compact = ids === minimal;
+        double.checked = layout.double = ids === manage;
+        draw();
+      });
+    }
+    draw();
+    root.createEl("strong", { text: t("固定入口 · 最多 12 个", "Shortcuts · up to 12") });
+    const pins = root.createDiv();
+    const input = root.createEl("input", { attr: { type: "search", "aria-label": t("搜索固定入口", "Search shortcuts"), placeholder: t("搜索笔记、项目或命令", "Find a note, project or command") } });
+    const results = root.createDiv();
+    const update = () => {
+      pins.empty(); results.empty();
+      for (const pin of layout.pins) {
+        const button = addButton(pins, `${choices.get(pin) || pin} ×`);
+        button.title = pin;
+        button.addEventListener("click", () => { layout.pins = layout.pins.filter(key => key !== pin); update(); });
+      }
+      const query = input.value.trim().toLowerCase();
+      if (!query || layout.pins.length >= 12) return;
+      for (const [key, name] of choices) {
+        if (layout.pins.includes(key) || !`${key} ${name}`.toLowerCase().includes(query)) continue;
+        const label = key.startsWith("note:") ? key.slice(5) : t(`命令 · ${name}`, `Command · ${name}`);
+        addButton(results, t(`固定：${label}`, `Pin: ${label}`)).addEventListener("click", () => {
+          layout.pins.push(key);
+          layout.hidden = layout.hidden.filter(id => id !== "pins");
+          input.value = ""; update(); draw(); input.focus();
+        });
+        if (results.children.length >= 6) break;
+      }
+      if (!results.children.length) results.createSpan({ text: t("没有匹配的入口", "No matches") });
+    };
+    input.addEventListener("input", update);
+    update();
+    const actions = root.createDiv({ cls: "launchpad-modal-actions" });
+    addButton(actions, t("恢复默认布局", "Reset layout")).addEventListener("click", () => this.save(homeLayout({ pins: layout.pins }, this.available)));
+    addButton(actions, t("取消", "Cancel")).addEventListener("click", () => this.close());
+    addButton(actions, t("保存布局", "Save layout"), "launchpad-btn is-primary").addEventListener("click", () => this.save(layout));
+  }
+
+  async save(layout) {
+    const view = this.renderer.view, failed = view.failedLayouts ||= new Set();
+    const value = JSON.stringify(layout);
+    lsSet(this.layoutKey, value);
+    if (lsGet(this.layoutKey) !== value) {
+      failed.add(this.layoutKey);
+      new Notice(t("无法保存，本次已恢复默认布局", "Save failed. Using the default layout for this session."));
+    } else failed.delete(this.layoutKey);
+    this.close();
+    await view.render({ force: true });
+    view.contentEl.querySelector(".launchpad-home-bar > button")?.focus({ preventScroll: true });
+  }
+
+  onClose() { this.contentEl.empty(); }
+}
+
 class ReviewActionsModal extends Modal {
   constructor(app, plugin, view, context) { super(app); this.plugin = plugin; this.view = view; this.context = context; this.closed = false; }
   async onOpen() {
@@ -1924,6 +2876,140 @@ class ReviewActionsModal extends Modal {
         } catch (e) { if (!this.closed) status.setText(t(`已生成 ${created} 条；${e.message || e}。可重试未完成项。`, `Created ${created}; ${e.message || e}. You can retry the rest.`)); create.disabled = false; }
       });
     } catch (e) { if (!this.closed) status.setText(t(`无法核对完成记录：${e.message || e}`, `Couldn't check completions: ${e.message || e}`)); }
+  }
+  onClose() { this.closed = true; this.contentEl.empty(); }
+}
+
+async function liveTempoTasks(plugin) {
+  try {
+    const overview = await plugin.tempoApi()?.getActionOverview();
+    return overview?.licensed && Array.isArray(overview.tasks) ? overview.tasks.map(tempoSummaryToAction) : null;
+  } catch (_) { return null; }
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); new Notice(t("已复制", "Copied")); }
+  catch (_) { new Notice(t("复制失败，请手动选中文字复制", "Copy failed. Select the text and copy it manually.")); }
+}
+
+class AgentHandoffModal extends Modal {
+  constructor(app, renderer, { path, weekly = false, check = null } = {}) { super(app); this.renderer = renderer; this.path = path; this.weekly = weekly; this.check = check; this.drafts = new Map(); this.nonce = 0; this.closed = false; }
+  onOpen() {
+    const title = this.weekly ? t("周复盘素材", "Weekly review material") : t("交接给 Agent", "Hand off to agent");
+    modalHeader(this.contentEl, "launchpad-agent-modal", title, t("可先改再复制，不会写入任何文件。", "Edit before copying. Nothing is written to any file."));
+    const fixed = this.weekly || this.check;
+    const scopes = fixed ? [] : this.renderer.agentScopes();
+    let scope = scopes.find(item => item.path === this.path) || scopes[0], select = null;
+    if (!fixed) {
+      select = this.contentEl.createEl("select", { attr: { "aria-label": t("交接范围", "Handoff scope") } });
+      for (const item of scopes) select.createEl("option", { text: `${item.kind} · ${item.title}`, attr: { value: item.path } });
+      select.value = scope.path;
+    }
+    const area = this.contentEl.createEl("textarea", { cls: "launchpad-agent-draft", attr: { "aria-label": title, rows: "18", spellcheck: "false" } });
+    const actions = this.contentEl.createDiv({ cls: "launchpad-modal-actions" });
+    const copy = addButton(actions, t("复制", "Copy"), "launchpad-btn is-primary");
+    copy.addEventListener("click", () => copyText(area.value));
+    const load = async () => {
+      const nonce = ++this.nonce, key = scope?.path ?? "";
+      area.disabled = copy.disabled = true;
+      area.value = t("正在读取…", "Reading…");
+      let text;
+      try { text = this.drafts.get(key) ?? await (this.weekly ? this.weeklyText() : this.handoffText(scope)); }
+      catch (e) { text = null; if (nonce === this.nonce && !this.closed) area.value = t(`生成失败：${e.message || e}。重新选择范围或关闭后再试。`, `Failed: ${e.message || e}. Pick a scope again or reopen.`); }
+      if (nonce !== this.nonce || this.closed || text === null) return;
+      area.value = text;
+      area.disabled = copy.disabled = false;
+    };
+    area.addEventListener("input", () => this.drafts.set(scope?.path ?? "", area.value));
+    select?.addEventListener("change", () => { scope = scopes.find(item => item.path === select.value); load(); });
+    load();
+  }
+  onClose() { this.closed = true; this.contentEl.empty(); }
+
+  async handoffText(scope) {
+    const renderer = this.renderer, at = formatFullDateTime(new Date()), exists = path => this.app.vault.getAbstractFileByPath(path) instanceof TFile;
+    const tasks = await liveTempoTasks(renderer.plugin);
+    const notes = tasks ? [] : [t("Tempo 行动不可用，下面不含行动。", "Tempo is unavailable; no actions below.")];
+    if (this.check) {
+      const facts = this.check.rows.slice(0, 50).map(row => ({ text: `${row.path} · ${row.detail}` }));
+      if (this.check.rows.length > facts.length) facts.push({ text: t(`另有 ${this.check.rows.length - facts.length} 项未列出`, `${this.check.rows.length - facts.length} more not listed`) });
+      return buildHandoff({ at, title: `${this.check.name} · ${this.check.summary}`, facts, contracts: ["AGENTS.md"].filter(exists), notes: [t(`检查命令：sh Sidecar/bin/anks ${this.check.command}（${this.check.at}）`, `Check: sh Sidecar/bin/anks ${this.check.command} (${this.check.at})`)], next: t("按预览结果处理；执行前先列出将改的文件并等我确认。", "Act on the preview. List the files you would change and wait for my confirmation first.") });
+    }
+    const file = scope.path ? this.app.vault.getAbstractFileByPath(scope.path) : null;
+    if (!file) {
+      const facts = (tasks || []).filter(task => !task.done && ["overdue", "today"].includes(task.bucket)).map(task => ({ text: `${task.title}${task.due ? ` · ${task.due}` : ""}`, source: t("Tempo 现场读取", "Tempo, read live") }));
+      for (const project of renderer.todayProjects().slice(0, 5)) facts.push({ text: `${project.title} · ${project.stage}${project.next ? ` · ${project.next}` : ""}`, source: project.path });
+      const health = renderer.snapshots.health;
+      if (health?.data?.counts) facts.push({ text: t(`健康快照：阻塞 ${health.data.counts.blocking || 0}，待处理 ${health.data.counts.operational || 0}（${snapshotAgeLabel(snapshotAge(health.generated_at))}，非现场读取）`, `Health snapshot: ${health.data.counts.blocking || 0} blocking, ${health.data.counts.operational || 0} operational (${snapshotAgeLabel(snapshotAge(health.generated_at))}, not live)`), source: ".runtime/snapshot/health.json" });
+      return buildHandoff({ at, title: scope.title, facts, notes, contracts: ["AGENTS.md"].filter(exists) });
+    }
+    const folder = file.path.split("/").slice(0, -1).join("/"), isProject = file.path.includes("/content-projects/");
+    const control = isProject ? this.app.vault.getAbstractFileByPath(`${folder}/project.md`) : null;
+    const stateFile = control instanceof TFile ? control : file;
+    const topic = file.path.startsWith("Topics/") ? `Topics/${file.path.split("/")[1]}` : "";
+    const contracts = ["AGENTS.md", ...(topic ? [`${topic}/AGENTS.md`, `${topic}/system/manifest.yaml`, `${topic}/system/scope.md`, `${topic}/system/status.md`] : []), ...(isProject ? [`${folder}/project.md`, `${folder}/project.yaml`] : [])].filter(exists);
+    const ids = new Set([contentPublishSourceId(folder.split("/").pop(), folder), launchpadActionSourceId(file.path, "source"), launchpadActionSourceId(stateFile.path, "source")]);
+    const linked = (tasks || []).filter(task => !task.done && (ids.has(task.sourceId)));
+    return buildHandoff({ at, title: scope.title, path: file.path, source: stateFile.path, frontmatter: this.app.metadataCache.getFileCache(stateFile)?.frontmatter || {},
+      modified: formatFullDateTime(file.stat.mtime), tasks: linked, contracts, notes });
+  }
+
+  async weeklyText() {
+    const renderer = this.renderer, plugin = renderer.plugin, now = Date.now(), tempo = plugin.tempoApi();
+    let done = null;
+    if (typeof tempo?.getCompletedOn === "function") {
+      try {
+        const keys = Array.from({ length: 7 }, (_, i) => dateKey(new Date(now - i * 86400000))).reverse();
+        done = (await Promise.all(keys.map(async key => (await tempo.getCompletedOn(key)).tasks.map(task => ({ title: textOr(task.title), doneAt: key, completedAt: Number(task.completedAt) || 0 }))))).flat();
+      } catch (_) { done = null; }
+    }
+    let days = null;
+    try { days = (await this.app.plugins?.plugins?.["crisp-pulse"]?.getRecentDays?.(7))?.days || null; } catch (_) {}
+    return buildWeeklyDraft({ now, done, days, projects: renderer.todayProjects(),
+      open: null,
+      published: publishedOutputPages(renderer.pages).filter(page => knownTimestamp(page.published_at) !== null).map(page => ({ title: pageLabel(page), path: page.path, at: knownTimestamp(page.published_at) })) });
+  }
+}
+
+class AgentCheckModal extends Modal {
+  constructor(app, renderer, kind, onResult) { super(app); this.renderer = renderer; this.kind = kind; this.onResult = onResult; this.closed = false; }
+  onOpen() {
+    const check = AGENT_CHECKS[this.kind], command = check.args.join(" ");
+    const status = modalHeader(this.contentEl, "launchpad-agent-modal", check.name, check.input);
+    this.contentEl.createDiv({ cls: "launchpad-agent-command", text: t(`只读预览：sh Sidecar/bin/anks ${command}。不移动、不改写笔记，CLI 会照常记调用日志。`, `Read-only preview: sh Sidecar/bin/anks ${command}. Notes aren't moved or edited; the CLI logs the call as usual.`) });
+    status.setAttribute("aria-live", "polite");
+    const result = this.contentEl.createDiv({ cls: "launchpad-agent-result" });
+    const run = async () => {
+      result.empty();
+      status.setText(t("正在检查…关闭窗口即放弃结果。", "Checking… Close to discard the result."));
+      try {
+        const parsed = parseAgentCheck(this.kind, await this.renderer.plugin.runAnks(check.args, { okCodes: check.okCodes }));
+        if (this.closed) return;
+        const at = formatFullDateTime(new Date());
+        status.setText(parsed.summary);
+        this.onResult(t(`${at} 检查 · ${parsed.summary}`, `Checked ${at} · ${parsed.summary}`));
+        result.createDiv({ cls: "launchpad-agent-command", text: t(`检查于 ${at} · 影响 ${parsed.rows.length} 个条目`, `Checked ${at} · ${parsed.rows.length} items affected`) });
+        const list = result.createDiv({ cls: "launchpad-agent-files" });
+        for (const row of parsed.rows.slice(0, 50)) {
+          const item = list.createDiv({ cls: "launchpad-agent-file" });
+          item.createDiv({ cls: "launchpad-row-title", text: row.path || t("（无路径）", "(no path)") });
+          item.createDiv({ cls: "launchpad-agent-command", text: row.detail });
+        }
+        if (parsed.rows.length > 50) list.createDiv({ cls: "launchpad-agent-command", text: t(`只显示前 50 项，复制清单可拿到全部 ${parsed.rows.length} 项。`, `Showing 50. Copy the list for all ${parsed.rows.length}.`) });
+        const actions = result.createDiv({ cls: "launchpad-modal-actions" });
+        addButton(actions, t("重新检查", "Check again")).addEventListener("click", run);
+        addButton(actions, t("复制清单", "Copy list")).addEventListener("click", () => copyText([`${check.name} · ${at} · ${parsed.summary}`, ...parsed.rows.map(row => `- ${row.path} · ${row.detail}`)].join("\n")));
+        addButton(actions, t("带入交接", "Add to handoff"), "launchpad-btn is-primary").addEventListener("click", () => {
+          this.close();
+          new AgentHandoffModal(this.app, this.renderer, { check: { ...parsed, name: check.name, command, at } }).open();
+        });
+      } catch (e) {
+        if (this.closed) return;
+        status.setText(t(`检查失败：${e.message || e}`, `Check failed: ${e.message || e}`));
+        addButton(result.createDiv({ cls: "launchpad-modal-actions" }), t("重试", "Retry"), "launchpad-btn is-primary").addEventListener("click", run);
+      }
+    };
+    run();
   }
   onClose() { this.closed = true; this.contentEl.empty(); }
 }
@@ -2223,6 +3309,10 @@ class CrispLaunchpadSettingTab extends PluginSettingTab {
       [["auto", t("自动（按库结构）", "Auto (by vault structure)")], ["content-ops", t("内容运营（创作 + 复盘）", "Content ops (create + review)")], ["knowledge", t("知识管理（无创作页）", "Knowledge management (no Create page)")], ["actions-only", t("仅行动（最小界面）", "Actions only (minimal UI)")]],
       this.plugin.settings.workspaceMode || "auto", async (v) => { this.plugin.settings.workspaceMode = WORKSPACE_MODES.includes(v) ? v : "auto"; await this.plugin.saveSettings(); this.plugin.refreshViews(); this.display(); });
     this.containerEl.createDiv({ cls: "setting-item-description" }).setText(this.plugin.describeCapabilities());
+    settingDropdown(this.containerEl, t("项目停滞周期", "Project inactivity threshold"),
+      t("进行中项目连续多久没有文件更新才提醒，不改变项目状态。", "Flag active projects after this many days without file updates. Project status stays unchanged."),
+      [7, 14, 30, 60, 90].map(days => [String(days), t(`${days} 天`, enDays(days))]), String(this.plugin.settings.stallDays || 14),
+      async value => { this.plugin.settings.stallDays = Number(value); await this.plugin.saveSettings(); this.plugin.refreshViews(); });
     const toggle = (n, d, k, fn) => new Setting(this.containerEl).setName(n).setDesc(d).addToggle((tg) => tg.setValue(this.plugin.settings[k]).onChange(fn));
     toggle(t("启动时打开启动台", "Open launchpad on startup"), t("Obsidian 启动后自动打开原生启动台视图。", "Open the native launchpad view automatically when Obsidian starts."), "openOnStartup", async (v) => { this.plugin.settings.openOnStartup = v; await this.plugin.saveSettings(); });
     toggle(t("允许一键刷新快照", "Allow one-click snapshot refresh"), t("只执行 Vault 内固定的 Sidecar/bin/anks 命令；关闭后界面只读取现有快照。", "Only runs the fixed Sidecar/bin/anks commands in the vault. When off, the UI only reads existing snapshots."), "allowSnapshotRefresh", async (v) => { this.plugin.settings.allowSnapshotRefresh = v; await this.plugin.saveSettings(); this.plugin.refreshViews(); });
@@ -2377,6 +3467,9 @@ class CrispLaunchpadPlugin extends Plugin {
       }],
     ]) this.addCommand({ id, name, callback });
     for (const event of ["file-open", "layout-change"]) this.registerEvent(this.app.workspace.on(event, () => this.releaseHeldRoute()));
+    this.registerEvent(this.app.workspace.on("active-leaf-change", leaf => {
+      if (leaf?.view instanceof CrispLaunchpadView) leaf.view.render();
+    }));
     this.registerEvent(this.app.workspace.on("crisp-tempo:state", () => this.queueEventBridge("actions")));
     this.registerEvent(this.app.workspace.on("crisp-pulse:state", () => this.queuePulseRefresh()));
     this.registerEvent(this.app.workspace.on("crisp-focus:session", () => this.queuePulseRefresh())); // 开始专注的行动不再算「已过」
@@ -2691,6 +3784,7 @@ class CrispLaunchpadPlugin extends Plugin {
     if (tempo) {
       try { const ov = await tempo.getActionOverview(); if (ov?.licensed && Array.isArray(ov.tasks)) {
           this.actionSource = "tempo";
+          this.overviewDay = ov.date;
           const tasks = ov.tasks.map(tempoSummaryToAction), now = Date.now(), ahead = tasks.map((task) => task.plannedEndAt).filter((at) => at > now);
           this.nextPlannedEnd = ahead.length ? Math.min(...ahead) : 0;
           return tasks;
@@ -2892,6 +3986,7 @@ class CrispLaunchpadPlugin extends Plugin {
     const { cliAvailable, snapshotsPresent } = this._envFlagsCache, len = files.length, first = files[0]?.path, last = files[len - 1]?.path, cc = this._capCache;
     const capabilities = (cc && cc.rev === this._structRev && cc.len === len && cc.first === first && cc.last === last && cc.cli === cliAvailable && cc.snap === snapshotsPresent)
       ? cc.capabilities : (this._capCache = { rev: this._structRev, len, first, last, cli: cliAvailable, snap: snapshotsPresent, capabilities: detectWorkspaceCapabilities(files.map((f) => f.path), { cliAvailable, snapshotsPresent }) }).capabilities;
+    if (this.lastCapabilities !== capabilities) this.sceneProjectFiles = files.filter(file => /^Topics\/[^/]+\/(?:content-projects|projects)\/[^/]+\/project\.yaml$/.test(file.path));
     this.lastCapabilities = capabilities;
     return resolveWorkspaceProfile(capabilities, this.settings.workspaceMode);
   }
@@ -2938,20 +4033,23 @@ class CrispLaunchpadPlugin extends Plugin {
     });
   }
 
-  async runAnks(args) {
+  async runAnks(args, { okCodes = [] } = {}) {
     if (isWindowsHost()) return this.runAnksOnWindows(args);
     if (!this.canRunAnks()) throw new Error(Platform.isMobile ? t("移动端不支持本地 ANKS CLI", "Local ANKS CLI isn't supported on mobile") : t("当前环境不支持本地 ANKS CLI", "Local ANKS CLI isn't supported in this environment"));
     const vaultPath = this.app.vault.adapter.getBasePath?.(), processEnv = typeof process !== "undefined" ? process.env || {} : {};
     const envPath = ["/opt/homebrew/bin", "/usr/local/bin", processEnv.HOME ? `${processEnv.HOME}/.local/bin` : "", processEnv.PATH].filter(Boolean).join(":");
     return new Promise((resolve, reject) => {
       execFile("sh", ["Sidecar/bin/anks", ...args], { cwd: vaultPath, timeout: 180000, maxBuffer: 1024 * 1024 * 8, env: { ...processEnv, PATH: envPath } },
-        (error, stdout, stderr) => (error ? reject(new Error(compactCommandError(stdout, stderr, error.message || String(error)))) : resolve(stdout)));
+        (error, stdout, stderr) => (error && !(okCodes.includes(error.code) && stdout) ? reject(new Error(compactCommandError(stdout, stderr, error.message || String(error)))) : resolve(stdout)));
     });
   }
 }
 
 module.exports = CrispLaunchpadPlugin;
 Object.assign(module.exports, {
+  knowledgeFlow, homeLayout, workKey,
+  projectLifecycle, readScenes,
+  todayBrief, resumeWork, pendingItems, AgentHandoffModal, buildHandoff, buildWeeklyDraft, parseAgentCheck,
   toHant, zhText, VIEW_TYPE_LAUNCHPAD, VIEW_TYPE_PANEL, normalizeBookmarkEntries, pageLabel, platformLabel,
   splitValueUnit, capturedToday, isRouterIgnoredPath, isSettledInboxStatus, inboxTriageItems, PANEL_TABS,
   compareVersions, crispPluginIds, parseCrispRelease, readCrispLicense, crispPluginStatus, crispReleaseCacheDue,
