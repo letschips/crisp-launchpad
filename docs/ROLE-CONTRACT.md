@@ -23,7 +23,13 @@
 
 复盘行动使用 `crisp-launchpad:<日期>-<哈希>`，有来源时哈希包含类别和来源路径，无来源时使用标题。预览和确认时均通过 Tempo 的 `getCompletedOn()` 核对最近 14 天完成记录，历史读取失败时停止生成。完成记录只用于去重，不并入今天的统计；不另存任务历史。
 
+## 新建笔记（2026-12-28）
+
+`new-note` 命令接替 Templater 的 Universal New Object，只建笔记，不建行动。字段要和 ANKS 的 `routing-rules.toml` 对得上，`routing_reason` 沿用 `Universal New Object / …`。一律先写到 `Topics/<topic>/raw/inbox/`，由 `route fix` 归位，插件自己不移动文件。
+
 ## 事件桥
+
+收集箱里 `routing_confidence: 1` 的笔记开着时，不跑 `route fix`，关掉或切走后补跑：从外部移动正开着的文件，标签页会变空白，没存的字会丢。
 
 Tempo 的任务变了会发 `crisp-tempo:state`：视图刷新；事件桥开着时顺带跑 `anks actions snapshot`。
 

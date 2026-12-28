@@ -18,6 +18,7 @@ only interfaces.
 - System findings grouped by type, ordered by severity, with links to the page that handles them.
 - Crisp plugins on the System page: installed version against the latest GitHub Release (checked in the background, at most every 12 hours; shows "未检查" when offline), missing plugin files, license state where the plugin exposes it, and a button that copies diagnostics without license codes or note content.
 - A content project's planned publish date becomes a dated "发布" action in Crisp Tempo (0.17.0+); the Create page counts down to it.
+- New note command: pick a type and topic, fill in a title, and the note is created with the fields ANKS routing needs. Bodies can be customized with `Core/System/templates/new-note/<type>.md` (`content-<platform>.md` for drafts), using `{{title}}` and `{{date}}`.
 - Quick capture (hands off to Crisp Pulse when enabled); new actions open Crisp Tempo's quick add.
 - One-click inbox conversion to action or topic card.
 - First-run onboarding and local environment repair.

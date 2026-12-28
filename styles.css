@@ -665,6 +665,7 @@ body:not(.is-phone) .launchpad-slip.launchpad-slip :is(.modal-close-button, .mod
 .launchpad-slip.launchpad-slip.launchpad-slip .launchpad-slip-chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .launchpad-slip-chip > input:checked + span { background: color-mix(in srgb, var(--ps-blue) 24%, transparent); }
 .launchpad-slip-chip > input:focus-visible + span { outline: 2px solid var(--ps-blue); outline-offset: 1px; }
+.launchpad-slip-row.is-single { grid-template-columns: minmax(0, 1fr); }
 .launchpad-slip-row.is-date { grid-template-columns: 196px minmax(0, 1fr); align-items: center; }
 .launchpad-slip-row.is-date p.launchpad-slip-note { margin: 0; }
 @media (max-width: 540px) { .launchpad-slip-row, .launchpad-slip-row.is-date { grid-template-columns: minmax(0, 1fr); gap: 8px; } .launchpad-slip-choices { grid-template-columns: minmax(0, 1fr); gap: 2px; } }

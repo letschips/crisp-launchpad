@@ -18,7 +18,7 @@ const UI_LANGUAGE = (() => {
 })();
 const UI_ZH = /^zh\b/i.test(UI_LANGUAGE);
 const UI_HANT = UI_ZH && /^zh[-_](tw|hk|mo|hant)\b/i.test(UI_LANGUAGE);
-const HANT_TABLE = /* crisp-hant:begin */{"fp":"78308c9be0a287eb","s":"不属于 不屬於|与 與|专 專|专注 專注|个 個|临 臨|为 爲|么 麼|义 義|之后 之後|书 書|书签 書籤|于 於|产 產|产出 產出|什么 什麼|仅 僅|以后 以後|众 衆|会 會|会同 會同|体 體|侧 側|修复 修復|修改 修改|停了 停了|关 關|内 內|内核 內核|写 寫|冲 衝|决 決|准 準|准备 準備|出的 出的|分钟 分鐘|划 劃|列出 列出|则 則|刚 剛|创 創|别 別|别人 別人|别人的 別人的|别到 別到|制卡 製卡|办 辦|务 務|动 動|动向 動向|区 區|单 單|历 歷|历史 歷史|压 壓|发 發|发布 發布|发现 發現|变 變|只在 只在|只读 只讀|台视 臺視|号 號|同一 同一|同一个 同一個|同一個 同一個|同步 同步|后 後|后会 後會|后记 後記|后重 後重|向导 嚮導|听 聽|启 啓|启用并激活 啟用並啟動|哪个 哪個|围 圍|图 圖|图表 圖表|在核 在覈|处 處|处理 處理|备 備|复 復|复制 複製|复原 復原|复核 複覈|复盘 復盤|天后 天后|夹 夾|实 實|对 對|导 導|将 將|属 屬|属于 屬於|工作台 工作台|平台 平台|并 並|并激 並激|并重 並重|库 庫|应 應|废 廢|开 開|开复 開復|弃 棄|弹 彈|归 歸|当 當|当前 當前|录 錄|径 徑|态 態|总 總|恢复 恢復|战 戰|执 執|护 護|报 報|择 擇|指向 指向|捕获 捕獲|换 換|排当 排當|控制 控制|控制卡 控制卡|提炼 提煉|搁 擱|搜索 搜索|数 數|整理 整理|文档 文檔|断 斷|无 無|旧 舊|时 時|时间范围 時間範圍|显 顯|暂 暫|未通过 未通過|本周 本週|机 機|权 權|权限 權限|条 條|来 來|构 構|标 標|标注 標註|栏 欄|核可 核可|核对 覈對|核心 核心|核验 覈驗|桌面 桌面|档 檔|桥 橋|检 檢|概念 概念|模板 模板|沉淀 沉澱|没 沒|流向 流向|测 測|淀 澱|清理 清理|灵 靈|点 點|炼 煉|状 狀|献 獻|环 環|现 現|用于 用於|电 電|界面 界面|番茄钟 番茄鐘|监 監|盖 蓋|盘 盤|目录 目錄|看板 看板|确 確|确定 確定|确定性 確定性|确认 確認|积 積|称 稱|移出 移出|移动端 行動端|笔 筆|筛 篩|签 籤|简 簡|管理 管理|类 類|类型 類型|系统 系統|红 紅|约 約|纲 綱|线 線|组 組|结 結|统 統|继 繼|绪 緒|续 續|维 維|缀 綴|编 編|联 聯|脉 脈|脉冲 脈衝|脑 腦|节 節|范 範|范围 範圍|获 獲|营 營|装 裝|覆盖 覆蓋|规 規|规划 規劃|视 視|览 覽|觉 覺|计 計|计划 計劃|认 認|让 讓|讯 訊|记 記|记录 記錄|许 許|论 論|设 設|设置文件 設定檔|识 識|识别 識別|诊 診|试 試|询 詢|该 該|详 詳|语 語|误 誤|说 說|请 請|读 讀|调 調|谱 譜|负 負|贡 貢|败 敗|质 質|贴 貼|轨 軌|转 轉|较 較|辑 輯|输 輸|输出 輸出|边 邊|过 過|运 運|运营 營運|还 還|这 這|这里 這裏|进 進|连 連|适 適|选 選|里 裏|钟 鍾|链 鏈|链接 鏈接|错 錯|键 鍵|长 長|闭 閉|问 問|间 間|队 隊|阶 階|陈 陳|随 隨|面板 面板|页 頁|页面 頁面|项 項|预 預|题 題|风 風|验 驗|齐 齊","t":"保存 儲存|信息 資訊|內核 核心|刷新 重新整理|前綴 字首|剪貼板 剪貼簿|創建 建立|命令行 命令列|啓 啟|啟用並啟動 啟用並啟動|對象 物件|工作台 工作台|平台 平台|復盤 復盤|打開 開啟|插件 外掛|搜索 搜尋|支持 支援|數字 數字|文件 檔案|文件名 檔名|文件夾 資料夾|文檔 文檔|未通過 未通過|查看 檢視|權限 權限|激活 啟用|營運 營運|爲 為|界面 介面|番茄鐘 番茄鐘|發布 發布|衆 眾|行動端 行動端|裏 裡|覈 核|視圖 檢視|設定檔 設定檔|設置 設定|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|面板 面板|項目 專案|類型 類型|默認 預設"}/* crisp-hant:end */;
+const HANT_TABLE = /* crisp-hant:begin */{"fp":"47f68f424125120c","s":"不属于 不屬於|不确 不確|不确定 不確定|不确定性 不確定性|与 與|专 專|专注 專注|个 個|临 臨|为 爲|么 麼|义 義|之后 之後|书 書|书签 書籤|争 爭|于 於|产 產|产出 產出|什么 什麼|仅 僅|以后 以後|价 價|价值 價值|众 衆|会 會|会同 會同|体 體|依据 依據|侧 側|修复 修復|修改 修改|停了 停了|关 關|关系 關係|内 內|内核 內核|写 寫|冲 衝|决 決|准 準|准备 準備|出的 出的|分钟 分鐘|划 劃|列出 列出|则 則|刚 剛|创 創|别 別|别人 別人|别人的 別人的|别到 別到|制卡 製卡|办 辦|务 務|动 動|动向 動向|区 區|单 單|历 歷|历史 歷史|压 壓|双 雙|双链 雙鏈|反馈 回饋|发 發|发布 發布|发现 發現|变 變|只在 只在|只读 只讀|台视 臺視|号 號|同一 同一|同一个 同一個|同一個 同一個|同步 同步|后 後|后会 後會|后续 後續|后记 後記|后重 後重|向导 嚮導|听 聽|启 啓|启用并激活 啟用並啟動|哪个 哪個|围 圍|图 圖|图表 圖表|在核 在覈|处 處|处理 處理|备 備|备注 備註|复 復|复制 複製|复原 復原|复核 複覈|复盘 復盤|天后 天后|夹 夾|实 實|对 對|导 導|将 將|属 屬|属于 屬於|工作台 工作台|带 帶|平台 平台|并 並|并激 並激|并重 並重|库 庫|应 應|废 廢|开 開|开复 開復|弃 棄|弹 彈|归 歸|当 當|当前 當前|录 錄|径 徑|态 態|总 總|恢复 恢復|战 戰|户 戶|执 執|护 護|报 報|择 擇|指向 指向|捕获 捕獲|换 換|据 據|排当 排當|控制 控制|控制卡 控制卡|提炼 提煉|搁 擱|搜索 搜索|数 數|数据 數據|整理 整理|文档 文檔|斜杠 斜槓|断 斷|无 無|旧 舊|时 時|时间范围 時間範圍|显 顯|暂 暫|有价 有價|有价值 有價值|未通过 未通過|本周 本週|机 機|权 權|权限 權限|杠 槓|条 條|来 來|构 構|标 標|标注 標註|栏 欄|核可 核可|核对 覈對|核心 核心|核验 覈驗|桌面 桌面|档 檔|桥 橋|检 檢|概念 概念|模板 模板|沉淀 沉澱|没 沒|流向 流向|测 測|淀 澱|清理 清理|灵 靈|点 點|炼 煉|状 狀|献 獻|环 環|现 現|用于 用於|电 電|界面 界面|番茄钟 番茄鐘|监 監|盖 蓋|盘 盤|目录 目錄|看板 看板|确 確|确定 確定|确定性 確定性|确认 確認|积 積|称 稱|移出 移出|移动端 行動端|笔 筆|筛 篩|签 籤|简 簡|管理 管理|类 類|类型 類型|系统 系統|红 紅|约 約|纲 綱|线 線|组 組|结 結|统 統|继 繼|绪 緒|续 續|维 維|缀 綴|编 編|联 聯|脉 脈|脉冲 脈衝|脑 腦|节 節|范 範|范围 範圍|获 獲|营 營|装 裝|覆盖 覆蓋|观 觀|规 規|规划 規劃|视 視|览 覽|觉 覺|计 計|计划 計劃|认 認|让 讓|议 議|讯 訊|记 記|记录 記錄|许 許|论 論|设 設|设置文件 設定檔|证 證|证据 證據|识 識|识别 識別|诊 診|词 詞|试 試|话 話|询 詢|该 該|详 詳|语 語|误 誤|说 說|请 請|读 讀|调 調|谱 譜|负 負|贡 貢|败 敗|质 質|贴 貼|轨 軌|转 轉|较 較|辑 輯|输 輸|输出 輸出|边 邊|过 過|运 運|运营 營運|还 還|这 這|这里 這裏|进 進|连 連|适 適|选 選|里 裏|钟 鍾|链 鏈|链接 鏈接|错 錯|键 鍵|长 長|闭 閉|问 問|间 間|队 隊|阶 階|陈 陳|随 隨|面板 面板|页 頁|页面 頁面|项 項|预 預|频 頻|题 題|风 風|馈 饋|验 驗|齐 齊","t":"保存 儲存|信息 資訊|內核 核心|刷新 重新整理|前綴 字首|剪貼板 剪貼簿|創建 建立|命令行 命令列|啓 啟|啟用並啟動 啟用並啟動|回饋 回饋|對象 物件|工作台 工作台|平台 平台|復盤 復盤|打開 開啟|插件 外掛|搜索 搜尋|支持 支援|數字 數字|數據 資料|文件 檔案|文件名 檔名|文件夾 資料夾|文檔 文檔|未通過 未通過|查看 檢視|權限 權限|激活 啟用|營運 營運|爲 為|用戶 使用者|界面 介面|番茄鐘 番茄鐘|發布 發布|社區 社羣|衆 眾|行動端 行動端|裏 裡|覈 核|視圖 檢視|視頻 影片|設定檔 設定檔|設置 設定|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|面板 面板|項目 專案|類型 類型|默認 預設"}/* crisp-hant:end */;
 const HANT_CACHE = new Map();
 let hantStages = null;
 
@@ -337,6 +337,85 @@ function buildInboxNote(text, inboxType = "scratch", now = new Date(), topic = "
   const title = firstMeaningfulLine(text), date = dateKey(now), timeStr = formatFullDateTime(now);
   const content = `---\nid: ${yamlQuote(generateCaptureId(now))}\ntype: raw\ntopic: ${yamlQuote(cleanTopic)}\nowner: ${yamlQuote(`topic:${cleanTopic}`)}\ntitle: ${yamlQuote(title)}\ninbox_type: ${cleanType}\nrouting_status: "needs-classification"\ncreated: ${yamlQuote(date)}\nupdated: ${yamlQuote(date)}\ncreated_at: ${yamlQuote(timeStr)}\nupdated_at: ${yamlQuote(timeStr)}\nrouting_confidence: 0\nrouting_reason: "Quick Capture，等待 Agent 语义分类"\n---\n\n# ${title}\n\n${String(text ?? "").trim()}\n`;
   return { folder: inboxFolder(cleanType, cleanTopic), filename: `${date}-${sanitizeTitle(title)}.md`, title, content };
+}
+
+/* 新建笔记：字段和取值对齐 ANKS 的 routing-rules.toml，之后由 route fix 归位。写进笔记的内容不随界面语言变化。
+   正文先用库里的 Core/System/templates/new-note/<类型>.md（内容按 content-<平台>.md），没有才用下面的内置小标题。 */
+const NEW_NOTE_TEMPLATES = "Core/System/templates/new-note";
+const LINK_HINT = "<!-- 用双链写相关笔记，每条一句话说明关系；没有就写「暂无相关笔记（已搜：关键词）」 -->";
+const NEW_NOTE_KINDS = [
+  { id: "capture", name: t("收集箱", "Inbox"), prefix: "CAP", reason: "Quick Capture，等待 Agent 语义分类", sections: [] },
+  { id: "question", name: t("问题", "Question"), prefix: "Q", reason: "Question", sections: [["问题", "{{title}}"], "为什么值得研究", "已知背景", "下一步"] },
+  { id: "content", name: t("内容草稿", "Draft"), prefix: "CNT", reason: "Content", sections: ["核心目标", "正文", "素材 / 证据", "发布记录"] },
+  { id: "review", name: t("复盘", "Review"), prefix: "REV", reason: "Review", sections: ["观察", "数据 / 证据", "判断", "下一步动作"] },
+  { id: "idea", name: t("灵感", "Idea"), prefix: "IDEA", reason: "Idea", sections: ["灵感", "为什么可能有价值", "下一步动作"] },
+  { id: "source", name: t("来源", "Source"), prefix: "SRC", reason: "Source", sections: ["来源说明", "关键内容", ["与知识的链接", LINK_HINT], "备注"] },
+  { id: "research", name: t("研究", "Research"), prefix: "RES", reason: "Research", sections: ["研究目标", "范围与边界", "证据与多源事实", "分析与论证", "核心结论 (Findings)", "不确定性与后续问题"] },
+  { id: "knowledge", name: t("知识", "Knowledge"), prefix: "KNO", reason: "Knowledge", sections: ["定义", "当前理解", "证据", "反例 / 争议", "不确定性", "开放问题", ["相关知识", LINK_HINT], ["来源", "<!-- 用双链指向依据的 Source -->"]] },
+];
+const NEW_NOTE_OPTIONS = {
+  platform: [["general", t("通用", "General")], ["wechat", t("公众号", "WeChat")], ["xiaohongshu", t("小红书", "Xiaohongshu")], ["channels", t("视频号", "Channels")], ["instagram", "Instagram"], ["threads", "Threads"]],
+  content_status: [["draft", t("草稿", "Draft")], ["published", t("已发布", "Published")]],
+  question_status: [["backlog", t("待处理", "Backlog")], ["to-research", t("待研究", "To research")], ["ready-to-produce", t("可生产", "Ready to produce")], ["parked", t("暂停", "Parked")]],
+  review_type: [["content-data", t("内容数据", "Content data")], ["monthly", t("月度", "Monthly")], ["platform", t("平台", "Platform")], ["user-feedback", t("用户反馈", "User feedback")], ["viral-analysis", t("爆款", "Viral hits")]],
+  source_type: [["article", t("文章", "Article")], ["community", t("社区", "Community")], ["github", "GitHub"], ["official-doc", t("官方文档", "Official docs")], ["paper", t("论文", "Paper")], ["product", t("产品", "Product")], ["report", t("报告", "Report")], ["video", t("视频", "Video")]],
+};
+
+function buildNewNote(input, template = "") {
+  const { kind, topic, now = new Date() } = input, spec = NEW_NOTE_KINDS.find((k) => k.id === kind), title = String(input.title ?? "").trim();
+  if (!spec) throw new Error(t(`不支持的笔记类型：${kind}`, `Unsupported note type: ${kind}`));
+  if (!title) throw new Error(t("先写标题", "Add a title first"));
+  if (!topic) throw new Error(t("没有选 Topic", "No topic selected"));
+  const pick = (key, value) => {
+    const options = NEW_NOTE_OPTIONS[key].map(([v]) => v), v = value || options[0];
+    if (!options.includes(v)) throw new Error(t(`不支持的取值：${v}`, `Unsupported value: ${v}`));
+    return v;
+  };
+  const date = dateKey(now), stamp = formatFullDateTime(now), text = (v) => String(v ?? "").trim();
+  const meta = {
+    id: generateCaptureId(now).replace(/^CAP/, spec.prefix), type: { capture: "raw", idea: "raw", content: "output" }[kind] || kind,
+    topic, owner: `topic:${topic}`, title,
+  };
+  if (kind === "content") {
+    const status = pick("content_status", input.status), platform = pick("platform", input.platform), published = status === "published";
+    if (published && platform === "general") throw new Error(t("已发布的内容要选具体平台", "Pick a specific platform for published content"));
+    if (published && input.publishedAt && !isDateKey(input.publishedAt)) throw new Error(t("发布日期格式不对", "The publish date isn't valid"));
+    Object.assign(meta, { artifact_type: "content", status, publication_status: published ? "published" : "unpublished", published_at: published ? input.publishedAt || date : "", platform });
+  } else if (kind === "question") meta.status = pick("question_status", input.status);
+  else if (kind === "review") meta.review_type = pick("review_type", input.review_type);
+  else if (kind === "idea") meta.inbox_type = "idea";
+  else if (kind === "capture") Object.assign(meta, { inbox_type: "scratch", routing_status: "needs-classification" });
+  else if (kind === "research") {
+    const project = text(input.project);
+    if (!project || project === "." || project === ".." || /[\\/\0]/.test(project)) throw new Error(t("研究项目要填一个目录名，不能带斜杠", "Enter a folder name for the research project, without slashes"));
+    Object.assign(meta, { research_type: "content-project", project });
+  } else if (kind === "source") Object.assign(meta, { source_type: pick("source_type", input.source_type), status: input.toRead ? "to-read" : "", source_title: title, url: text(input.url), authors: text(input.authors), published: text(input.published) });
+  Object.assign(meta, { created: date, updated: date, created_at: stamp, updated_at: stamp });
+  if (kind === "knowledge" || kind === "research") meta.confidence = "low";
+  meta.routing_confidence = kind === "capture" ? 0 : 1;
+  meta.routing_reason = kind === "capture" ? spec.reason : `Universal New Object / ${spec.reason}`;
+  const head = Object.entries(meta).filter(([, v]) => v !== "").map(([k, v]) => `${k}: ${typeof v === "number" ? v : yamlQuote(v)}`).join("\n");
+  const sections = spec.sections.map((s) => (Array.isArray(s) ? `## ${s[0]}\n\n${s[1]}` : `## ${s}\n`)).join("\n\n").trimEnd();
+  const builtIn = `# {{title}}\n\n${sections && `${sections}\n`}`;
+  const body = (String(template || "").replace(/\r\n/g, "\n").replace(/^---\n[\s\S]*?\n---\n+/, "") || builtIn).split("{{title}}").join(title).split("{{date}}").join(date);
+  return { filename: `${sanitizeTitle(title, meta.id)}.md`, content: `---\n${head}\n---\n\n${body}` };
+}
+
+/* route fix 会把 routing_confidence 为 1 的笔记移出收集箱。从外部移走正开着的文件，标签页会变空白，没存的字也会丢 */
+function hasOpenRoutableInboxNote(app) {
+  let found = false;
+  app?.workspace?.iterateAllLeaves?.((leaf) => {
+    const path = textOr(leaf.getViewState?.()?.state?.file);
+    if (/^Topics\/[^/]+\/raw\/inbox\//.test(path) && Number(app.metadataCache?.getCache?.(path)?.frontmatter?.routing_confidence) === 1) found = true;
+  });
+  return found;
+}
+
+/* 光标落在第一个空小节；没有就放在最后一行 */
+function newNoteCursorLine(content) {
+  const lines = String(content).split("\n"), body = lines.indexOf("---", 1) + 1;
+  for (let i = body + 1; i < lines.length - 1; i++) if (!lines[i] && !lines[i - 1] && lines.slice(body, i).some(Boolean)) return i;
+  return lines.length - 1;
 }
 
 const TEMPO_PLUGIN_ID = "crisp-tempo";
@@ -1949,16 +2028,16 @@ function paperSlip(modal, title, hints) {
   const main = contentEl.createDiv({ cls: "launchpad-slip-main" }), foot = contentEl.createDiv({ cls: "launchpad-slip-foot" }), tips = foot.createDiv({ cls: "launchpad-slip-tips" });
   for (const [key, text] of hints) { const tip = tips.createEl("span"); tip.createEl("kbd", { text: key }); tip.createEl("span", { text }); }
   const field = (parent, cls, label, attr = {}) => parent.createEl("input", { cls: `launchpad-slip-input ${cls}`.trim(), attr: { type: "text", spellcheck: "false", "aria-label": label, ...attr } });
-  const dateField = (parent, value, onPick) => {
-    const box = parent.createDiv({ cls: "launchpad-slip-field" }), pick = box.createEl("button", { cls: "launchpad-slip-pick", attr: { type: "button", tabindex: "-1", "aria-label": t("选计划发布日", "Pick a publish date") } });
+  const dateField = (parent, value, onPick, label = t("计划发布日", "Planned publish date"), pickLabel = t("选计划发布日", "Pick a publish date")) => {
+    const box = parent.createDiv({ cls: "launchpad-slip-field" }), pick = box.createEl("button", { cls: "launchpad-slip-pick", attr: { type: "button", tabindex: "-1", "aria-label": pickLabel } });
     pick.appendChild(sketch("calendar"));
-    const input = field(box, "", t("计划发布日", "Planned publish date"), { type: "date" }), mark = () => input.toggleClass("is-empty", !input.value);
+    const input = field(box, "", label, { type: "date" }), mark = () => input.toggleClass("is-empty", !input.value);
     input.value = isDateKey(value) ? value : ""; mark();
     pick.addEventListener("click", () => { input.focus(); try { input.showPicker(); } catch { /* 有的系统不让弹，直接改数字也行 */ } });
     input.addEventListener("input", () => { mark(); onPick(input.value); });
   };
-  const choices = (label, options, value, onPick) => {
-    const name = `launchpad-slip-${label}`, box = main.createDiv({ cls: "launchpad-slip-choices", attr: { role: "radiogroup", "aria-labelledby": name } });
+  const choices = (label, options, value, onPick, parent = main) => {
+    const name = `launchpad-slip-${label}`, box = parent.createDiv({ cls: "launchpad-slip-choices", attr: { role: "radiogroup", "aria-labelledby": name } });
     box.createEl("span", { cls: "launchpad-slip-label", text: label, attr: { id: name } });
     const list = box.createDiv({ cls: "launchpad-slip-chips" });
     for (const [v, text] of options) {
@@ -1976,6 +2055,69 @@ function paperSlip(modal, title, hints) {
     return button;
   };
   return { main, sketch, field, dateField, choices, submit };
+}
+
+class NewNoteModal extends Modal {
+  constructor(app, plugin) {
+    super(app); this.plugin = plugin; this.topics = plugin.listTopics();
+    this.input = { kind: "capture", title: "", topic: captureTargetTopic(app, this.topics, primaryTopic(plugin.lastCapabilities)) };
+  }
+  onOpen() {
+    const heading = t("新建笔记", "New note"), input = this.input;
+    if (!this.topics.length) {
+      paperSlip(this, heading, [["Esc", t("关闭", "Close")]]).main.createEl("p", { text: t("还没有 Topic：先在 Topics/ 下建一个文件夹。", "No topics yet: create a folder under Topics/ first.") });
+      return;
+    }
+    const { main, field, dateField, choices, submit } = paperSlip(this, heading, [["⏎", t("创建", "Create")], ["Esc", t("取消", "Cancel")]]);
+    const titleIn = field(main, "is-big", t("标题", "Title"), { placeholder: t("标题", "Title") });
+    titleIn.addEventListener("input", () => { input.title = titleIn.value; });
+    choices(t("类型", "Type"), NEW_NOTE_KINDS.map((k) => [k.id, k.name]), input.kind, (v) => { Object.assign(input, { kind: v, status: "" }); renderExtra(); });
+    if (this.topics.length > 1) choices("Topic", this.topics.map((v) => [v, v]), input.topic, (v) => { input.topic = v; });
+    const extra = main.createDiv();
+    const pick = (label, key, options, after) => {
+      if (!options.some(([v]) => v === input[key])) input[key] = options[0][0];
+      choices(label, options, input[key], (v) => { input[key] = v; after?.(); }, extra);
+    };
+    const line = (parent, key, label) => {
+      const el = field(parent.createDiv({ cls: "launchpad-slip-field" }), "", label, { placeholder: label });
+      el.value = input[key] || ""; el.addEventListener("input", () => { input[key] = el.value; });
+    };
+    const renderExtra = () => {
+      extra.empty();
+      const O = NEW_NOTE_OPTIONS;
+      if (input.kind === "content") {
+        const published = input.status === "published";
+        pick(t("状态", "Status"), "status", O.content_status, () => { renderExtra(); extra.querySelector("input:checked")?.focus(); });
+        pick(t("平台", "Platform"), "platform", published ? O.platform.slice(1) : O.platform);
+        if (published) {
+          input.publishedAt = input.publishedAt || dateKey(new Date());
+          dateField(extra.createDiv({ cls: "launchpad-slip-row" }), input.publishedAt, (v) => { input.publishedAt = v; }, t("发布日期", "Publish date"), t("选发布日期", "Pick the publish date"));
+        }
+      } else if (input.kind === "question") pick(t("状态", "Status"), "status", O.question_status);
+      else if (input.kind === "review") pick(t("复盘类型", "Review type"), "review_type", O.review_type);
+      else if (input.kind === "research") line(extra.createDiv({ cls: "launchpad-slip-row is-single" }), "project", t("研究项目，用作目录名", "Research project, used as the folder name"));
+      else if (input.kind === "source") {
+        pick(t("来源类型", "Source type"), "source_type", O.source_type);
+        choices(t("放到", "Goes to"), [["", t("来源分类", "Its category")], ["to-read", t("待读", "To read")]], input.toRead ? "to-read" : "", (v) => { input.toRead = Boolean(v); }, extra);
+        line(extra.createDiv({ cls: "launchpad-slip-row is-single" }), "url", t("链接，可不填", "Link, optional"));
+        const row = extra.createDiv({ cls: "launchpad-slip-row" });
+        line(row, "authors", t("作者，可不填", "Author, optional")); line(row, "published", t("发布时间，可不填", "Published, optional"));
+      }
+    };
+    renderExtra();
+    const create = submit(t("创建", "Create"));
+    window.setTimeout(() => titleIn.focus(), 0);
+    create.addEventListener("click", async () => {
+      create.disabled = true;
+      let file;
+      try { file = await this.plugin.createNote(input); }
+      catch (e) { new Notice(`Crisp Launchpad${t("：", ": ")}${e.message || e}`, 8000); create.disabled = false; if (!input.title.trim()) titleIn.focus(); return; }
+      this.close();
+      try { await this.plugin.openNewNote(file); }
+      catch (e) { new Notice(t(`Crisp Launchpad：笔记已建好，但没能打开：${file.path}`, `Crisp Launchpad: note created but couldn't be opened: ${file.path}`), 8000); }
+    });
+  }
+  onClose() { this.contentEl.empty(); }
 }
 
 class ContentProjectCreateModal extends Modal {
@@ -2222,6 +2364,7 @@ class CrispLaunchpadPlugin extends Plugin {
       ["refresh-crisp-launchpad-actions", t("刷新 Crisp Launchpad 行动快照", "Refresh Crisp Launchpad action snapshot"), () => this.refreshActionSnapshots().catch((e) => new Notice(`Crisp Launchpad${t("：", ": ")}${e.message || e}`, 8000))],
       ["refresh-crisp-launchpad-system", t("刷新 Crisp Launchpad 系统快照", "Refresh Crisp Launchpad system snapshot"), () => this.refreshSystemSnapshots().catch((e) => new Notice(`Crisp Launchpad${t("：", ": ")}${e.message || e}`, 8000))],
       ["quick-capture", t("Crisp Launchpad：速记", "Crisp Launchpad: memo"), async () => { const leaf = await this.activateView(); this.openQuickCapture(leaf?.view); }],
+      ["new-note", t("Crisp Launchpad：新建笔记", "Crisp Launchpad: new note"), () => new NewNoteModal(this.app, this).open()],
       ["new-action", t("Crisp Launchpad：新建行动", "Crisp Launchpad: new action"), () => this.openNewAction()],
       ["run-onboarding", t("Crisp Launchpad：运行环境向导", "Crisp Launchpad: run environment setup"), () => new LaunchpadOnboardingModal(this.app, this).open()],
       ["new-content-project", t("Crisp Launchpad：新建内容项目", "Crisp Launchpad: new content project"), async () => { await this.resolveWorkspaceProfile(); const leaf = await this.activateView(); new ContentProjectCreateModal(this.app, this, leaf?.view).open(); }],
@@ -2233,6 +2376,7 @@ class CrispLaunchpadPlugin extends Plugin {
         else new Notice(t("Crisp Launchpad：当前内容 Topic 没有可用的 Base", "Crisp Launchpad: the current content topic has no Base"));
       }],
     ]) this.addCommand({ id, name, callback });
+    for (const event of ["file-open", "layout-change"]) this.registerEvent(this.app.workspace.on(event, () => this.releaseHeldRoute()));
     this.registerEvent(this.app.workspace.on("crisp-tempo:state", () => this.queueEventBridge("actions")));
     this.registerEvent(this.app.workspace.on("crisp-pulse:state", () => this.queuePulseRefresh()));
     this.registerEvent(this.app.workspace.on("crisp-focus:session", () => this.queuePulseRefresh())); // 开始专注的行动不再算「已过」
@@ -2323,7 +2467,8 @@ class CrispLaunchpadPlugin extends Plugin {
         else { markPluginSelfWrittenPath(this, `Topics/${topic}/content-projects/index.md`); await this.runAnks(["content", "index", "--topic", topic]); }
       }
       const runComp = async (comp, args, onOk) => { recordAutoSyncAttempt(this, comp); try { await this.runAnks(args); recordAutoSyncSuccess(this, comp); if (onOk) onOk(); } catch (e) { this.reportAutoSyncError(e, comp); } };
-      if (pending.knowledge) await runComp("route", ["route", "fix", "--min-confidence", "1"]);
+      if (pending.knowledge && hasOpenRoutableInboxNote(this.app)) this.routeHeld = true;
+      else if (pending.knowledge) await runComp("route", ["route", "fix", "--min-confidence", "1"]);
       if (pending.knowledge || pending.snapshot) await runComp("snapshot", ["snapshot", "build", "--only", "content,index", "--read-only-index"], () => this.scheduleHealthRebuild());
       if (pending.actions) await runComp("actions", ["actions", "snapshot"]);
       this.refreshViews();
@@ -2333,6 +2478,11 @@ class CrispLaunchpadPlugin extends Plugin {
         window.clearTimeout(this.autoSyncTimer); this.autoSyncTimer = window.setTimeout(() => this.runEventBridgeSync(), AUTO_ROUTE_DEBOUNCE_MS);
       }
     }
+  }
+
+  releaseHeldRoute() {
+    if (!this.routeHeld || hasOpenRoutableInboxNote(this.app)) return;
+    this.routeHeld = false; this.queueEventBridge("knowledge");
   }
 
   scheduleHealthRebuild() {
@@ -2439,6 +2589,24 @@ class CrispLaunchpadPlugin extends Plugin {
     const m = path.match(/^(.*?)(\.[^/.]+)?$/), stem = m?.[1] || path, ext = m?.[2] || "";
     for (let i = 2; i < 1000; i++) { const c = `${stem}-${i}${ext}`; if (!(await this.app.vault.adapter.exists(c))) return c; }
     throw new Error(t("无法生成唯一文件名", "Couldn't generate a unique file name"));
+  }
+
+  async createNote(input) {
+    const topic = String(input.topic ?? "").trim();
+    if (!topic || /[\\/]/.test(topic) || topic.startsWith(".") || !(this.app.vault.getAbstractFileByPath(`Topics/${topic}`) instanceof TFolder)) throw new Error(t(`Topic「${topic}」不存在`, `Topic "${topic}" doesn't exist`));
+    const name = input.kind === "content" ? `content-${input.platform || "general"}` : input.kind;
+    const source = this.app.vault.getAbstractFileByPath(`${NEW_NOTE_TEMPLATES}/${name}.md`);
+    const note = buildNewNote({ ...input, topic }, source instanceof TFile ? await this.app.vault.read(source) : "");
+    const folder = `Topics/${topic}/raw/inbox`;
+    await this.ensureFolder(folder);
+    return this.app.vault.create(await this.uniquePath(`${folder}/${note.filename}`), note.content);
+  }
+  async openNewNote(file) {
+    const leaf = this.app.workspace.getLeaf(false);
+    await leaf.openFile(file, { active: true, state: { mode: "source" } });
+    const editor = leaf.view?.editor;
+    if (!editor) return;
+    editor.setCursor({ line: newNoteCursorLine(editor.getValue()), ch: 0 }); editor.focus();
   }
 
   async createInboxCapture({ text, inboxType = "scratch", topic = "" }) {
@@ -2792,7 +2960,7 @@ Object.assign(module.exports, {
   LaunchpadRenderer, actionItemMeta, sortUpcoming, upcomingDeadlines, dueCountdownLabel, daysBetweenKeys, dueDaysLeft, dueTone,
   publishCountdown, contentPublishSourceId, msUntilNextDay, DEADLINE_WINDOW_DAYS, buildStageBuckets,
   collectPages, compactCommandError, windowsPythonCandidates, windowsCommandError, contentProjectArticle, contentProjectId, contentProjectLabel,
-  publishedOutputPages, contentSlug, buildInboxNote, eventBridgeKind, contentIndexTopicForPath,
+  publishedOutputPages, contentSlug, buildInboxNote, buildNewNote, newNoteCursorLine, NEW_NOTE_KINDS, eventBridgeKind, contentIndexTopicForPath,
   controlCardProjectForPath, isGeneratedControlCard, buildControlCardFromYaml, controlCardMatchesYaml,
   parseRouterIgnorePrefixes, setRouterIgnorePrefixes, ROUTER_IGNORE_PREFIXES, ROUTING_RULES_PATH,
   inferTopicFromPath, captureTargetTopic, markProcessedContent, inboxTypeForPath, upsertFrontmatterFields,
