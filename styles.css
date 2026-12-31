@@ -456,7 +456,7 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-launchpa
 .crisp-launchpad-view .launchpad-today-caption { display: flex; align-items: center; gap: 5px; margin-top: 4px; color: var(--text-muted); }
 .crisp-launchpad-view .launchpad-today-caption svg { width: 14px; height: 14px; }
 .crisp-launchpad-view .launchpad-today-label { font-size: 12px; white-space: nowrap; }
-.crisp-launchpad-view :is(.launchpad-brief, .launchpad-today-projects) { min-width: 0; }
+.crisp-launchpad-view :is(.launchpad-brief, .launchpad-today-projects, .launchpad-reading) { min-width: 0; }
 .crisp-launchpad-view .launchpad-work-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr)); gap: 16px; align-items: start; }
 .crisp-launchpad-view .launchpad-work-start .launchpad-row-left { flex-direction: column; align-items: stretch; gap: 3px; cursor: pointer; }
 .crisp-launchpad-view .launchpad-work-start .launchpad-row-left:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; border-radius: 4px; }

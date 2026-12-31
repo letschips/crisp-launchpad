@@ -389,6 +389,26 @@ const results=[];let browser;
   await page.locator('.launchpad-layout-modal').getByRole('button',{name:'恢复默认布局'}).click();
   await page.evaluate(async()=>{fixture.main.contentEl.style.width='1000px';await fixture.main.render({force:true});});
  });
+ await check('continue reading lists half-read notes, resumes through Reading Rail and hides until read again',async()=>{
+  await page.evaluate(async()=>{const p='Topics/demo/raw/articles/long.md',f=new (fixture.files.get('Topics/demo/knowledge/k.md').constructor)(p,'',{type:'raw',title:'一篇读到一半的长文'});f.stat.size=9000;fixture.files.set(p,f);
+   window.railAt=Date.now();window.resumed=[];
+   fixture.app.plugins.enabledPlugins.add('crisp-reading-rail');fixture.app.plugins.plugins['crisp-reading-rail']={readingApiVersion:1,getReadingPositions:()=>[{path:p,progress:.42,headingText:'第二节',updatedAt:window.railAt}],continueReading:async path=>{resumed.push(path);return true;}};
+   fixture.main.contentEl.style.width='1100px';await fixture.main.render();});
+  const card=page.locator('.launchpad-reading:visible');
+  assert.match(await card.innerText(),/继续读[\s\S]*一篇读到一半的长文[\s\S]*读到 42% · 第二节/);
+  await page.screenshot({path:path.join(out,'reading-1100.png'),animations:'disabled',fullPage:true});
+  await page.evaluate(()=>{fixture.main.contentEl.style.width='390px';});
+  assert.ok(await card.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  await page.evaluate(()=>{fixture.main.contentEl.style.width='1100px';});
+  await card.getByRole('button',{name:'继续读：一篇读到一半的长文'}).click();
+  assert.deepEqual(await page.evaluate(()=>window.resumed),['Topics/demo/raw/articles/long.md']);
+  await card.getByRole('button',{name:/^不再显示/}).click();
+  await card.waitFor({state:'detached'});
+  await page.evaluate(async()=>{window.railAt+=1000;await fixture.main.render();});
+  assert.equal(await card.count(),1);
+  await page.evaluate(async()=>{fixture.app.plugins.enabledPlugins.delete('crisp-reading-rail');delete fixture.app.plugins.plugins['crisp-reading-rail'];fixture.files.delete('Topics/demo/raw/articles/long.md');await fixture.main.render();});
+  assert.equal(await card.count(),0);
+ });
  await check('new content project: live ID, IME and failed create keep the form, Enter creates once',async()=>{
   await page.evaluate(()=>{const p=fixture.plugin;window.made=[];window.failMake=true;p.lastCapabilities={perTopic:{demo:{profiles:{wechat:['deep-essay','custom-kind']}}}};p.canRunAnks=()=>true;p.tempoApi=()=>({});
    p.createContentProject=async o=>{made.push(o);if(failMake)throw Error('disk full');return{contentId:'X',validation:{status:'passed'},publishAction:{status:'none'}};};

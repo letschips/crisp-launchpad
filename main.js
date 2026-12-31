@@ -18,7 +18,7 @@ const UI_LANGUAGE = (() => {
 })();
 const UI_ZH = /^zh\b/i.test(UI_LANGUAGE);
 const UI_HANT = UI_ZH && /^zh[-_](tw|hk|mo|hant)\b/i.test(UI_LANGUAGE);
-const HANT_TABLE = /* crisp-hant:begin */{"fp":"9ea1b2e5a20f598a","s":"上当 上當|下周 下週|下面 下面|不属于 不屬於|不确 不確|不确定 不確定|不确定性 不確定性|与 與|专 專|专注 專注|个 個|临 臨|为 爲|么 麼|义 義|之后 之後|书 書|书签 書籤|争 爭|于 於|产 產|产出 產出|什么 什麼|仅 僅|代表 代表|以后 以後|价 價|价值 價值|众 衆|会 會|会同 會同|体 體|余 餘|依据 依據|侧 側|修复 修復|修改 修改|停了 停了|关 關|关注 關注|关系 關係|内 內|内核 內核|写 寫|冲 衝|冲突 衝突|决 決|准 準|准备 準備|凑 湊|出的 出的|分钟 分鐘|划 劃|列出 列出|列表 列表|则 則|刚 剛|创 創|删 刪|别 別|别人 別人|别人的 別人的|别到 別到|制卡 製卡|办 辦|务 務|动 動|动向 動向|区 區|单 單|占 佔|占用 佔用|历 歷|历史 歷史|压 壓|去向 去向|参 參|参数 參數|双 雙|双链 雙鏈|反馈 回饋|发 發|发布 發布|发现 發現|变 變|只准 只准|只在 只在|只影 隻影|只读 只讀|台视 臺視|号 號|同一 同一|同一个 同一個|同一個 同一個|同步 同步|后 後|后会 後會|后续 後續|后记 後記|后重 後重|向导 嚮導|听 聽|启 啓|启用并激活 啟用並啟動|周报 週報|周期 週期|响 響|哪个 哪個|围 圍|图 圖|图表 圖表|在核 在覈|场 場|处 處|处理 處理|备 備|备注 備註|复 復|复制 複製|复原 復原|复核 複覈|复盘 復盤|天后 天后|头 頭|夹 夾|实 實|对 對|导 導|将 將|属 屬|属于 屬於|工作台 工作台|布局 佈局|带 帶|平台 平台|并 並|并激 並激|并重 並重|库 庫|应 應|废 廢|开 開|开复 開復|异 異|弃 棄|弹 彈|归 歸|当 當|当作 當作|当前 當前|录 錄|录的 錄的|径 徑|态 態|总 總|恢复 恢復|成于 成於|或采 或採|战 戰|户 戶|执 執|护 護|报 報|择 擇|指向 指向|捕获 捕獲|换 換|据 據|排当 排當|控制 控制|控制卡 控制卡|提炼 提煉|搁 擱|搜索 搜索|摘录 摘錄|数 數|数据 數據|整理 整理|文档 文檔|斜杠 斜槓|断 斷|无 無|日志 日誌|旧 舊|时 時|时间范围 時間範圍|显 顯|暂 暫|最后 最後|最后更新 最後更新|有价 有價|有价值 有價值|未通过 未通過|本周 本週|机 機|权 權|权限 權限|杠 槓|条 條|来 來|极 極|构 構|标 標|标准 標準|标注 標註|栏 欄|核可 核可|核对 覈對|核心 核心|核验 覈驗|桌面 桌面|档 檔|桥 橋|检 檢|概念 概念|模板 模板|沉淀 沉澱|没 沒|流向 流向|测 測|淀 澱|清理 清理|滞 滯|满 滿|灵 靈|点 點|炼 煉|状 狀|独 獨|献 獻|环 環|现 現|用于 用於|电 電|界面 界面|番茄钟 番茄鐘|的当 的當|监 監|盖 蓋|盘 盤|目录 目錄|看板 看板|码 碼|确 確|确定 確定|确定性 確定性|确认 確認|积 積|称 稱|移出 移出|移动端 行動端|笔 筆|符合 符合|筛 篩|签 籤|简 簡|管理 管理|类 類|类型 類型|系统 系統|紧 緊|红 紅|约 約|纲 綱|线 線|组 組|终 終|结 結|给 給|统 統|继 繼|绪 緒|续 續|维 維|缀 綴|缓 緩|编 編|联 聯|脉 脈|脉冲 脈衝|脑 腦|自定义 自訂|节 節|范 範|范围 範圍|荐 薦|获 獲|营 營|补 補|表转 錶轉|装 裝|覆盖 覆蓋|见 見|观 觀|规 規|规划 規劃|规范 規範|视 視|览 覽|觉 覺|计 計|计划 計劃|认 認|让 讓|议 議|讯 訊|记 記|记录 記錄|许 許|论 論|设 設|设置文件 設定檔|证 證|证据 證據|识 識|识别 識別|诊 診|词 詞|译 譯|试 試|话 話|询 詢|该 該|详 詳|语 語|误 誤|说 說|请 請|读 讀|调 調|谱 譜|负 負|贡 貢|败 敗|质 質|贴 貼|资 資|轨 軌|转 轉|较 較|辑 輯|输 輸|输出 輸出|边 邊|过 過|运 運|运营 營運|还 還|这 這|这里 這裏|进 進|连 連|适 適|选 選|选择范围 選擇範圍|采 採|采集 採集|里 裏|钟 鍾|钥 鑰|链 鏈|链接 鏈接|错 錯|键 鍵|长 長|闭 閉|问 問|间 間|队 隊|阶 階|陈 陳|随 隨|隐 隱|面板 面板|页 頁|页面 頁面|项 項|预 預|频 頻|题 題|风 風|馈 饋|验 驗|齐 齊","t":"保存 儲存|信息 資訊|元數據 後設資料|內核 核心|刷新 重新整理|前綴 字首|剪貼板 剪貼簿|創建 建立|參數 引數|命令行 命令列|啓 啟|啟用並啟動 啟用並啟動|回饋 回饋|對象 物件|工作台 工作台|平台 平台|復盤 復盤|打開 開啟|插件 外掛|搜索 搜尋|支持 支援|數字 數字|數據 資料|文件 檔案|文件名 檔名|文件夾 資料夾|文檔 文檔|未通過 未通過|查看 檢視|權限 權限|激活 啟用|營運 營運|爲 為|用戶 使用者|界面 介面|番茄鐘 番茄鐘|發布 發布|社區 社羣|窗口 視窗|自訂 自訂|衆 眾|行動端 行動端|裏 裡|覈 核|視圖 檢視|視頻 影片|設定檔 設定檔|設置 設定|調用 呼叫|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|面板 面板|項目 專案|類型 類型|默認 預設"}/* crisp-hant:end */;
+const HANT_TABLE = /* crisp-hant:begin */{"fp":"83eff7b7bc908b76","s":"上当 上當|下周 下週|下面 下面|不属于 不屬於|不确 不確|不确定 不確定|不确定性 不確定性|与 與|专 專|专注 專注|个 個|临 臨|为 爲|么 麼|义 義|之后 之後|书 書|书签 書籤|争 爭|于 於|产 產|产出 產出|什么 什麼|仅 僅|代表 代表|以后 以後|价 價|价值 價值|众 衆|会 會|会同 會同|体 體|余 餘|依据 依據|侧 側|修复 修復|修改 修改|停了 停了|关 關|关注 關注|关系 關係|内 內|内核 內核|写 寫|冲 衝|冲突 衝突|决 決|准 準|准备 準備|凑 湊|出现 出現|出的 出的|分钟 分鐘|划 劃|列出 列出|列表 列表|则 則|刚 剛|创 創|删 刪|别 別|别人 別人|别人的 別人的|别到 別到|制卡 製卡|办 辦|务 務|动 動|动向 動向|区 區|单 單|占 佔|占用 佔用|历 歷|历史 歷史|压 壓|去向 去向|参 參|参数 參數|双 雙|双链 雙鏈|反馈 回饋|发 發|发布 發布|发现 發現|变 變|只准 只准|只在 只在|只影 隻影|只读 只讀|台视 臺視|号 號|同一 同一|同一个 同一個|同一個 同一個|同步 同步|后 後|后会 後會|后续 後續|后记 後記|后重 後重|向导 嚮導|听 聽|启 啓|启用并激活 啟用並啟動|周报 週報|周期 週期|响 響|哪个 哪個|围 圍|图 圖|图表 圖表|在核 在覈|场 場|处 處|处理 處理|备 備|备注 備註|复 復|复制 複製|复原 復原|复核 複覈|复盘 復盤|天后 天后|头 頭|夹 夾|实 實|对 對|导 導|将 將|属 屬|属于 屬於|工作台 工作台|布局 佈局|带 帶|平台 平台|并 並|并激 並激|并重 並重|库 庫|应 應|废 廢|开 開|开复 開復|异 異|弃 棄|弹 彈|归 歸|当 當|当作 當作|当前 當前|录 錄|录的 錄的|径 徑|态 態|总 總|恢复 恢復|成于 成於|或采 或採|战 戰|户 戶|执 執|护 護|报 報|择 擇|指向 指向|捕获 捕獲|换 換|据 據|排当 排當|控制 控制|控制卡 控制卡|提炼 提煉|搁 擱|搜索 搜索|摘录 摘錄|数 數|数据 數據|整理 整理|文档 文檔|斜杠 斜槓|断 斷|新出 新出|无 無|日志 日誌|旧 舊|时 時|时间范围 時間範圍|显 顯|暂 暫|最后 最後|最后更新 最後更新|有价 有價|有价值 有價值|未通过 未通過|本周 本週|机 機|权 權|权限 權限|杠 槓|条 條|来 來|极 極|构 構|标 標|标准 標準|标注 標註|栏 欄|核可 核可|核对 覈對|核心 核心|核验 覈驗|桌面 桌面|档 檔|桥 橋|检 檢|概念 概念|模板 模板|沉淀 沉澱|没 沒|流向 流向|测 測|淀 澱|清理 清理|滞 滯|满 滿|灵 靈|点 點|炼 煉|状 狀|独 獨|献 獻|环 環|现 現|用于 用於|电 電|界面 界面|番茄钟 番茄鐘|的当 的當|监 監|盖 蓋|盘 盤|目录 目錄|看板 看板|码 碼|确 確|确定 確定|确定性 確定性|确认 確認|积 積|称 稱|移出 移出|移动端 行動端|笔 筆|符合 符合|筛 篩|签 籤|简 簡|管理 管理|类 類|类型 類型|系统 系統|紧 緊|红 紅|约 約|纲 綱|线 線|组 組|终 終|结 結|给 給|统 統|继 繼|绪 緒|续 續|维 維|缀 綴|缓 緩|编 編|联 聯|脉 脈|脉冲 脈衝|脑 腦|自定义 自訂|节 節|范 範|范围 範圍|荐 薦|获 獲|营 營|补 補|表转 錶轉|装 裝|覆盖 覆蓋|见 見|观 觀|规 規|规划 規劃|规范 規範|视 視|览 覽|觉 覺|计 計|计划 計劃|认 認|让 讓|议 議|讯 訊|记 記|记录 記錄|许 許|论 論|设 設|设置文件 設定檔|证 證|证据 證據|识 識|识别 識別|诊 診|词 詞|译 譯|试 試|话 話|询 詢|该 該|详 詳|语 語|误 誤|说 說|请 請|读 讀|调 調|谱 譜|负 負|贡 貢|败 敗|质 質|贴 貼|资 資|轨 軌|转 轉|较 較|辑 輯|输 輸|输出 輸出|边 邊|过 過|运 運|运营 營運|还 還|这 這|这里 這裏|进 進|连 連|适 適|选 選|选择范围 選擇範圍|采 採|采集 採集|里 裏|钟 鍾|钥 鑰|链 鏈|链接 鏈接|错 錯|键 鍵|长 長|闭 閉|问 問|间 間|队 隊|阶 階|陈 陳|随 隨|隐 隱|面板 面板|页 頁|页面 頁面|项 項|预 預|频 頻|题 題|风 風|馈 饋|验 驗|齐 齊","t":"保存 儲存|信息 資訊|元數據 後設資料|內核 核心|刷新 重新整理|前綴 字首|剪貼板 剪貼簿|創建 建立|參數 引數|命令行 命令列|啓 啟|啟用並啟動 啟用並啟動|回饋 回饋|對象 物件|工作台 工作台|平台 平台|復盤 復盤|打開 開啟|插件 外掛|搜索 搜尋|支持 支援|數字 數字|數據 資料|文件 檔案|文件名 檔名|文件夾 資料夾|文檔 文檔|未通過 未通過|查看 檢視|權限 權限|激活 啟用|營運 營運|爲 為|用戶 使用者|界面 介面|番茄鐘 番茄鐘|發布 發布|社區 社羣|窗口 視窗|自訂 自訂|衆 眾|行動端 行動端|裏 裡|覈 核|視圖 檢視|視頻 影片|設定檔 設定檔|設置 設定|調用 呼叫|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|面板 面板|項目 專案|類型 類型|默認 預設"}/* crisp-hant:end */;
 const HANT_CACHE = new Map();
 let hantStages = null;
 
@@ -978,6 +978,24 @@ function resumeWork(pages, projects, recent, { pinned = [], hidden = [], skipped
   return result;
 }
 
+const READING_PLUGIN_ID = "crisp-reading-rail", READING_DAYS = 30, READING_MIN_BYTES = 3000;
+// 自己写的稿子、产出、系统文件和速记不算「在读」；导图和画板没有阅读位置可言。
+const READING_SKIP = /^Topics\/[^/]+\/(content-projects|outputs|system)\/|^Core\/System\/|^Sidecar\/|\/scratch\/|(^|\/)(AGENTS|CLAUDE|README|index)\.md$|\.(mind|excalidraw)\.md$/i;
+function unfinishedReading(positions, pageFor, { dismissed = {}, now = Date.now(), max = 3 } = {}) {
+  const result = [];
+  for (const position of [...positions].sort((left, right) => right.updatedAt - left.updatedAt)) {
+    if (now - position.updatedAt > READING_DAYS * 86400000 || result.length === max) break;
+    if (!(position.progress >= 0.05 && position.progress < 0.9) || READING_SKIP.test(position.path) || dismissed[position.path] >= position.updatedAt) continue;
+    const page = pageFor(position.path);
+    if (!page || isPulseMemoCapture(page) || page.file?.stat?.size < READING_MIN_BYTES) continue;
+    result.push({ path: position.path, title: pageLabel(page), percent: Math.round(position.progress * 100), heading: textOr(position.headingText).trim(), updated: position.updatedAt });
+  }
+  return result;
+}
+function dismissedReading(key) {
+  try { const saved = JSON.parse(lsGet(key)); return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {}; } catch (_) { return {}; }
+}
+
 function todayBrief({ tasks = [], projects = [], backlog, inbox = [], today, hidden = [], stallDays = 7 }) {
   const candidates = [], seen = new Set(hidden), sources = new Set();
   for (const task of tasks) {
@@ -1015,6 +1033,7 @@ function todayBrief({ tasks = [], projects = [], backlog, inbox = [], today, hid
   return result;
 }
 
+const readingKey = app => `${workKey(app)}:reading`;
 const workKey = app => `crisp-launchpad-work:${app.appId || app.vault.getName?.() || "local"}`;
 function workPreferences(key, today) {
   let saved;
@@ -1254,7 +1273,7 @@ function knowledgeFlow(pages, resolved, topic = "", now = new Date()) {
 
 const HOME_CARDS = {
   pins: t("固定入口", "Shortcuts"), strip: t("今日概览", "Today overview"), brief: t("今日简报", "Today’s brief"),
-  resume: t("继续上次的工作", "Resume work"), actions: t("行动台", "Actions"), pending: t("待处理中心", "Pending center"),
+  resume: t("继续上次的工作", "Resume work"), reading: t("继续读", "Continue reading"), actions: t("行动台", "Actions"), pending: t("待处理中心", "Pending center"),
   projects: t("项目进展", "Projects"), flow: t("知识流转", "Knowledge flow"), recent: t("近期资料", "Recent material"),
   agent: t("Agent 工作中心", "Agent center"), tools: t("Crisp 工具", "Crisp tools"), health: t("系统健康", "System health"), issues: t("问题清单", "Issues"),
 };
@@ -1262,7 +1281,13 @@ const HOME_CARDS = {
 function homeLayout(saved, available) {
   const list = value => Array.isArray(value) ? [...new Set(value.filter(item => typeof item === "string"))] : [];
   const cards = value => list(value).filter(id => available.includes(id));
-  return { order: [...new Set([...cards(saved?.order), ...available])], hidden: cards(saved?.hidden),
+  const kept = cards(saved?.order), order = [...new Set([...kept, ...available])];
+  // 旧布局里还没有「继续读」：跟在「继续上次的工作」后面，不落到页尾。
+  if (kept.includes("resume") && !kept.includes("reading") && available.includes("reading")) {
+    order.splice(order.indexOf("reading"), 1);
+    order.splice(order.indexOf("resume") + 1, 0, "reading");
+  }
+  return { order, hidden: cards(saved?.hidden),
     compact: saved?.compact === true, double: saved?.double === true,
     pins: list(saved?.pins).filter(value => /^(note|command):.+/.test(value)).slice(0, 12) };
 }
@@ -1710,7 +1735,7 @@ class LaunchpadRenderer {
     const mount = (pane, scene) => {
       const scope = `${workKey(this.app)}:layout:${scene || "all"}`;
       const available = scene === "system" ? ["pins", "health", "issues", "agent"] :
-        scene ? ["pins", "projects", "recent", "flow"] : ["pins", "strip", "brief", "resume", "actions", "pending",
+        scene ? ["pins", "projects", "recent", "flow"] : ["pins", "strip", "brief", "resume", ...(this.snapshots.reading ? ["reading"] : []), "actions", "pending",
           ...(scenes ? ["projects"] : []), ...(this.profile.features.workGrid ? ["flow"] : []), "agent", "tools", ...(this.profile.features.kernelPill ? ["health"] : [])];
       let saved = null;
       try { saved = JSON.parse(lsGet(scope)); } catch {}
@@ -1788,7 +1813,8 @@ class LaunchpadRenderer {
         });
       }
     }
-    if ((slots.has("brief") || slots.has("resume")) && !this.renderWorkStart(slots.get("brief"), slots.get("resume"))) pairSlot?.empty();
+    if ((slots.has("brief") || slots.has("resume")) && !this.renderWorkStart(slots.get("brief"), slots.get("resume"), slots.has("reading") ? this.readingItems().map(item => item.path) : [])) pairSlot?.empty();
+    if (slots.has("reading")) this.renderReading(slots.get("reading"));
     const showActions = slots.has("actions") ? this.renderActionCard(slots.get("actions")) : () => this.plugin.openActionBoard();
     if (slots.has("strip")) this.renderTodayStrip(slots.get("strip"), showActions);
     if (slots.has("pending")) this.renderPendingCenter(slots.get("pending"));
@@ -1921,11 +1947,47 @@ class LaunchpadRenderer {
     return (this._todayProjects = projects.sort((a, b) => Number(Boolean(b.planned)) - Number(Boolean(a.planned)) || a.planned.localeCompare(b.planned) || b.updated - a.updated || a.path.localeCompare(b.path)));
   }
 
-  renderWorkStart(briefSlot, resumeSlot) {
+  readingItems() {
+    if (this._readingItems) return this._readingItems;
+    const pages = new Map(this.pages.map(page => [page.path, page]));
+    const pageFor = path => {
+      const file = pages.has(path) ? null : this.app.vault.getAbstractFileByPath(path);
+      return pages.get(path) || (file instanceof TFile ? pageRecord(this.app, file) : null);
+    };
+    return (this._readingItems = unfinishedReading(this.snapshots.reading || [], pageFor, { dismissed: dismissedReading(readingKey(this.app)) }));
+  }
+
+  renderReading(slot) {
+    const items = this.readingItems();
+    if (!items.length) return;
+    slot.addClass("launchpad-work-start");
+    this.listCard(slot, "book-open", HOME_CARDS.reading, items, "", (list, item) => {
+      const detail = [t(`读到 ${item.percent}%`, `${item.percent}% read`), item.heading, formatShortDate(item.updated)].filter(Boolean).join(" · ");
+      const row = list.createDiv({ cls: "launchpad-breakdown-row" }), left = row.createDiv({ cls: "launchpad-row-left" });
+      left.createDiv({ cls: "launchpad-row-title", text: item.title });
+      left.createDiv({ cls: "launchpad-work-detail", text: detail }).setAttribute("title", detail);
+      makeClickable(left, () => this.plugin.continueReading(item.path, item.title), t(`继续读：${item.title}`, `Continue reading: ${item.title}`));
+      const label = t(`不再显示：${item.title}（再读时会重新出现）`, `Hide: ${item.title} (returns when you read more)`);
+      const hide = addButton(row.createDiv({ cls: "launchpad-row-right" }), "", "launchpad-row-action");
+      hide.setAttribute("aria-label", label); hide.setAttribute("title", label); addIcon(hide, "eye-off");
+      hide.addEventListener("click", async () => {
+        const key = readingKey(this.app), known = new Set((this.snapshots.reading || []).map(position => position.path));
+        const kept = Object.entries(dismissedReading(key)).filter(([path]) => known.has(path));
+        const value = JSON.stringify({ ...Object.fromEntries(kept), [item.path]: item.updated });
+        lsSet(key, value);
+        if (lsGet(key) !== value) return new Notice(t("未能保存工作台偏好", "Could not save launchpad preferences"));
+        const top = this.view.contentEl.scrollTop;
+        await this.view.render();
+        this.view.contentEl.scrollTop = top;
+      });
+    }, { cls: "launchpad-reading" });
+  }
+
+  renderWorkStart(briefSlot, resumeSlot, readingPaths = []) {
     const today = dateKey(new Date()), key = workKey(this.app);
     const prefs = workPreferences(key, today), projects = this.todayProjects();
     const tasks = this.plugin.usesTempo() && (!this.plugin.overviewDay || this.plugin.overviewDay === today) ? this.bucketTasks().open : [];
-    const work = resumeWork(this.pages, projects, this.snapshots.recent || [], prefs, tasks);
+    const work = resumeWork(this.pages, projects, (this.snapshots.recent || []).filter(path => !readingPaths.includes(path)), prefs, tasks);
     const brief = briefSlot ? todayBrief({ tasks, projects, today, hidden: prefs.skipped, stallDays: Number(this.plugin.settings.stallDays) || 14, backlog: this.snapshots.signals?.memoBacklog, inbox: this.profile.features.workGrid ? this.summary.inbox : [] }) : [];
     this.briefTasks = new Set(brief.filter(item => item.task).map(item => item.key));
     if (!brief.length && !work.length && !prefs.hidden.length) return false;
@@ -2507,7 +2569,9 @@ class CrispLaunchpadView extends ItemView {
     const scenes = this.plugin.settings.workspaceMode === "actions-only" ? null : await readScenes(this.plugin, pages, todayKey);
     if (nonce !== this.renderNonce) return;
     const recent = this.app.workspace.getLastOpenFiles?.() || [];
+    const reading = this.plugin.readingPositions();
     const sig = {
+      readingKey: JSON.stringify([reading, lsGet(readingKey(this.app))]),
       actions, health, content, index, profileId, caps: this.plugin.lastCapabilities, pagesLen: pages.length, sceneSig: JSON.stringify(scenes),
       workKey: JSON.stringify([recent, lsGet(workKey(this.app)), lsGet(`${workKey(this.app)}:pending`), this.plugin.overviewDay, signals?.memoBacklog?.to]),
       todayKey, usesTempo: this.plugin.usesTempo(), err: textOr(this.plugin.autoSyncLastError),
@@ -2521,7 +2585,7 @@ class CrispLaunchpadView extends ItemView {
         prev.actions === sig.actions && prev.health === sig.health && prev.content === sig.content && prev.index === sig.index &&
         prev.profileId === sig.profileId && prev.caps === sig.caps && prev.pagesLen === sig.pagesLen && prev.todayKey === sig.todayKey &&
         prev.usesTempo === sig.usesTempo && prev.err === sig.err && prev.allowRefresh === sig.allowRefresh && prev.autoRoute === sig.autoRoute &&
-        prev.sceneSig === sig.sceneSig && prev.workKey === sig.workKey && prev.tasksSig === sig.tasksSig && prev.sigKey === sig.sigKey && prev.crispKey === sig.crispKey) {
+        prev.sceneSig === sig.sceneSig && prev.workKey === sig.workKey && prev.readingKey === sig.readingKey && prev.tasksSig === sig.tasksSig && prev.sigKey === sig.sigKey && prev.crispKey === sig.crispKey) {
       this.plugin.checkCrispReleases().then((changed) => { if (changed && nonce === this.renderNonce) this.render(); }).catch(() => {});
       return;
     }
@@ -2529,7 +2593,7 @@ class CrispLaunchpadView extends ItemView {
     const summary = reusedAll && this._summaryCache?.len === pages.length && now.getTime() - this._summaryCache.at < 5000
       ? this._summaryCache.summary : (this._summaryCache = { len: pages.length, at: now.getTime(), summary: summarizePages(pages, now) }).summary;
     const root = createDetachedContainer(this.contentEl, "launchpad-wrapper");
-    new LaunchpadRenderer(this, root, { actions, health, content, index, tasks, signals, crispPlugins, recent, scenes }, pages, profileId, this.plugin.lastCapabilities, summary).render();
+    new LaunchpadRenderer(this, root, { actions, health, content, index, tasks, signals, crispPlugins, recent, scenes, reading }, pages, profileId, this.plugin.lastCapabilities, summary).render();
     this.contentEl.empty();
     this.contentEl.appendChild(root);
     this.plugin.checkCrispReleases().then((changed) => { if (changed && nonce === this.renderNonce) this.render(); }).catch(() => {});
@@ -3774,6 +3838,20 @@ class CrispLaunchpadPlugin extends Plugin {
   }
   runCrispCommand(cmd, name) { if (this.hasCommand(cmd) && this.app.commands.executeCommandById(cmd)) return true; new Notice(t(`Crisp Launchpad：「${name}」暂时打不开`, `Crisp Launchpad: "${name}" can't be opened right now`)); return false; }
 
+  readingApi() {
+    const rail = this.app.plugins?.enabledPlugins?.has(READING_PLUGIN_ID) ? this.app.plugins?.plugins?.[READING_PLUGIN_ID] : null;
+    return rail && Number(rail.readingApiVersion) >= 1 && typeof rail.getReadingPositions === "function" && typeof rail.continueReading === "function" ? rail : null;
+  }
+  // 没装或版本太旧返回 null，首页就不出现这张卡片。
+  readingPositions() {
+    try { const list = this.readingApi()?.getReadingPositions(); return Array.isArray(list) ? list : null; }
+    catch (e) { console.warn("[Crisp Launchpad] reading Reading Rail failed:", e); return null; }
+  }
+  async continueReading(path, title) {
+    try { if (await this.readingApi()?.continueReading(path)) return true; }
+    catch (e) { console.warn("[Crisp Launchpad] continuing in Reading Rail failed:", e); }
+    return openVaultTarget(this.app, path, title);
+  }
   tempoApi() {
     if (!this.app.plugins?.enabledPlugins?.has(TEMPO_PLUGIN_ID)) return null;
     const tempo = this.app.plugins?.plugins?.[TEMPO_PLUGIN_ID];
@@ -4049,7 +4127,7 @@ module.exports = CrispLaunchpadPlugin;
 Object.assign(module.exports, {
   knowledgeFlow, homeLayout, workKey,
   projectLifecycle, readScenes,
-  todayBrief, resumeWork, pendingItems, AgentHandoffModal, buildHandoff, buildWeeklyDraft, parseAgentCheck,
+  todayBrief, resumeWork, unfinishedReading, pendingItems, AgentHandoffModal, buildHandoff, buildWeeklyDraft, parseAgentCheck,
   toHant, zhText, VIEW_TYPE_LAUNCHPAD, VIEW_TYPE_PANEL, normalizeBookmarkEntries, pageLabel, platformLabel,
   splitValueUnit, capturedToday, isRouterIgnoredPath, isSettledInboxStatus, inboxTriageItems, PANEL_TABS,
   compareVersions, crispPluginIds, parseCrispRelease, readCrispLicense, crispPluginStatus, crispReleaseCacheDue,

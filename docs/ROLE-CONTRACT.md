@@ -9,6 +9,7 @@
 | Launchpad | 系统状态、内容流水线、知识、复盘、待整理、插件入口 | 主体 |
 | Tempo | 行动的唯一来源 | 读 `getActionOverview()`；材料转行动走 `createTaskFromSource()`；「新建行动」用 `openQuickAddModal()` 在启动台原地弹出 Tempo 的新建弹窗（Tempo 0.14.0+，旧版退回快速新建命令）；点开走 `revealTask()`。完成、改期、删除只在 Tempo 里做。唯一例外：未发布项目的计划发布日（`planned_publish_at`）会建一条「发布：…」行动。新来源 `crisp-launchpad:publish2-<完整项目路径的摘要>` 区分 Topic；旧来源只有关联笔记与当前项目匹配才会复用。改期用 `rescheduleSourceTask()` 核对原日期和已知的关联路径，不覆盖用户在 Tempo 改过的日期。标记已发布时只检查有没有未完成的发布行动，不新建或改期 |
 | Pulse | 速记（每条速记的去处） | 速记入口打开 Pulse 速记；Pulse 没开时用 Launchpad 自带速记（只写 `raw/inbox`）。Pulse 的速记日文件（`capture_type: pulse-memo`）不算「待整理」；「速记待处理」读 `getMemoBacklog(7)`：近 7 天还没转成任务或笔记的条数，点开 `openMemoQuery` 只看这些（Pulse 1.43.0+） |
+| Reading Rail | 阅读位置 | 「继续读」只读 `getReadingPositions()`，点开走 `continueReading(path)`（`readingApiVersion >= 1`）；没装或版本太旧就不显示这张卡片。读到 5%–90%、30 天内读过才算没读完，内容项目、产出、速记和系统文件不算 |
 | 其他 Crisp 插件 | 各自的功能 | 只放入口，只显示已启用的 |
 
 ## 没有 Tempo 时

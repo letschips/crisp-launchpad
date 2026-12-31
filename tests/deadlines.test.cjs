@@ -153,6 +153,30 @@ test("恢复现场按固定、访问、排期回退；合并项目双入口，�
   assert.deepEqual(api.resumeWork([], [], ["missing.md"], prefs), []);
 });
 
+test("继续读只列读到一半的材料：排除读完、刚打开、自己的稿子、速记、短文和过期的", () => {
+  const now = Date.UTC(2026, 11, 31), day = 86400000;
+  const at = (path, progress, days = 1) => ({ path, progress, headingText: "第二节", updatedAt: now - days * day });
+  const page = path => (path.includes("gone") ? null : { path, name: path.split("/").pop().replace(".md", ""), capture_type: path.includes("memo") ? "pulse-memo" : "", file: { stat: { size: path.includes("short") ? 200 : 9000 } } });
+  const positions = [
+    at("Topics/a/raw/articles/older.md", 0.4, 3), at("Topics/a/raw/articles/newer.md", 0.426, 1), at("Topics/a/raw/articles/done.md", 0.95),
+    at("Topics/a/raw/articles/opened.md", 0.01), at("Topics/a/content-projects/P/article.md", 0.5), at("Topics/a/outputs/x.md", 0.5),
+    at("Core/System/policies/x.md", 0.5), at("AGENTS.md", 0.5), at("Topics/a/raw/inbox/scratch/memo.md", 0.5), at("Notes/memo.md", 0.5),
+    at("Notes/short.md", 0.5), at("Notes/gone.md", 0.5), at("Notes/map.mind.md", 0.5), at("Notes/stale.md", 0.5, 31), at("Notes/plain.md", 0.05, 5),
+  ];
+  const paths = options => api.unfinishedReading(positions, page, { now, ...options }).map(item => item.path);
+  assert.deepEqual(paths(), ["Topics/a/raw/articles/newer.md", "Topics/a/raw/articles/older.md", "Notes/plain.md"]);
+  assert.deepEqual(paths({ max: 1 }), ["Topics/a/raw/articles/newer.md"]);
+  const first = api.unfinishedReading(positions, page, { now })[0];
+  assert.equal(first.percent, 43); assert.equal(first.heading, "第二节");
+  // 隐藏到再次读它为止。
+  assert.ok(!paths({ dismissed: { "Topics/a/raw/articles/newer.md": now - day } }).includes("Topics/a/raw/articles/newer.md"));
+  assert.ok(paths({ dismissed: { "Topics/a/raw/articles/newer.md": now - 2 * day } }).includes("Topics/a/raw/articles/newer.md"));
+});
+
+test("已保存的首页布局里，继续读跟在继续上次的工作后面", () => {
+  assert.deepEqual(api.homeLayout({ order: ["actions", "resume", "brief"] }, ["brief", "resume", "reading", "actions"]).order, ["actions", "resume", "reading", "brief"]);
+});
+
 test("daysBetweenKeys counts calendar days across month, year and DST boundaries", () => {
   assert.equal(api.daysBetweenKeys("2026-11-11", "2026-11-11"), 0);
   assert.equal(api.daysBetweenKeys("2026-11-11", "2026-11-09"), -2);

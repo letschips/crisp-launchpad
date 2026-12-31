@@ -1,5 +1,9 @@
 # Changelog
 
+## 未发布
+
+- 新增：「继续读」，列出最近没读完的笔记，点开回到上次的位置；需要新版 Crisp Reading Rail。
+
 ## 0.21.0 — 2026-12-28
 
 - 新增：「新建笔记」命令，不再需要 Templater。选类型和 Topic、填标题，按回车就建好并打开；正文结构可用 `Core/System/templates/new-note/` 里的同名模板自定义。
